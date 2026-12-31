@@ -9,9 +9,9 @@ layout(binding=2,std430) readonly buffer Down {uint down[];};
 layout(binding=3,std430) readonly buffer X {uint x[];};
 layout(binding=4,std430) readonly buffer Jobs {uint jobs[];};
 layout(binding=5,std430) buffer Mid {uint mid[];};
-layout(binding=6,std430) buffer Out {float y[];};
+layout(binding=6,std430) writeonly buffer Out {float y[];};
 layout(binding=7,std430) buffer Scratch {float raw[];};
-layout(push_constant) uniform Params {uint d,h,b0,b1,b2,stage,off0,off1,off2,step0,step1,step2,total;} p;
+layout(push_constant) uniform Params {uint d,h,b0,b1,b2,stage;} p;
 uint word(uint m,uint i){if(m==0)return gate[i];if(m==1)return up[i];return down[i];}
 uint load4(uint m,uint a){
     uint w=word(m,a/4);
@@ -29,7 +29,7 @@ uint inputWord(uint m,uint a){if(m==2)return mid[a];return x[a];}
 int sum4(ivec4 a){return (a.x+a.y)+(a.z+a.w);}
 float proj(uint m,uint bits,uint row,uint token,uint e,uint rows,uint blocks){
     uint stride=bits==4?144:bits==5?176:210;
-    uint offset=(m==0?p.off0:m==1?p.off1:p.off2)+e*(m==0?p.step0:m==1?p.step1:p.step2)+row*blocks*stride;
+    uint offset=(e*rows+row)*blocks*stride;
     float result=0;
     for(uint b=0;b<blocks;b++){
         uint a=offset+b*stride, base=(token*blocks+b)*(m==2?65:73);
@@ -72,18 +72,10 @@ shared float peak[64];
 shared float scale;
 void main(){
     uint task=gl_WorkGroupID.y, i=gl_LocalInvocationID.x;
-    if(p.stage==5){
-        uint row=gl_GlobalInvocationID.x;
-        uint meta=4*(p.total+task);
-        float sum=0;
-        for(uint k=jobs[meta];k<jobs[meta+1];k++)sum+=y[k*p.d+row];
-        y[(p.total+task)*p.d+row]=sum;
-        return;
-    }
     uint token=jobs[task*4],e=jobs[task*4+1],dst=jobs[task*4+2];
     if(p.stage==1){
         uint row=gl_GlobalInvocationID.x;
-        y[dst*p.d+row]=uintBitsToFloat(jobs[task*4+3])*proj(2,p.b2,row,task,e,p.d,p.h/256);
+        y[dst*p.d+row]=proj(2,p.b2,row,task,e,p.d,p.h/256);
         return;
     }
     if(p.stage==2||p.stage==3){

@@ -1,7 +1,0 @@
-PASS watchdog, fallback and restart
-PASS initial selection and profile reload
-PASS individual slot LRU
-layer 0 reused 0 sent 1085440
-layer 0 reused 1085440 sent 0
-layer 0 reused 0 sent 1085440
-PASS verified disk restart, rejection of damaged file

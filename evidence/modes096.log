@@ -1,4 +1,0 @@
-PASS auto selected=-1 samples=4,4 budget_ext=1 host_import=1 direct_w=1 direct_x=1
-PASS Vulkan split, LRU retained layer 0 and reloaded layer 1
-PASS 1 ms fence timeout, CPU recovery on same and next request
-PASS 1 MiB memory cap
