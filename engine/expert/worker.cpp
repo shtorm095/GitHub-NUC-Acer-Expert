@@ -51,7 +51,7 @@ int main(int argc,char **argv){
         int one=1;setsockopt(server.h,SOL_SOCKET,SO_REUSEADDR,&one,sizeof one);
 #endif
         require(bind(server.h,(sockaddr*)&addr,sizeof addr)==0&&listen(server.h,1)==0);
-        fprintf(stderr,"Acer Expert 0.9 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
+        fprintf(stderr,"Acer Expert 0.9.1 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
         for(;;){
             Socket s;sockaddr_in peer{};
 #ifdef _WIN32

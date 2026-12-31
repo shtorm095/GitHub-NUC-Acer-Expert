@@ -39,6 +39,7 @@ with tempfile.TemporaryDirectory() as d:
         def query():
             r=call('completion',body)
             return r['tokens'],[(v['id'],v['logprob']) for x in r['completion_probabilities'] for v in x['top_logprobs']]
+        query()  # cold upload and initial validation
         first=query()
         assert 'mode=pipeline' in log.read_text() and w.poll() is None
         w.terminate()

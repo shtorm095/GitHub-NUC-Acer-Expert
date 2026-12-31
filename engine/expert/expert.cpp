@@ -75,13 +75,19 @@ struct Channel {
         Reply a;s.readall(&a,sizeof a);
         require(a.tag==magic && a.seq==seq && a.items==expected);return a.work;
     }
-    void prepare(Layer &l){
+    void identify(Layer &l){
         auto &r=l.r;
         if(epoch!=duo_weight_epoch() || (records[r.layer].address&&records[r.layer].address!=l.w[2].data)){
             drop(0);epoch=duo_weight_epoch();
         }
-        auto &state=records[r.layer];
-        if(state.cached)return;
+    }
+    static u32 count(const Request &r){
+        size_t bytes=span(r,0)+span(r,1)+span(r,2);
+        require(bytes>0);
+        return std::min<size_t>(r.count,((size_t(10)<<30)/40)/bytes);
+    }
+    void load_bank(Layer &l){
+        auto &r=l.r;
         if(s.h==bad){
             auto mode=option("EX9_LINK");
             auto from=endpoint(mode,false),to=endpoint(mode,true);from.sin_port=0;
@@ -91,10 +97,7 @@ struct Channel {
             require(::connect(s.h,(sockaddr*)&to,sizeof to)==0);
             s.options(10000);Request ping;begin(ping,ECHO);ack(0);
         }
-        size_t unit=span(r,0)+span(r,1)+span(r,2);
-        // Keep a fixed resident bank per layer. Nothing is evicted during decode.
-        size_t budget=(size_t(10)<<30)/40;
-        Request load=r;load.count=std::min<size_t>(r.count,budget/unit);
+        Request load=r;load.count=count(r);
         require(load.count>0);
         auto a=us();begin(load,LOAD);
         for(int i=0;i<3;i++){
@@ -102,8 +105,8 @@ struct Channel {
             if(w.stride==span(r,i))s.sendall(w.data,span(r,i)*load.count);
             else for(u32 e=0;e<load.count;e++)s.sendall(w.data+e*w.stride,span(r,i));
         }
-        ack(load.count);state.address=l.w[2].data;state.cached=load.count;
-        fprintf(stderr,"EX9 layer=%u resident=%u preload_us=%lld\n",r.layer,state.cached,(long long)(us()-a));
+        ack(load.count);
+        fprintf(stderr,"EX9 layer=%u resident=%u preload_us=%lld\n",r.layer,load.count,(long long)(us()-a));
     }
     u32 run(Request r,Batch &peer){
         r.tokens=peer.n;r.tasks=u32(peer.jobs.size());
@@ -207,6 +210,9 @@ public:
             job->acer=link5.run(r,job->peer);
             job->net=us()-a;
         });
+        return enqueue(std::move(task));
+    }
+    std::future<void> enqueue(std::packaged_task<void()> task){
         auto f=task.get_future();
         { std::lock_guard<std::mutex> lock(m); GGML_ASSERT(!slot.valid());slot=std::move(task); }
         cv.notify_one();
@@ -214,6 +220,45 @@ public:
     }
 };
 static Transport &transport(){static Transport t;return t;}
+// Single I/O lane for LOAD and RUN. Never lend ggml memory to async I/O.
+// An abort or model unload may invalidate a view while sendall is running.
+struct Upload {
+    std::future<void> active;
+    unsigned layer=0,n=0;
+    uint64_t epoch=0;
+    const Byte *address=nullptr; // identity only
+    bool poll(){
+        if(!active.valid())return true;
+        if(active.wait_for(std::chrono::seconds(0))!=std::future_status::ready)return false;
+        try{
+            active.get();
+            if(epoch!=duo_weight_epoch()){link5.drop(0);return true;}
+            auto &record=link5.records[layer];
+            record.address=address;record.cached=n;
+            fprintf(stderr,"EX9 load_commit layer=%u resident=%u\n",layer,n);
+        }catch(...){link5.drop();fprintf(stderr,"EX9 load_failure layer=%u mode=fallback\n",layer);}
+        return true;
+    }
+    void start(const Layer &l){
+        auto a=us();epoch=link5.epoch;layer=l.r.layer;
+        n=Channel::count(l.r);require(n>0);
+        address=l.w[2].data;
+        std::array<std::vector<Byte>,3> owned;
+        for(int i=0;i<3;i++){
+            const size_t stride=span(l.r,i);
+            auto &w=l.w[i];
+            owned[i].resize(stride*n);
+            for(unsigned e=0;e<n;e++)memcpy(owned[i].data()+stride*e,w.data+w.stride*e,stride);
+        }
+        active=transport().enqueue(std::packaged_task<void()>([r=l.r,data=std::move(owned)]{
+            Layer bank{};bank.r=r;
+            for(int i=0;i<3;i++)bank.w[i]={data[i].data(),span(r,i),r.bits[i]};
+            link5.load_bank(bank);
+        }));
+        fprintf(stderr,"EX9 load_async layer=%u staging_us=%lld\n",layer,(long long)(us()-a));
+    }
+};
+static Upload upload;
 struct Pending {
     std::shared_ptr<Flight> job;
     Layer layer;
@@ -259,6 +304,7 @@ static bool harvest(){
         else if(f->epoch==duo_weight_epoch()){
             auto &p=link5.records[f->layer].p[f->peer.n];
             p.peer_unit=std::max(p.peer_unit,double(f->acer)/f->peer.jobs.size());
+            p.cap=std::max(1,int(f->peer.jobs.size()/f->peer.n)-1);
             p.fixed=std::max(p.fixed,double(f->net-f->acer));
         }
         fprintf(stderr,"EX9 retired layer=%u net_us=%lld calibrated=%d\n",f->layer,(long long)f->net,int(f->calibrate));
@@ -280,12 +326,27 @@ static void finish(ggml_tensor *dst,int ith,int,void*){
     const auto local_start=us();
     f.window=local_start-p.launched;
     auto *y=(float*)dst->data;
-    eval(l,f.local);
+    if(!f.calibrate)eval(l,f.local);
     p.local=us()-local_start;
     if(f.calibrate){
         const auto a=us();
         eval(l,f.all);
         f.ref=us()-a;
+        // The CPU reference contains all routed contributions. Reuse its
+        // suffix instead of running the local half of calibration twice.
+        if(!f.all.parts.empty()){
+            unsigned sent[128]{};
+            for(auto &j:f.peer.jobs)++sent[j.token];
+            size_t k=0;
+            f.local.parts.resize(f.local.jobs.size()*l.r.dim);
+            for(size_t i=0;i<f.all.jobs.size();i++){
+                if(i%8<sent[f.all.jobs[i].token])continue;
+                memcpy(f.local.parts.data()+k++*l.r.dim,f.all.parts.data()+i*l.r.dim,l.r.dim*sizeof(float));
+            }
+            GGML_ASSERT(k==f.local.jobs.size());
+            if(!k)f.local.out.assign(f.all.out.size(),0);
+        }else eval(l,f.local);
+        p.local=us()-local_start;
         // Never expose a calibration result to a graph consumer.
         memcpy(y,f.all.out.data(),f.all.out.size()*sizeof(float));
     }
@@ -332,6 +393,8 @@ static void finish(ggml_tensor *dst,int ith,int,void*){
         plan.peer_unit=.75*plan.peer_unit+.25*double(f.acer)/f.peer.jobs.size();
         plan.fixed=.75*plan.fixed+.25*std::max<int64_t>(0,f.net-f.acer);
         auto cost=p.launched-p.start+p.local+after-before+merge;
+        if(rescue>0)plan.cap=std::max(1,p.k-1);
+        else if(plan.cap<8 && f.net*2<f.window+p.local)++plan.cap;
         if(rescue>0)plan.overhead=.75*plan.overhead+.25*(p.pack+merge+rescue);
         else if(cost>=plan.all_cpu)plan.overhead+=cost-plan.all_cpu+0.05*plan.all_cpu;
     }
@@ -355,7 +418,7 @@ static void compute(ggml_tensor *dst,int ith,int,void *arg){
         pending.job->calibrate=false;
         retired=std::move(pending.job);
     }
-    const bool available=harvest();
+    bool available=upload.poll() && harvest();
     const bool defer=(uintptr_t(arg)&512)!=0;
     u32 il=(uintptr_t(arg)&255)/2,kind=uintptr_t(arg)%2;
     auto down=dst->src[3],g=dst->src[4],up=dst->src[5];
@@ -369,7 +432,19 @@ static void compute(ggml_tensor *dst,int ith,int,void *arg){
     double before=stamp[il]?double(attn_us[il]?attn_us[il]:us()-stamp[il])/tokens:0;
     stamp[il]=0;
     if(available && tokens>=(defer?16u:32u) && us()>=ch.retry && !(option("EX9_LINK")=="loop" && option("EX9_TEST")=="local")){
-        try{ch.prepare(l);}catch(...){ch.drop();fprintf(stderr,"EX9 unavailable, local fallback\n");}
+        try{
+            ch.identify(l);
+            if(!state.cached){
+                if(uintptr_t(arg)&2048){
+                    upload.start(l);
+                    available=false;
+                }else{
+                    // Standalone preflight must check the peer before installation.
+                    ch.load_bank(l);
+                    state.address=l.w[2].data; state.cached=Channel::count(r);
+                }
+            }
+        }catch(...){ch.drop();fprintf(stderr,"EX9 unavailable, local fallback\n");}
     }
     Slot slots[2];
     slots[0].prepare(dst,r,0,std::min(chunk,tokens),state.cached);
@@ -382,7 +457,7 @@ static void compute(ggml_tensor *dst,int ith,int,void *arg){
         const int bucket=n;
         auto &p=state.p[bucket];
         bool eligible=available && state.cached && (n>=(defer?16u:32u)&&n<=128);
-        if(!available)fprintf(stderr,"EX9 layer=%u mode=busy_local\n",il);
+        if(!available)fprintf(stderr,"EX9 layer=%u mode=%s\n",il,upload.active.valid()?"loading_local":"busy_local");
         bool calibrate=eligible&&!state.ready[bucket];
         if(defer && before>0 && state.ready[bucket])p.attention=.75*p.attention+.25*before*n;
         int k=!eligible?0:calibrate?4:diagnostic?4:p.limit(s.hist,n*8,n,defer);
@@ -467,7 +542,7 @@ ggml_tensor *build(ggml_context *c,ggml_tensor *x,ggml_tensor *ids,ggml_tensor *
     if(!valid(down,h,d)||(fused?!valid(fused,d,2*h):(!valid(gate,d,h)||!valid(up,d,h))))return nullptr;
     ggml_tensor *args[]={x,ids,scores,down,fused?fused:gate,up};
     bool defer=graph&&ahead&&n>=16&&n<=128;
-    auto *part=ggml_custom_4d(c,GGML_TYPE_F32,d,n,1,1,args,fused?5:6,compute,1,(void*)uintptr_t(2*il+rec+(defer?(ahead->boundary?1536:512):0)));
+    auto *part=ggml_custom_4d(c,GGML_TYPE_F32,d,n,1,1,args,fused?5:6,compute,1,(void*)uintptr_t(2*il+rec+(graph?2048:0)+(defer?(ahead->boundary?1536:512):0)));
     if(!defer)return part;
     ggml_build_forward_expand(graph,part);
     auto *next_input=ahead->make();
