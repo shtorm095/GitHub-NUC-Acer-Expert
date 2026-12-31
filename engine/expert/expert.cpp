@@ -68,7 +68,13 @@ struct Channel {
     uint64_t epoch=0;
     Deadline timing[128][2];
     Record records[128]{};
-    void drop(int seconds=30){
+    unsigned failures=0;
+    void drop(int seconds=-1){
+        if(seconds<0){
+            seconds=1<<std::min(4u,failures);
+            if(failures<4)++failures;
+            fprintf(stderr,"EX9 reconnect_in_s=%d\n",seconds);
+        }else failures=0;
         s.reset();seq=0;resume=false;retry=us()+seconds*1000000LL;
         for(auto &r:records)r=Record{};
     }
@@ -151,7 +157,7 @@ struct Channel {
         s.sendall(peer.jobs.data(),peer.jobs.size()*sizeof(Route));s.sendall(peer.tile.data(),peer.tile.size());s.sendall(peer.x.data(),peer.x.size());
         auto work=ack(peer.out.size());s.readall(peer.out.data(),peer.out.size()*4);
         for(auto f:peer.out)require(std::isfinite(f));
-        timer.observe(us()-started);
+        timer.observe(us()-started);failures=0;
         if(getenv("EX9_VK_TEST"))fprintf(stderr,"EX9 next_rpc_ms=%d\n",timer.millis());
         return work;
         }catch(...){timer.failed();throw;}
@@ -571,7 +577,7 @@ static void compute(ggml_tensor *dst,int ith,int,void *arg){
     auto &ch=link5;auto &state=ch.records[il];
     double before=stamp[il]?double(attn_us[il]?attn_us[il]:us()-stamp[il])/tokens:0;
     stamp[il]=0;
-    if(available && tokens>=(defer?16u:32u) && us()>=ch.retry && !(option("EX9_LINK")=="loop" && option("EX9_TEST")=="local")){
+    if(active() && available && tokens>=(defer?16u:32u) && us()>=ch.retry && !(option("EX9_LINK")=="loop" && option("EX9_TEST")=="local")){
         try{
             ch.identify(l);
             if(!state.cached){
@@ -596,7 +602,7 @@ static void compute(ggml_tensor *dst,int ith,int,void *arg){
         auto output=(float*)dst->data+pos*r.dim;
         const int bucket=n;
         auto &p=state.p[bucket];
-        bool eligible=available && state.cached && (n>=(defer?16u:32u)&&n<=128);
+        bool eligible=active() && available && state.cached && (n>=(defer?16u:32u)&&n<=128);
         if(!available)fprintf(stderr,"EX9 layer=%u mode=%s\n",il,upload.active.valid()?"loading_local":"busy_local");
         bool calibrate=eligible&&!state.ready[bucket];
         if(defer && before>0 && state.ready[bucket])p.attention=.75*p.attention+.25*before*n;
@@ -670,7 +676,8 @@ static void compute(ggml_tensor *dst,int ith,int,void *arg){
 }
 ggml_tensor *build(ggml_context *c,ggml_tensor *x,ggml_tensor *ids,ggml_tensor *scores,ggml_tensor *gate,ggml_tensor *up,ggml_tensor *down,ggml_tensor *fused,int il,bool rec,ggml_cgraph *graph){
     if(option("EX9_LINK")=="loop" && option("EX9_TEST")=="tiles")return nullptr;
-    if(!active()||il<0||il>=128||!down||(!fused&&(!gate||!up))||x->ne[1]<(graph&&ahead?16:32))return nullptr;
+    const bool solo_gpu=option("EX9_LINK")=="solo" && (option("EX9_GPU")=="auto" || option("EX9_GPU")=="on");
+    if((!active()&&!solo_gpu)||il<0||il>=128||!down||(!fused&&(!gate||!up))||x->ne[1]<(graph&&ahead?16:32))return nullptr;
     auto d=x->ne[0],n=x->ne[1],h=down->ne[0],e=down->ne[2];
     if(d<256||d>4096||d%256||h<256||h>2048||h%256||e<8||e>512||x->type!=GGML_TYPE_F32||x->nb[0]!=4||
        x->ne[2]!=1||x->ne[3]!=1||ids->type!=GGML_TYPE_I32||ids->ne[0]!=8||ids->ne[1]!=n||

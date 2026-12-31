@@ -2,9 +2,9 @@
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
 cd /d "%~dp0"
-title Expert 0.9.5
+title Expert 0.9.7
 set "host=__NUC__"
-echo Expert 0.9.5    NUC + Acer    %host%
+echo Expert 0.9.7    NUC + Acer    %host%
 echo.
 echo 1. Установить и переключить NUC Media Direct на Expert
 echo 2. Запустить только помощник Acer
@@ -44,23 +44,19 @@ choice /c 123 /n /m "Acer Vulkan   1 Выкл   2 Авто   3 Вкл "
 set "a=%errorlevel%"
 if "%a%"=="2" set "EX9_GPU=auto"
 if "%a%"=="3" set "EX9_GPU=on"
-powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath '.\Acer\Acer09.exe' -Algorithm SHA256).Hash -ne '__WORKER_SHA__'){Write-Host 'Ошибка контрольной суммы Acer';exit 4}; $ip=if($env:link -eq 'lan'){'10.77.77.2'}else{'10.77.78.2'}; if(-not (Get-NetIPAddress -IPAddress $ip -AddressState Preferred -ErrorAction SilentlyContinue)){Write-Host ('Нет адреса Acer '+$ip);exit 2}; if(Get-NetTCPConnection -LocalPort 50778 -State Listen -ErrorAction SilentlyContinue){Write-Host 'Закройте старое окно Acer Expert и повторите'; exit 3}"
-if errorlevel 1 goto failed
-start "Acer Expert 0.9.5" "%~dp0Acer\Acer09.exe" %link%
-if errorlevel 1 goto failed
-if "%action%"=="worker" goto login
+if "%action%"=="worker" goto launch
 goto settings
 :solo
 if "%action%"=="worker" exit /b
 set "chunk=64"
-set "gpu=off"
-goto switch
+goto nucgpu
 :settings
 set "chunk=auto"
 choice /c 123 /n /m "Блок   1 Авто   2 64 токена   3 128 токенов "
 set "a=%errorlevel%"
 if "%a%"=="2" set "chunk=64"
 if "%a%"=="3" set "chunk=128"
+:nucgpu
 set "gpu=off"
 choice /c 123 /n /m "NUC Vulkan   1 Выкл   2 Авто   3 Вкл "
 set "a=%errorlevel%"
@@ -69,7 +65,15 @@ if "%a%"=="3" set "gpu=on"
 :switch
 echo Чат на NUC будет перезапущен. Завершите все запросы до продолжения.
 choice /c YN /n /m "Продолжить Y/N "
-if errorlevel 2 exit /b
+if not "%errorlevel%"=="1" exit /b
+if "%link%"=="solo" goto confirmed
+:launch
+powershell.exe -NoProfile -Command "if ((Get-FileHash -LiteralPath '.\Acer\Acer09.exe' -Algorithm SHA256).Hash -ne '__WORKER_SHA__') {exit 4}"
+if errorlevel 1 goto failed
+powershell.exe -NoProfile -File ".\Acer\Login.ps1" launch %link% %EX9_GPU%
+if errorlevel 1 goto failed
+if "%action%"=="worker" goto login
+:confirmed
 if "%action%"=="set" goto config
 set "dir=expert09-%RANDOM%-%RANDOM%"
 ssh.exe %host% "mkdir -m 700 -- %dir%"
@@ -111,21 +115,20 @@ ssh.exe -t %host% "sudo /usr/bin/python3 -I -B /opt/nuc-media/expert09-state/man
 if errorlevel 1 goto failed
 goto end
 :network
-echo Подключите прямой кабель. Настройка задаёт адреса без шлюза, правило TCP 50778 для NUC и постоянный профиль USB4NET на NUC при выборе USB4.
-choice /c 123 /n /m "1 Ethernet Acer  2 USB4NET оба ПК  3 Отмена "
+echo Подключите прямой кабель. Настройка задаёт адреса без шлюза, правило TCP 50778 для NUC и постоянный профиль кабеля на NUC.
+choice /c 123 /n /m "1 Ethernet оба ПК  2 USB4NET оба ПК  3 Отмена "
 if errorlevel 3 exit /b
 set "a=%errorlevel%"
 set "link=lan"
 if "%a%"=="2" set "link=usb4"
 powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $p=(Resolve-Path -LiteralPath '.\Acer\Network.ps1').Path; $arg='-NoProfile -File '+[char]34+$p+[char]34+' '+$env:link; $r=Start-Process powershell.exe -Verb RunAs -Wait -PassThru -ArgumentList $arg; exit $r.ExitCode"
 if errorlevel 1 goto failed
-if "%link%"=="lan" goto netok
 set "dir=expert09-net-%RANDOM%-%RANDOM%"
 ssh.exe %host% "mkdir -m 700 -- %dir%"
 if errorlevel 1 goto failed
 scp.exe NUC/manage.py %host%:%dir%/
 if errorlevel 1 goto failed
-ssh.exe -t %host% "sudo /usr/bin/python3 -I -B %dir%/manage.py usb4"
+ssh.exe -t %host% "sudo /usr/bin/python3 -I -B %dir%/manage.py %link%"
 if errorlevel 1 goto failed
 :netok
 echo Настройка завершена. Откройте START.cmd и выберите 1 для установки.

@@ -1,7 +1,17 @@
 #include "resident.hpp"
 #include <map>
+#include <atomic>
+#include <mutex>
+#include <thread>
+#include <memory>
 using namespace ex5;
+// Shared, immutable once published. Old sessions pin their own generation.
+static std::atomic<size_t> allocated{0};
+static std::mutex registry, execution;
 struct Stored {
+    std::mutex transfer;
+    size_t reserved=0;
+    ~Stored(){allocated-=reserved;}
     Layer l;
     Identity key{};
     size_t received=0;
@@ -28,12 +38,10 @@ struct Stored {
         complete=true;
     }
 };
-using Banks=std::map<u32,Stored>;
+using Bank=std::shared_ptr<Stored>;
+using Banks=std::map<u32,Bank>;
 static void session(Socket &s,Banks &cache){
-    Banks legacy;
-    std::array<const Layer*,128> bound{};
-    size_t used=0;
-    for(const auto &item:cache)used+=bank_size(item.second.l.r);
+    std::array<Bank,128> bound{};
     bool resume=false;
     u32 last=0;
     for(;;){
@@ -53,18 +61,27 @@ static void session(Socket &s,Banks &cache){
             const size_t n=bank_size(r);
             Identity key{};
             if(keep)s.readall(key.data(),sizeof key);
-            auto &models=keep?cache:legacy;
-            auto prev=models.find(r.layer);
-            if(prev!=models.end() && (!same_layout(prev->second.l.r,r)||prev->second.key!=key)){
-                used-=bank_size(prev->second.l.r);
-                models.erase(prev);
+            Bank bank;
+            {
+                std::lock_guard<std::mutex> hold(registry);
+                if(keep){
+                    auto it=cache.find(r.layer);
+                    if(it!=cache.end()){
+                        if(same_layout(it->second->l.r,r)&&it->second->key==key)bank=it->second;
+                        else cache.erase(it);
+                    }
+                }
+                if(!bank){
+                    require(allocated.load()+n<=(size_t(12)<<30));
+                    static uint64_t serial=0;
+                    bank=std::make_shared<Stored>();
+                    allocated+=n;bank->reserved=n;
+                    bank->l.generation=++serial;bank->l.r=r;bank->key=key;
+                    if(keep)cache[r.layer]=bank;
+                }
             }
-            if(!models.count(r.layer)){
-                require(used+n<=(size_t(12)<<30));
-                static uint64_t serial=0;
-                auto &fresh=models[r.layer];fresh.l.generation=++serial;fresh.l.r=r;fresh.key=key;used+=n;
-            }
-            auto &m=models.at(r.layer);
+            auto &m=*bank;
+            std::lock_guard<std::mutex> upload(m.transfer);
             size_t offset=m.received;
             if(keep){
                 Reply progress;progress.seq=r.seq;progress.work=u32(offset);
@@ -72,12 +89,12 @@ static void session(Socket &s,Banks &cache){
             }
             if(!m.complete)m.fill(s,keep);
             require(m.complete && m.received==n);
-            bound[r.layer]=&m.l;
+            bound[r.layer]=bank;
             ans.items=r.count;
-            fprintf(stderr,"EX9 layer=%u weights_MiB=%zu reused_bytes=%zu received_bytes=%zu\n",r.layer,used>>20,offset,n-offset);
+            fprintf(stderr,"EX9 layer=%u weights_MiB=%zu reused_bytes=%zu received_bytes=%zu\n",r.layer,allocated.load()>>20,offset,n-offset);
         }else if(r.op==RUN){
-            require(bound[r.layer]);
-            const auto &m=*bound[r.layer];
+            require(bool(bound[r.layer]));
+            const auto &m=bound[r.layer]->l;
             require(r.dim==m.r.dim && r.ff==m.r.ff && r.count>=m.r.count && std::equal(r.bits,r.bits+3,m.r.bits));
             require(r.tokens>0&&r.tokens<=max_batch&&r.tasks>0&&r.tasks<=r.tokens*8);
             b.n=r.tokens;b.x.fresh(qsize(m.r.dim)*b.n);b.jobs.resize(r.tasks);
@@ -86,6 +103,7 @@ static void session(Socket &s,Banks &cache){
             for(auto &j:b.jobs){
                 require(j.expert<m.r.count&&j.token>=t&&j.token<b.n&&std::isfinite(j.score));t=j.token;
             }
+            std::lock_guard<std::mutex> gpu(execution);
             auto a=us();eval(m,b);ans.work=u32(us()-a);ans.items=u32(b.out.size());
         }else require(false);
         s.sendall(&ans,sizeof ans);if(!b.out.empty())s.sendall(b.out.data(),b.out.size()*4);
@@ -96,15 +114,23 @@ int main(int argc,char **argv){
     WSADATA w;if(WSAStartup(MAKEWORD(2,2),&w))return 2;
 #endif
     try{
-        std::string mode=argc==2?argv[1]:"usb4";
+        std::string mode=argc>=2?argv[1]:"usb4";
+#ifdef _WIN32
+        if(argc==3){
+            std::string gpu=argv[2];
+            require(gpu=="auto"||gpu=="off"||gpu=="on");
+            require(_putenv_s("EX9_GPU",argv[2])==0);
+        }
+#endif
         auto addr=endpoint(mode,true), allowed=endpoint(mode,false);
         Socket server;server.h=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);require(server.h!=bad);
 #ifndef _WIN32
         int one=1;setsockopt(server.h,SOL_SOCKET,SO_REUSEADDR,&one,sizeof one);
 #endif
-        require(bind(server.h,(sockaddr*)&addr,sizeof addr)==0&&listen(server.h,1)==0);
-        fprintf(stderr,"Acer Expert 0.9.5 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
-        Banks cache;
+        require(bind(server.h,(sockaddr*)&addr,sizeof addr)==0&&listen(server.h,8)==0);
+        fprintf(stderr,"Acer Expert 0.9.7 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
+        static auto &cache=*new Banks;
+        static std::atomic<unsigned> clients{0};
         for(;;){
             Socket s;sockaddr_in peer{};
 #ifdef _WIN32
@@ -115,7 +141,18 @@ int main(int argc,char **argv){
             s.h=accept(server.h,(sockaddr*)&peer,&len);
             require(s.h!=bad);
             if(peer.sin_addr.s_addr!=allowed.sin_addr.s_addr)continue;
-            try{s.options(5000);session(s,cache);}catch(const std::exception& e){fprintf(stderr,"session closed: %s\n",e.what());}
+            if(clients.load()>=8)continue;
+            auto connection=std::make_shared<Socket>();
+            std::swap(connection->h,s.h);
+            ++clients;
+            try{
+                std::thread([connection]{
+                    try{connection->options(5000);session(*connection,cache);}
+                    catch(const std::exception& e){fprintf(stderr,"session closed: %s\n",e.what());}
+                    --clients;
+                }).detach();
+            }catch(...){--clients;}
+
         }
     }catch(...){fprintf(stderr,"Check direct IP, link name and port 50778.\n");return 1;}
 }

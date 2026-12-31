@@ -31,7 +31,16 @@ def check(src):
     for i in range(2):list(ctx['tool_results'](r,calls))
     ctx['expert_bound'](r)
     assert 'tools' not in r.s['body'] and batches==[2]
-    for step,elapsed,stop in [(0,0,False),(1,359,False),(2,361,True),(5,30,False),(6,30,True)]:
+    r=state();r.web_share=10;r.web_left=10
+    tries=[]
+    def retry(calls,start):
+        tries.append(start)
+        yield 0,calls[0],[dict(text='timeout' if start==0 else 'ok')],dict(failed=start==0)
+    r.tool_group=retry
+    result=list(ctx['tool_results'](r,[search('retry')]*3))
+    assert tries==[0,1] and result[0][-1]['failed'] and not result[1][-1]['failed'] and result[2][-1]['duplicate']
+    assert "('e6_started','e6_done'" not in code.decode()
+    for step,elapsed,stop in [(0,0,False),(0,361,True),(1,359,False),(2,361,True),(5,30,False),(6,30,True)]:
         r=state();r.s.update(step=step,e6_started=time.time()-elapsed)
         ctx['expert_bound'](r)
         assert ('tools' not in r.s['body'])==stop and ('tool_choice' not in r.s['body'])==stop

@@ -1,4 +1,4 @@
-﻿param([ValidateSet("enable","disable","start")][string]$Action,[ValidateSet("usb4","lan")][string]$Link="usb4",[ValidateSet("off","auto","on")][string]$GPU="off")
+﻿param([ValidateSet("enable","disable","start","launch")][string]$Action,[ValidateSet("usb4","lan")][string]$Link="usb4",[ValidateSet("off","auto","on")][string]$GPU="off")
 $ErrorActionPreference="Stop"
 $file=Join-Path ([Environment]::GetFolderPath("Startup")) "NUC Expert 09.lnk"
 if ($Action -eq "disable") {
@@ -20,11 +20,51 @@ if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne '__WORKER_SHA__'
 $ip=if ($Link -eq "lan") {"10.77.77.2"} else {"10.77.78.2"}
 $env:EX9_GPU=$GPU
 Remove-Item Env:EX9_VK_TEST -ErrorAction SilentlyContinue
-while ($true) {
-    if (Get-NetTCPConnection -LocalPort 50778 -State Listen -ErrorAction SilentlyContinue) {exit 0}
-    if (Get-NetIPAddress -IPAddress $ip -AddressState Preferred -ErrorAction SilentlyContinue) {
-        & $exe $Link
-        exit $LASTEXITCODE
+function Find-Listener {
+    Get-NetTCPConnection -LocalPort 50778 -State Listen -ErrorAction SilentlyContinue |
+        Where-Object { $_.LocalAddress -eq $ip } | Select-Object -First 1
+}
+function Test-Worker($listener) {
+    $proc=Get-CimInstance Win32_Process -Filter ("ProcessId="+$listener.OwningProcess)
+    return ($proc.ExecutablePath -eq $exe -and $proc.CommandLine.EndsWith(" $Link $GPU"))
+}
+if ($Action -eq 'launch') {
+    $existing=Find-Listener
+    if ($existing) {
+        if (Test-Worker $existing) {Write-Host "Reusing running Acer Expert";exit 0}
+        throw "Different worker or GPU mode. Close its window first."
     }
-    Start-Sleep -Seconds 5
+    if (!(Get-NetIPAddress -IPAddress $ip -AddressState Preferred -ErrorAction SilentlyContinue)) {throw "Address missing: $ip"}
+    $child=Start-Process -FilePath $exe -ArgumentList $Link,$GPU -PassThru
+    try {
+        for ($i=0;$i -lt 50;$i++) {
+            if ($child.HasExited) {throw "Acer Expert failed to start"}
+            $listener=Find-Listener
+            if ($listener -and $listener.OwningProcess -eq $child.Id) {return}
+            Start-Sleep -Milliseconds 200
+        }
+        throw "Acer listener timeout"
+    } catch {
+        if (!$child.HasExited) {$child.Kill()}
+        throw
+    }
+}
+$delay=1
+while ($true) {
+    $existing=Find-Listener
+    if ($existing) {
+        if (!(Test-Worker $existing)) {throw "Another listener owns the selected port"}
+        Wait-Process -Id $existing.OwningProcess -ErrorAction SilentlyContinue
+    } elseif (Get-NetIPAddress -IPAddress $ip -AddressState Preferred -ErrorAction SilentlyContinue) {
+        if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne '__WORKER_SHA__') {throw "Bad worker checksum"}
+        $started=Get-Date
+        & $exe $Link $GPU
+        if ($LASTEXITCODE -eq 0) {exit 0}
+        if (((Get-Date)-$started).TotalSeconds -ge 60) {$delay=1}
+    } else {
+        Start-Sleep -Seconds 5
+        continue
+    }
+    Start-Sleep -Seconds $delay
+    $delay=[Math]::Min(30,2*$delay)
 }

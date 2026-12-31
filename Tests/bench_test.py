@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory() as d:
     original=b'usb4 auto off\n'
     f.write_bytes(original)
     m.idle=lambda *args:None
-    m.docker=lambda *args:'mode=pipeline'
+    m.capture=lambda ident,request:(request(),'EX9 layer=1 mode=pipeline')
     def post(url,body,headers,timeout):
         request=json.loads(body)
         assert not request['cache_prompt'] and len(request['prompt'])==512

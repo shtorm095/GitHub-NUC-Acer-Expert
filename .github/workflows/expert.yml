@@ -1,0 +1,66 @@
+name: Expert build and checks
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          python3 -m venv "$RUNNER_TEMP/expert"
+          source "$RUNNER_TEMP/expert/bin/activate"
+          pip install ziglang==0.14.1 cmake==3.31.6 ninja "numpy<3" pyyaml tqdm requests packaging
+          ln -sf "$(python -c 'import ziglang, pathlib; print(pathlib.Path(next(iter(ziglang.__path__))) / "zig")')" "$VIRTUAL_ENV/bin/zig"
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+      - name: Linux engine and Windows helper
+        run: JOBS=3 bash package.sh ci@localhost
+      - name: Installer logic and computation
+        run: |
+          python -B Tests/launcher.py
+          python -B Tests/bench_test.py
+          python -B Tests/vulkan_setup.py
+          python -B Tests/recovery97.py
+          python -B Tests/capture97.py
+          python -B Tests/network97.py
+          bash Tests/check.sh
+          cd Tests
+          export PYTHONPATH=../engine/gguf-py
+          python ../engine/expert/tiny.py ple.gguf --qsa --ple
+          python resume.py ./worker
+          python resume_engine.py ../NUC/llama-server ./worker ple.gguf
+          python drop_pipeline.py ../NUC/llama-server ./worker ple.gguf
+          python ../engine/expert/tiny.py deep.gguf --qsa --ple --deep
+          python http_test.py ../NUC/llama-server ./worker deep.gguf --deep
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-helper
+          path: Acer/Acer09.exe
+          if-no-files-found: error
+  windows:
+    needs: build
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-helper
+          path: Tests
+      - shell: powershell
+        run: |
+          Get-ChildItem Acer -Filter '*.ps1*' | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$null,[ref]$errors)
+            if ($errors.Count) { throw $errors }
+          }
+          python -B Tests/recovery97.py
