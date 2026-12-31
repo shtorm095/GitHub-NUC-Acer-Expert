@@ -6,7 +6,7 @@ struct Stored {
     Identity key{};
     size_t received=0;
     bool complete=false;
-    std::vector<Byte> data[3];
+    HostBytes data[3];
     void fill(Socket &s,bool check){
         size_t start=0;
         for(int i=0;i<3;i++){
@@ -21,6 +21,7 @@ struct Stored {
                     received=start+n;
                 }
             }
+            l.host[i]=data[i];
             l.w[i]={data[i].data(),stride,l.r.bits[i]};
             start+=n;
         }
@@ -79,7 +80,7 @@ static void session(Socket &s,Banks &cache){
             const auto &m=*bound[r.layer];
             require(r.dim==m.r.dim && r.ff==m.r.ff && r.count>=m.r.count && std::equal(r.bits,r.bits+3,m.r.bits));
             require(r.tokens>0&&r.tokens<=max_batch&&r.tasks>0&&r.tasks<=r.tokens*8);
-            b.n=r.tokens;b.x.resize(qsize(m.r.dim)*b.n);b.jobs.resize(r.tasks);
+            b.n=r.tokens;b.x.fresh(qsize(m.r.dim)*b.n);b.jobs.resize(r.tasks);
             s.readall(b.jobs.data(),r.tasks*sizeof(Route));s.readall(b.tile.data(),b.tile.size());s.readall(b.x.data(),b.x.size());
             u32 t=0;
             for(auto &j:b.jobs){
@@ -102,7 +103,7 @@ int main(int argc,char **argv){
         int one=1;setsockopt(server.h,SOL_SOCKET,SO_REUSEADDR,&one,sizeof one);
 #endif
         require(bind(server.h,(sockaddr*)&addr,sizeof addr)==0&&listen(server.h,1)==0);
-        fprintf(stderr,"Acer Expert 0.9.4 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
+        fprintf(stderr,"Acer Expert 0.9.5 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
         Banks cache;
         for(;;){
             Socket s;sockaddr_in peer{};

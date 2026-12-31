@@ -1,0 +1,2 @@
+PASS subgroup=1 cold 110592, warm 0, replacement 110592, warm 0, output ratio 2.0
+PASS subgroup=0 cold 110592, warm 0, replacement 110592, warm 0, output ratio 2.0

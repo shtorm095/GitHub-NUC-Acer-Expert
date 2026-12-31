@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <memory>
 #include "wire.hpp"
 #include <thread>
 #include <system_error>
@@ -29,8 +30,26 @@ struct Mat {
         return y;
     }
 };
-struct Layer {Request r; Mat w[3]; uint64_t generation=0;};
-struct Batch {std::vector<Byte>x; std::vector<Route>jobs; std::vector<float>out,parts; std::array<Byte,512> tile{};u32 n=0;};
+// Shared immutable backing while a Vulkan submission can still read it.
+struct HostBytes {
+    std::shared_ptr<Byte> ptr;
+    size_t len=0,allocated=0;
+    Byte* data() const {return ptr.get();}
+    size_t size() const {return len;}
+    void fresh(size_t n){
+        if(len==n && ptr.use_count()==1)return;
+        constexpr size_t align=65536;
+        require(n && n<=size_t(1)<<32);
+        size_t rounded=(n+align-1)&~(align-1);
+        std::shared_ptr<Byte> base(new Byte[rounded+align-1],std::default_delete<Byte[]>());
+        ptr=std::shared_ptr<Byte>(base,reinterpret_cast<Byte*>((uintptr_t(base.get())+align-1)&~(align-1)));
+        len=n;allocated=rounded;
+    }
+    void resize(size_t n){if(n!=len)fresh(n);}
+    void assign(size_t n,Byte c){fresh(n);memset(data(),c,n);}
+};
+struct Layer {Request r; Mat w[3]; uint64_t generation=0; HostBytes host[3];};
+struct Batch {HostBytes x; std::vector<Route>jobs; std::vector<float>out,parts; std::array<Byte,512> tile{};u32 n=0;};
 inline int threads(){
     auto t=getenv("EX9_THREADS");
     return std::max(1,std::min(32,t?atoi(t):int(std::thread::hardware_concurrency())));
@@ -43,6 +62,8 @@ inline void eval(const Layer &l,Batch &b){
     const u32 d=l.r.dim;
     b.parts.clear();b.out.assign(b.n*d,0.f);
     if(b.jobs.empty())return;
+    static Vulkan *retired=nullptr;
+    if(retired && retired->complete()){delete retired;retired=nullptr;}
     if(cpu_only(l)){eval_tiles(l,b);return;}
     static std::unique_ptr<Vulkan> gpu;
     auto &state=decisions().at(l.r.layer);
@@ -50,7 +71,9 @@ inline void eval(const Layer &l,Batch &b){
     try{
         if(!gpu){gpu.reset(new Vulkan);gpu->init();}
         const auto start=us();
-        auto y=gpu->run(l,b);
+        bool automatic=!strcmp(getenv("EX9_GPU"),"auto");
+        int mode=state.selected>0?state.selected:(automatic?state.next():(getenv("EX9_VK_SPLIT")?2:1));
+        auto y=gpu->run(l,b,mode==2);
         if(y){
             size_t total=b.jobs.size()*d;
             std::vector<float> parts(total);
@@ -74,10 +97,11 @@ inline void eval(const Layer &l,Batch &b){
                     require(std::isfinite(sum[i])&&std::isfinite(b.out[i]));
                     worst=std::max(worst,std::abs(sum[i]-b.out[i])/(1+std::abs(b.out[i])));
                 }
-                state.selected=worst<=0.0001f && (strcmp(getenv("EX9_GPU"),"auto")||elapsed<cpu)?1:-1;
-                fprintf(stderr,"EX9 Vulkan layer=%u fused_error=%g gpu_us=%lld cpu_parallel_us=%lld checked=%zu selected=%d\n",
-                    l.r.layer,worst,(long long)elapsed,(long long)cpu,total,state.selected==1);
-                if(state.selected<0)return;
+                if(automatic)state.observe(mode,worst<=0.0001f,double(elapsed)/std::max<double>(1,cpu));
+                else state.selected=worst<=0.0001f?mode:-1;
+                fprintf(stderr,"EX9 Vulkan layer=%u %s_error=%g gpu_us=%lld cpu_parallel_us=%lld checked=%zu selected=%d samples=%d,%d\n",
+                    l.r.layer,mode==1?"fused":"split",worst,(long long)elapsed,(long long)cpu,total,state.selected,state.count[0],state.count[1]);
+                if(automatic || state.selected<0)return;
                 std::fill(b.out.begin(),b.out.end(),0.f);
             }
             b.parts.swap(parts);
@@ -85,6 +109,7 @@ inline void eval(const Layer &l,Batch &b){
             return;
         }
     }catch(...){
+        if(gpu && gpu->pending)retired=gpu.release();
         gpu.reset();gpu_disabled()=true;
         fprintf(stderr,"EX9 Vulkan unavailable, using CPU\n");
     }

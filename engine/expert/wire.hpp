@@ -39,6 +39,21 @@ inline sockaddr_in local(unsigned port) {
     sockaddr_in a{}; a.sin_family=AF_INET;a.sin_port=htons((unsigned short)port);
     a.sin_addr.s_addr=htonl(INADDR_LOOPBACK);return a;
 }
+struct Deadline {
+    double mean=0,dev=0;
+    int delay=0;
+    int millis()const{
+        int predicted=mean?int(std::min(60000.,mean*2+6*dev+250)):30000;
+        return std::min(60000,std::max({1500,delay,predicted}));
+    }
+    void failed(){delay=std::min(60000,2*millis());}
+    void observe(int64_t elapsed){
+        double t=std::max(0.001,elapsed/1000.);
+        if(!mean){mean=t;dev=t/2;}
+        else{dev=.75*dev+.25*std::max(t-mean,mean-t);mean+=.125*(t-mean);}
+        delay/=2;
+    }
+};
 struct Socket {
     handle h=bad;
     clock::time_point deadline{};
@@ -49,6 +64,13 @@ struct Socket {
     void options(int millis){
         int one=1;
         require(setsockopt(h,IPPROTO_TCP,TCP_NODELAY,(const char*)&one,sizeof one)==0);
+        timeout(millis);
+    }
+    void remaining(){
+        auto left=std::chrono::duration_cast<std::chrono::microseconds>(deadline-clock::now()).count();
+        require(left>0);timeout(int((left+999)/1000));
+    }
+    void timeout(int millis){
 #ifdef _WIN32
         DWORD t=(DWORD)millis;
 #else
@@ -60,25 +82,25 @@ struct Socket {
     void sendall(const void *p,size_t n){
         const char *b=(const char*)p;
         while(n){
-            require(clock::now()<deadline);int len=int(std::min<size_t>(n,1048576));
+            remaining();int len=int(std::min<size_t>(n,1048576));
 #ifdef _WIN32
             auto r=send(h,b,len,0);
 #else
             auto r=send(h,b,len,MSG_NOSIGNAL);
             if(r<0 && errno==EINTR)continue;
 #endif
-            require(r>0);b+=r;n-=r;
+            require(r>0 && clock::now()<=deadline);b+=r;n-=r;
         }
     }
     void readall(void *p,size_t n,size_t *received=nullptr){
         char *b=(char*)p;
         while(n){
-            require(clock::now()<deadline);int len=int(std::min<size_t>(n,1048576));
+            remaining();int len=int(std::min<size_t>(n,1048576));
             auto r=recv(h,b,len,0);
 #ifndef _WIN32
             if(r<0 && errno==EINTR)continue;
 #endif
-            require(r>0);b+=r;n-=r;if(received)*received+=size_t(r);
+            require(r>0 && clock::now()<=deadline);b+=r;n-=r;if(received)*received+=size_t(r);
         }
     }
 };

@@ -10,6 +10,7 @@ layout(binding=3,std430) readonly buffer X {uint x[];};
 layout(binding=4,std430) readonly buffer Jobs {uint jobs[];};
 layout(binding=5,std430) buffer Mid {uint mid[];};
 layout(binding=6,std430) writeonly buffer Out {float y[];};
+layout(binding=7,std430) buffer Scratch {float raw[];};
 layout(push_constant) uniform Params {uint d,h,b0,b1,b2,stage;} p;
 uint word(uint m,uint i){if(m==0)return gate[i];if(m==1)return up[i];return down[i];}
 uint load4(uint m,uint a){
@@ -77,12 +78,17 @@ void main(){
         y[dst*p.d+row]=proj(2,p.b2,row,task,e,p.d,p.h/256);
         return;
     }
+    if(p.stage==2||p.stage==3){
+        uint row=gl_GlobalInvocationID.x,m=p.stage-2;
+        raw[(task*2+m)*p.h+row]=proj(m,m==0?p.b0:p.b1,row,token,e,p.h,p.d/256);
+        return;
+    }
     uint tile=gl_WorkGroupID.x;
     float largest=0;
     for(uint k=i;k<256;k+=64){
         uint row=tile*256+k;
-        float g=proj(0,p.b0,row,token,e,p.h,p.d/256);
-        float u=proj(1,p.b1,row,token,e,p.h,p.d/256);
+        float g=p.stage==4?raw[task*2*p.h+row]:proj(0,p.b0,row,token,e,p.h,p.d/256);
+        float u=p.stage==4?raw[(task*2+1)*p.h+row]:proj(1,p.b1,row,token,e,p.h,p.d/256);
         float z=(g/(1.0+exp(-g)))*u;
         block[k]=z;largest=max(largest,abs(z));
     }

@@ -7,6 +7,7 @@ extern "C" void duo_weight_release(void);
 #include "expert.hpp"
 #include "ggml-cpu.h"
 #include "plan.hpp"
+#include "wire.hpp"
 #include <vector>
 #include <random>
 #include <stdexcept>
@@ -61,6 +62,13 @@ static void run(int n,bool fused,int il,int d=256,int h=256){
     ggml_free(c);
 }
 int main(){
+    ex5::Deadline timer; check(timer.millis()==30000);
+    timer.observe(1000); check(timer.millis()==1500);
+    timer.failed(); check(timer.millis()==3000);
+    timer.observe(3000000); check(timer.millis()>3000);
+    for(int i=0;i<10;i++)timer.failed();
+    check(timer.millis()==60000);
+    fprintf(stderr,"EX9 adaptive deadline passed\n");
     auto buffer=ggml_backend_buft_alloc_buffer(ggml_backend_cpu_buffer_type(),4096);
     check(buffer!=nullptr);
     ggml_backend_buffer_set_usage(buffer,GGML_BACKEND_BUFFER_USAGE_WEIGHTS);

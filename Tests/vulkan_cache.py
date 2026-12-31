@@ -25,7 +25,7 @@ def run(d):
         assert out[0]==out[1]
         return out[0]
 for portable in (False,True):
-    env=dict(os.environ,EX9_VK_TEST='1',EX9_GPU='on',EX9_THREADS='3')
+    env=dict(os.environ,EX9_VK_TEST='1',EX9_GPU='on',EX9_NO_IMPORT='1',EX9_THREADS='3')
     env.pop('EX9_VK_PORTABLE',None)
     if portable:env['EX9_VK_PORTABLE']='1'
     if 'VK_TEST_ROOT' in env:

@@ -66,13 +66,14 @@ struct Channel {
     Socket s; u32 seq=0; bool resume=false;
     int64_t retry=0;
     uint64_t epoch=0;
+    Deadline timing[128][2];
     Record records[128]{};
     void drop(int seconds=30){
         s.reset();seq=0;resume=false;retry=us()+seconds*1000000LL;
         for(auto &r:records)r=Record{};
     }
     void begin(Request &r,u32 op){
-        s.limit((op==LOAD||op==RESUME)?60000:10000);
+        s.limit(op==RUN?timing[r.layer][r.tokens>64].millis():(op==LOAD||op==RESUME)?60000:10000);
         r.seq=++seq;r.op=op;s.sendall(&r,sizeof r);
     }
     u32 ack(size_t expected){
@@ -143,11 +144,17 @@ struct Channel {
     u32 run(Request r,Batch &peer){
         r.tokens=peer.n;r.tasks=u32(peer.jobs.size());
         peer.out.resize(r.dim*r.tokens);
+        auto &timer=timing[r.layer][r.tokens>64];
+        auto started=us();
+        try{
         begin(r,RUN);
         s.sendall(peer.jobs.data(),peer.jobs.size()*sizeof(Route));s.sendall(peer.tile.data(),peer.tile.size());s.sendall(peer.x.data(),peer.x.size());
         auto work=ack(peer.out.size());s.readall(peer.out.data(),peer.out.size()*4);
         for(auto f:peer.out)require(std::isfinite(f));
+        timer.observe(us()-started);
+        if(getenv("EX9_VK_TEST"))fprintf(stderr,"EX9 next_rpc_ms=%d\n",timer.millis());
         return work;
+        }catch(...){timer.failed();throw;}
     }
 };
 static std::mutex guard;
