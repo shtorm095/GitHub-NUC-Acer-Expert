@@ -234,9 +234,25 @@ ggml_backend_dev_t ggml_backend_buft_get_device(ggml_backend_buffer_type_t buft)
 
 // Invalidate remote panels before a model's storage can be reused.
 #include <atomic>
+#include <mutex>
 extern "C" uint64_t duo_weight_epoch(void);
 static std::atomic<uint64_t> duo_epoch{0};
 extern "C" uint64_t duo_weight_epoch(void) { return duo_epoch.load(); }
+
+// A background copy may borrow a model pointer only within this epoch.
+static std::mutex & duo_storage() {
+    static auto * mutex = new std::mutex;
+    return *mutex;
+}
+extern "C" bool duo_weight_acquire(uint64_t expected);
+extern "C" void duo_weight_release(void);
+extern "C" bool duo_weight_acquire(uint64_t expected) {
+    duo_storage().lock();
+    if (expected == duo_epoch.load()) return true;
+    duo_storage().unlock();
+    return false;
+}
+extern "C" void duo_weight_release(void) { duo_storage().unlock(); }
 
 // backend buffer
 
@@ -265,7 +281,10 @@ void ggml_backend_buffer_free(ggml_backend_buffer_t buffer) {
         return;
     }
 
-    if (buffer->usage == GGML_BACKEND_BUFFER_USAGE_WEIGHTS) ++duo_epoch;
+    if (buffer->usage == GGML_BACKEND_BUFFER_USAGE_WEIGHTS) {
+        std::lock_guard<std::mutex> storage(duo_storage());
+        ++duo_epoch;
+    }
     if (buffer->iface.free_buffer != NULL) {
         buffer->iface.free_buffer(buffer);
     }

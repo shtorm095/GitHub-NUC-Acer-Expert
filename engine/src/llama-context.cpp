@@ -665,6 +665,11 @@ llama_context::llama_context(
         }
     }
 
+    if (model.arch == LLM_ARCH_QWEN4EXP && !hparams.vocab_only && !sched_child &&
+        !cparams.training && cparams.causal_attn && hparams.n_layer() > 0 && hparams.n_expert_used(0) == 8 && !moe_cache) {
+        ex5::preload(model);
+    }
+
     // registered last, so that a constructor that throws leaves no dangling child in the parent
     if (sched_child) {
         ctx_parent->ctx_children.push_back(this);

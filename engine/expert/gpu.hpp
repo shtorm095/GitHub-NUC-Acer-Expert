@@ -175,10 +175,18 @@ public:
     }
 };
 #undef EXVK
+inline bool &gpu_disabled(){static bool disabled=false;return disabled;}
+inline std::array<int,256> &gpu_decisions(){static std::array<int,256> decision{};return decision;}
+inline bool cpu_only(const Layer &l){
+    // If gate+up fell back, eval() uses CPU tiles for the entire expert.
+    const auto mode=getenv("EX9_GPU");
+    return !mode || (strcmp(mode,"on") && strcmp(mode,"auto")) || gpu_disabled() ||
+           gpu_decisions().at(l.r.layer*2)<0;
+}
 inline const float *project(const Layer &l,const Batch &b,bool single=false){
     static std::unique_ptr<Vulkan> gpu;
-    static bool disabled=false;
-    static std::array<int,256> decision{};
+    auto &disabled=gpu_disabled();
+    auto &decision=gpu_decisions();
     auto mode=getenv("EX9_GPU");
     if(disabled||!mode||(strcmp(mode,"on")&&strcmp(mode,"auto")))return nullptr;
     auto &active=decision.at(l.r.layer*2+single);

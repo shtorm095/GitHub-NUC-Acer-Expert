@@ -23,7 +23,7 @@ def call(path, body=None):
     with urlopen(req,timeout=60) as res:
         return json.load(res)
 
-env=dict(os.environ,EX9_LINK='loop',EX9_CHUNK='64',EX9_TEST='split',EX9_THREADS='3',EX9_GPU='off')
+env=dict(os.environ,EX9_LINK='loop',EX9_CHUNK='64',EX9_TEST='split',EX9_THREADS='3',EX9_GPU='auto',VK_DRIVER_FILES='/nonexistent/ex9-disabled.json',VK_ICD_FILENAMES='/nonexistent/ex9-disabled.json')
 with tempfile.TemporaryDirectory() as d:
     log=Path(d,'server.log')
     args=[sys.argv[1],'-m',sys.argv[3]]+'--host 127.0.0.1 --port 18655 -t 3 -tb 3 -ngl 0 --no-repack --no-warmup --offline -c 512 -ub 256 -b 256 -np 1 --no-webui'.split()
@@ -49,6 +49,7 @@ with tempfile.TemporaryDirectory() as d:
             assert os.WIFSTOPPED(os.waitpid(w.pid,os.WUNTRACED)[1])
             second=query()
             events=log.read_text()[offset:]
+            assert 'EX9 rescue_interruptible' in events
             assert 'mode=late_local' in events and 'mode=busy_local' in events,events[-500:]
             assert 'mode=fallback' not in events and 'mode=pipeline' not in events
             print('Completion returned while worker stopped. Late',events.count('mode=late_local'),'busy',events.count('mode=busy_local'))

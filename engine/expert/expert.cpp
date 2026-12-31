@@ -1,4 +1,8 @@
 #include "expert.hpp"
+#include "../src/llama-model.h"
+#include <thread>
+extern "C" bool duo_weight_acquire(uint64_t);
+extern "C" void duo_weight_release(void);
 #include "resident.hpp"
 #include "plan.hpp"
 #include "ggml-backend.h"
@@ -271,19 +275,29 @@ struct Upload {
         auto a=us();epoch=link5.epoch;layer=l.r.layer;
         n=Channel::count(l.r);require(n>0);
         address=l.w[2].data;
-        std::array<std::vector<Byte>,3> owned;
-        for(int i=0;i<3;i++){
-            const size_t stride=span(l.r,i);
-            auto &w=l.w[i];
-            owned[i].resize(stride*n);
-            for(unsigned e=0;e<n;e++)memcpy(owned[i].data()+stride*e,w.data+w.stride*e,stride);
-        }
-        active=transport().enqueue(std::packaged_task<void()>([r=l.r,data=std::move(owned)]{
-            Layer bank{};bank.r=r;
-            for(int i=0;i<3;i++)bank.w[i]={data[i].data(),span(r,i),r.bits[i]};
+        active=transport().enqueue(std::packaged_task<void()>([l,generation=epoch,count=n]{
+            const auto start=us();
+            std::array<std::vector<Byte>,3> owned;
+            Layer bank{};bank.r=l.r;
+            size_t bytes=0;
+            for(int i=0;i<3;i++){
+                if(duo_weight_epoch()!=generation)return;
+                const size_t stride=span(l.r,i);
+                owned[i].resize(stride*count);
+                bytes+=owned[i].size();
+                for(unsigned e=0;e<count;e++){
+                    // Borrow only for one expert. No allocation, hashing or socket I/O under this lock.
+                    if(!duo_weight_acquire(generation))return;
+                    memcpy(owned[i].data()+stride*e,l.w[i].data+l.w[i].stride*e,stride);
+                    duo_weight_release();
+                }
+                bank.w[i]={owned[i].data(),stride,l.r.bits[i]};
+            }
+            if(duo_weight_epoch()!=generation)return;
+            fprintf(stderr,"EX9 load_staged layer=%u staging_us=%lld bytes=%zu\n",l.r.layer,(long long)(us()-start),bytes);
             link5.load_bank(bank,true);
         }));
-        fprintf(stderr,"EX9 load_async layer=%u staging_us=%lld\n",layer,(long long)(us()-a));
+        fprintf(stderr,"EX9 load_async layer=%u enqueue_us=%lld\n",layer,(long long)(us()-a));
     }
 };
 static Upload upload;
@@ -342,6 +356,85 @@ static bool harvest(){
     }
     return true;
 }
+static bool tracked(const ggml_tensor *w){
+    return w && w->data && w->buffer && ggml_backend_buffer_is_host(w->buffer) &&
+           ggml_backend_buffer_get_usage(w->buffer)==GGML_BACKEND_BUFFER_USAGE_WEIGHTS;
+}
+// Only descriptors are queued. The transport owns at most one staging bank.
+// All socket users and completion publication share the graph's guard.
+class Warmup {
+    std::condition_variable changed;
+    std::vector<Layer> banks;
+    uint64_t generation=0;
+    bool stop=false;
+    std::thread thread;
+    void run(){
+        std::unique_lock<std::mutex> hold(guard);
+        while(!stop){
+            changed.wait(hold,[this]{return stop||!banks.empty();});
+            if(stop)break;
+            if(generation!=duo_weight_epoch()){banks.clear();continue;}
+            if(!pending.job && upload.poll() && harvest()){
+                if(us()<link5.retry){banks.clear();continue;}
+                try{
+                    auto &l=banks.back();
+                    link5.identify(l);
+                    if(generation!=link5.epoch){banks.clear();continue;}
+                    if(link5.records[l.r.layer].cached){
+                        banks.pop_back();
+                        if(banks.empty())fprintf(stderr,"EX9 preload_complete\n");
+                        continue;
+                    }
+                    upload.start(l);
+                }catch(...){banks.clear();fprintf(stderr,"EX9 preload_cancelled\n");}
+            }
+            changed.wait_for(hold,std::chrono::milliseconds(3));
+        }
+    }
+public:
+    Warmup():thread([this]{run();}){}
+    ~Warmup(){
+        { std::lock_guard<std::mutex> hold(guard);stop=true; }
+        changed.notify_one();
+        thread.join();
+    }
+    void schedule(std::vector<Layer> layers){
+        std::lock_guard<std::mutex> hold(guard);
+        generation=duo_weight_epoch();
+        banks=std::move(layers);
+        fprintf(stderr,"EX9 preload_begin banks=%zu\n",banks.size());
+        changed.notify_one();
+    }
+};
+void preload(const llama_model &model) noexcept {
+    try{
+        if(!tile() || option("EX9_PRELOAD")=="off" ||
+           (option("EX9_LINK")=="loop" && (option("EX9_TEST")=="local"||option("EX9_TEST")=="tiles")))return;
+        std::vector<Layer> banks;
+        // Last FFN normally sees only the output token. Other cases load on demand.
+        for(int il=std::min<int>(128,int(model.hparams.n_layer())-1)-1;il>=0;--il){
+            if(size_t(il)>=model.layers.size())continue;
+            const auto &m=model.layers[il];
+            auto down=m.ffn_down_exps, fused=m.ffn_gate_up_exps;
+            auto gate=fused?fused:m.ffn_gate_exps, up=m.ffn_up_exps;
+            if(!m.ffn_gate_inp || !tracked(down))continue;
+            auto h=down->ne[0],d=down->ne[1],e=down->ne[2];
+            if(d<256||d>4096||d%256||h<256||h>2048||h%256||e<8||e>512)continue;
+            auto valid=[&](ggml_tensor *w,int64_t a,int64_t b){
+                return tracked(w)&&bits(w)&&ggml_is_contiguous(w)&&w->ne[0]==a&&w->ne[1]==b&&w->ne[2]==e&&w->ne[3]==1;
+            };
+            if(!valid(down,h,d)||!valid(gate,d,fused?2*h:h)||(!fused&&!valid(up,d,h)))continue;
+            Layer l{};l.r.layer=il;l.r.ff=h;l.r.dim=d;l.r.count=e;
+            l.w[0]=view(gate);l.w[1]=fused?view(gate,gate->nb[1]*h):view(up);l.w[2]=view(down);
+            for(int i=0;i<3;i++)l.r.bits[i]=l.w[i].bits;
+            banks.push_back(l);
+        }
+        if(banks.empty())return;
+        transport(); // join scheduler before transport at process exit
+        static Warmup scheduler;
+        scheduler.schedule(std::move(banks));
+    }catch(...){fprintf(stderr,"EX9 preload_unavailable\n");}
+}
 static void finish(ggml_tensor *dst,int ith,int,void*){
     if(ith)return;
     std::lock_guard<std::mutex> hold(guard);
@@ -398,7 +491,8 @@ static void finish(ggml_tensor *dst,int ith,int,void*){
         prefix.x=f.peer.x; prefix.n=f.peer.n;
         // Each rescue thread stops between expert groups if the original
         // reply arrives. Only the graph thread consumes the future.
-        if(late && option("EX9_GPU")=="off"){
+        if(late && cpu_only(l)){
+            fprintf(stderr,"EX9 rescue_interruptible layer=%u\n",l.r.layer);
             prefix.out.assign(size_t(prefix.n)*l.r.dim,0.f);
             bool complete=eval_tiles(l,prefix,[&]{return ready(f);});
             if(!complete || ready(f)){
@@ -464,7 +558,7 @@ static void compute(ggml_tensor *dst,int ith,int,void *arg){
             ch.identify(l);
             if(!state.cached){
                 if(uintptr_t(arg)&2048){
-                    upload.start(l);
+                    if(tracked(down)&&tracked(g)&&(!up||tracked(up)))upload.start(l);
                     available=false;
                 }else{
                     // Standalone preflight must check the peer before installation.

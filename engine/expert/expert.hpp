@@ -1,7 +1,9 @@
 #pragma once
 #include "ggml.h"
 #include <functional>
+struct llama_model;
 namespace ex5 {
+void preload(const llama_model &) noexcept;
 int tile();
 bool tuning();
 bool has_next();

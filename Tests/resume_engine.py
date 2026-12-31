@@ -24,10 +24,10 @@ def call(path, body=None):
     with urlopen(req,timeout=60) as res:
         return json.load(res)
 
-env=dict(os.environ,EX9_LINK='loop',EX9_CHUNK='64',EX9_TEST='split',EX9_THREADS='3',EX9_GPU='off')
+env=dict(os.environ,EX9_LINK='loop',EX9_CHUNK='64',EX9_TEST='split',EX9_THREADS='3',EX9_GPU='off',LLAMA_KV_ROWS_DISABLE='1')
 with tempfile.TemporaryDirectory() as d:
     log=Path(d,'server.log')
-    args=[sys.argv[1],'-m',sys.argv[3]]+'--host 127.0.0.1 --port 18655 -t 3 -tb 3 -ngl 0 --no-repack --no-warmup --offline -c 512 -ub 256 -b 256 -np 1 --no-webui'.split()
+    args=[sys.argv[1],'-m',sys.argv[3]]+'--host 127.0.0.1 --port 18655 -t 3 -tb 3 -ngl 0 --verbosity 4 --kv-unified --no-repack --no-warmup --offline -c 512 -ub 256 -b 256 -np 1 --no-webui'.split()
     def run(pass_id):
         log=Path(d,'server'+str(pass_id)+'.log')
         with process(args,env,log) as p:
@@ -38,6 +38,13 @@ with tempfile.TemporaryDirectory() as d:
                 except OSError:pass
                 time.sleep(.1)
             else: raise TimeoutError()
+            for _ in range(500):
+                if 'EX9 preload_complete' in log.read_text():break
+                time.sleep(.01)
+            cold=log.read_text()
+            assert 'LLAMA_KV_ROWS_DISABLE set' in cold,cold[-1800:]
+            assert 'EX9 preload_complete' in cold and cold.count('EX9 load_staged')==2 and cold.count('EX9 load_commit')==2,cold[-1200:]
+            print('PASS background staging and ACK before first prompt',pass_id,flush=True)
             body=json.dumps(dict(prompt=[4,6,9,10]*64,n_probs=6,n_predict=4,ignore_eos=True,temperature=0,cache_prompt=False,return_tokens=True)).encode()
             def query():
                 r=call('completion',body)

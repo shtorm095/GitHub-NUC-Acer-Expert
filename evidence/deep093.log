@@ -1,0 +1,50 @@
+top6 max logprob error 0.0
+solo 64 [10, 44, 114, 114]
+top6 max logprob error 0.0
+solo 64 [113, 113, 113, 113]
+top6 max logprob error 0.0005383491516113281
+split 64 [10, 44, 114, 114]
+top6 max logprob error 9.822845458984375e-05
+split 64 [113, 113, 113, 113]
+top6 max logprob error 0.0005383491516113281
+split 64 [10, 44, 114, 114]
+top6 max logprob error 9.822845458984375e-05
+split 64 [113, 113, 113, 113]
+top6 max logprob error 0.0005383491516113281
+split 64 [10, 44, 114, 114]
+top6 max logprob error 9.822845458984375e-05
+split 64 [113, 113, 113, 113]
+joined 882 late 18 busy 9
+RPCs 789 compute overlap estimated positive 751 across layers 172
+boundaries 179 positive overlap 176
+top6 max logprob error 0.0002651214599609375
+split 128 [10, 44, 114, 114]
+top6 max logprob error 4.76837158203125e-07
+split 128 [113, 113, 113, 113]
+top6 max logprob error 0.0002651214599609375
+split 128 [10, 44, 114, 114]
+top6 max logprob error 4.76837158203125e-07
+split 128 [113, 113, 113, 113]
+top6 max logprob error 0.0002651214599609375
+split 128 [10, 44, 114, 114]
+top6 max logprob error 4.76837158203125e-07
+split 128 [113, 113, 113, 113]
+joined 459 late 9 busy 7
+RPCs 372 compute overlap estimated positive 344 across layers 171
+boundaries 185 positive overlap 175
+top6 max logprob error 0.0005383491516113281
+auto 64 [10, 44, 114, 114]
+top6 max logprob error 9.822845458984375e-05
+auto 64 [113, 113, 113, 113]
+top6 max logprob error 0.0005383491516113281
+auto 64 [10, 44, 114, 114]
+top6 max logprob error 9.822845458984375e-05
+auto 64 [113, 113, 113, 113]
+top6 max logprob error 0.0005383491516113281
+auto 64 [10, 44, 114, 114]
+top6 max logprob error 9.822845458984375e-05
+auto 64 [113, 113, 113, 113]
+joined 426 late 28 busy 27
+RPCs 328 compute overlap estimated positive 264 across layers 79
+boundaries 98 positive overlap 87
+HTTP OK

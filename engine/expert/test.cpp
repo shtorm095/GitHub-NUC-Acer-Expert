@@ -1,4 +1,9 @@
 #include <cstring>
+#include <future>
+#include "ggml-backend.h"
+extern "C" uint64_t duo_weight_epoch(void);
+extern "C" bool duo_weight_acquire(uint64_t);
+extern "C" void duo_weight_release(void);
 #include "expert.hpp"
 #include "ggml-cpu.h"
 #include "plan.hpp"
@@ -56,6 +61,19 @@ static void run(int n,bool fused,int il,int d=256,int h=256){
     ggml_free(c);
 }
 int main(){
+    auto buffer=ggml_backend_buft_alloc_buffer(ggml_backend_cpu_buffer_type(),4096);
+    check(buffer!=nullptr);
+    ggml_backend_buffer_set_usage(buffer,GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
+    auto epoch=duo_weight_epoch();
+    check(duo_weight_acquire(epoch));
+    std::promise<void> started;
+    auto unload=std::async(std::launch::async,[&]{started.set_value();ggml_backend_buffer_free(buffer);});
+    started.get_future().wait();
+    auto waiting=unload.wait_for(std::chrono::milliseconds(15));
+    duo_weight_release();
+    unload.get();
+    check(waiting==std::future_status::timeout && !duo_weight_acquire(epoch));
+    fprintf(stderr,"EX9 unload guard passed\n");
     ggml_cpu_init();
     unsigned hist[9]={};hist[8]=64;
     ex5::Plan q;check(!q.limit(hist,512,64));

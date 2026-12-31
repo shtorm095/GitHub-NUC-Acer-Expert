@@ -3,6 +3,7 @@ set -eu
 umask 077
 read -r EX9_LINK EX9_CHUNK EX9_GPU < /duo/expert09/mode
 export EX9_NAT=bridge EX9_LINK EX9_CHUNK EX9_GPU
+export LLAMA_KV_ROWS_DISABLE=1
 unset EX9_TEST EX9_VK_TEST EX9_PIPE
 : >/tmp/expert09.log
 : >/tmp/expert09-weights.log
@@ -20,6 +21,7 @@ record() {
                 fi
                 if (( ++count > 500 )); then : >/tmp/expert09.log; count=1; fi
                 printf '%(%F %T)T %.450s\n' -1 "$line" >>/tmp/expert09.log ;;
+            *) printf '%s\n' "$line" >&2 ;;
         esac
     done
 }
