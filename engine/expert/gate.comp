@@ -1,52 +1,111 @@
 #version 450
-// A work item computes one projection row for one routed token.
-// All offsets are in bytes. Q8_K input and Q4/5/6_K weights are little endian.
+#ifdef SUBGROUP
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#endif
 layout(local_size_x=64) in;
-layout(binding=0,std430) readonly buffer Matrix {uint w[];};
-layout(binding=1,std430) readonly buffer X {uint x[];};
-layout(binding=2,std430) readonly buffer Jobs {uint jobs[];};
-layout(binding=3,std430) writeonly buffer Out {float y[];};
-layout(push_constant) uniform Params {uint blocks, rows, bits, bytes, start;} p;
-int v(uint i){return int(w[i>>2]>>((i&3)*8))&255;}
+layout(binding=0,std430) readonly buffer Gate {uint gate[];};
+layout(binding=1,std430) readonly buffer Up {uint up[];};
+layout(binding=2,std430) readonly buffer Down {uint down[];};
+layout(binding=3,std430) readonly buffer X {uint x[];};
+layout(binding=4,std430) readonly buffer Jobs {uint jobs[];};
+layout(binding=5,std430) buffer Mid {uint mid[];};
+layout(binding=6,std430) writeonly buffer Out {float y[];};
+layout(push_constant) uniform Params {uint d,h,b0,b1,b2,stage;} p;
+uint word(uint m,uint i){if(m==0)return gate[i];if(m==1)return up[i];return down[i];}
+uint load4(uint m,uint a){
+    uint w=word(m,a/4);
+    // Q6_K alternates aligned and half-word aligned blocks.
+    if((a&2u)!=0u)w=(w>>16)|(word(m,a/4+1)<<16);
+    return w;
+}
+int v(uint m,uint i){return int(word(m,i>>2)>>((i&3)*8))&255;}
 int s(int a){return a>=128?a-256:a;}
-float f(uint i){return unpackHalf2x16(w[i>>2]>>((i&2)*8)).x;}
-void main(){
-    uint row=gl_GlobalInvocationID.x,task=gl_GlobalInvocationID.y;
-    uint token=jobs[task*3],e=jobs[task*3+1];
-    uint offset=(e*p.rows+row)*p.blocks*p.bytes;
+float f(uint m,uint i){return unpackHalf2x16(word(m,i>>2)>>((i&2)*8)).x;}
+ivec4 bytes4(uint w){
+    return ivec4((uvec4(w)>>uvec4(0,8,16,24))&255u);
+}
+uint inputWord(uint m,uint a){if(m==2)return mid[a];return x[a];}
+int sum4(ivec4 a){return (a.x+a.y)+(a.z+a.w);}
+float proj(uint m,uint bits,uint row,uint token,uint e,uint rows,uint blocks){
+    uint stride=bits==4?144:bits==5?176:210;
+    uint offset=(e*rows+row)*blocks*stride;
     float result=0;
-    for(uint b=0;b<p.blocks;b++){
-        uint a=offset+b*p.bytes, base=(token*p.blocks+b)*73;
+    for(uint b=0;b<blocks;b++){
+        uint a=offset+b*stride, base=(token*blocks+b)*(m==2?65:73);
         int sum=0,mn=0;
-        if(p.bits==6){
+        if(bits==6){
             for(uint j=0;j<16;j++){
                 uint halfbase=j/8,group=(j/2)%4;
                 uint low=a+halfbase*64+(group%2)*32+(j%2)*16;
-                int dotv=0;
-                for(uint i=0;i<16;i++){
-                    int hi=v(a+128+halfbase*32+(j%2)*16+i);
-                    int q=((v(low+i)>>(group>=2?4:0))&15)|(((hi>>(2*group))&3)<<4);
-                    dotv+=(q-32)*bitfieldExtract(int(x[base+1+4*j+i/4]),int(i%4)*8,8);
+                ivec4 dotv=ivec4(0);
+                for(uint i=0;i<4;i++){
+                    uint hi=load4(m,a+128+halfbase*32+(j%2)*16+i*4);
+                    uint q=((load4(m,low+i*4)>>(group>=2?4:0))&0x0f0f0f0fu)|(((hi>>(2*group))&0x03030303u)<<4);
+                    ivec4 z=bytes4(inputWord(m,base+1+4*j+i)^0x80808080u)-128;
+                    dotv+=(bytes4(q)-32)*z;
                 }
-                sum+=s(v(a+192+j))*dotv;
+                sum+=s(v(m,a+192+j))*sum4(dotv);
             }
-            result+=uintBitsToFloat(x[base])*f(a+208)*float(sum);
+            result+=uintBitsToFloat(inputWord(m,base))*f(m,a+208)*float(sum);
         }else{
             for(uint j=0;j<8;j++){
                 uint sc=a+4;
-                int scale=j<4?v(sc+j)&63:(v(sc+j+4)&15)|((v(sc+j-4)>>6)<<4);
-                int bias=j<4?v(sc+j+4)&63:(v(sc+j+4)>>4)|((v(sc+j)>>6)<<4);
-                int dotv=0,bs=0;
-                for(uint i=0;i<32;i++){
-                    int low=(v(a+(p.bits==5?48:16)+j/2*32+i)>>(4*(j%2)))&15;
-                    int q=low+(p.bits==5?((v(a+16+i)>>j)&1)*16:0);
-                    int z=bitfieldExtract(int(x[base+1+8*j+i/4]),int(i%4)*8,8);
-                    dotv+=q*z;bs+=z;
+                int scale=j<4?v(m,sc+j)&63:(v(m,sc+j+4)&15)|((v(m,sc+j-4)>>6)<<4);
+                int bias=j<4?v(m,sc+j+4)&63:(v(m,sc+j+4)>>4)|((v(m,sc+j)>>6)<<4);
+                ivec4 dotv=ivec4(0),bs=ivec4(0);
+                for(uint i=0;i<8;i++){
+                    uint q=(load4(m,a+(bits==5?48:16)+j/2*32+i*4)>>(4*(j%2)))&0x0f0f0f0fu;
+                    if(bits==5)q|=((load4(m,a+16+i*4)>>j)&0x01010101u)<<4;
+                    ivec4 z=bytes4(inputWord(m,base+1+8*j+i)^0x80808080u)-128;
+                    dotv+=bytes4(q)*z;bs+=z;
                 }
-                sum+=scale*dotv;mn+=bias*bs;
+                sum+=scale*sum4(dotv);mn+=bias*sum4(bs);
             }
-            result+=uintBitsToFloat(x[base])*(f(a)*float(sum)-f(a+2)*float(mn));
+            result+=uintBitsToFloat(inputWord(m,base))*(f(m,a)*float(sum)-f(m,a+2)*float(mn));
         }
     }
-    y[p.start+task*p.rows+row]=result;
+    return result;
+}
+shared float block[256];
+shared float peak[64];
+shared float scale;
+void main(){
+    uint task=gl_WorkGroupID.y, i=gl_LocalInvocationID.x;
+    uint token=jobs[task*4],e=jobs[task*4+1],dst=jobs[task*4+2];
+    if(p.stage==1){
+        uint row=gl_GlobalInvocationID.x;
+        y[dst*p.d+row]=proj(2,p.b2,row,task,e,p.d,p.h/256);
+        return;
+    }
+    uint tile=gl_WorkGroupID.x;
+    float largest=0;
+    for(uint k=i;k<256;k+=64){
+        uint row=tile*256+k;
+        float g=proj(0,p.b0,row,token,e,p.h,p.d/256);
+        float u=proj(1,p.b1,row,token,e,p.h,p.d/256);
+        float z=(g/(1.0+exp(-g)))*u;
+        block[k]=z;largest=max(largest,abs(z));
+    }
+#ifdef SUBGROUP
+    float best=subgroupMax(largest);
+    if(subgroupElect())peak[gl_SubgroupID]=best;
+    uint count=gl_NumSubgroups;
+#else
+    peak[i]=largest;
+    uint count=64;
+#endif
+    barrier();
+    uint base=(task*(p.h/256)+tile)*65;
+    if(i==0){
+        float mx=0;
+        for(uint k=0;k<count;k++)mx=max(mx,peak[k]);
+        float signedMax=0;
+        for(uint k=0;k<256;k++)if(abs(block[k])==mx){signedMax=block[k];break;}
+        scale=mx==0?0:-127.0/signedMax;
+        mid[base]=floatBitsToUint(mx==0?0:1.0/scale);
+    }
+    barrier();
+    uint packed=0;
+    for(uint k=0;k<4;k++)packed|=(uint(int(roundEven(scale*block[4*i+k])))&255u)<<(8*k);
+    mid[base+1+i]=packed;
 }

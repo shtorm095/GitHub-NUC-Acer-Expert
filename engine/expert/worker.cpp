@@ -60,7 +60,8 @@ static void session(Socket &s,Banks &cache){
             }
             if(!models.count(r.layer)){
                 require(used+n<=(size_t(12)<<30));
-                auto &fresh=models[r.layer];fresh.l.r=r;fresh.key=key;used+=n;
+                static uint64_t serial=0;
+                auto &fresh=models[r.layer];fresh.l.generation=++serial;fresh.l.r=r;fresh.key=key;used+=n;
             }
             auto &m=models.at(r.layer);
             size_t offset=m.received;
@@ -101,7 +102,7 @@ int main(int argc,char **argv){
         int one=1;setsockopt(server.h,SOL_SOCKET,SO_REUSEADDR,&one,sizeof one);
 #endif
         require(bind(server.h,(sockaddr*)&addr,sizeof addr)==0&&listen(server.h,1)==0);
-        fprintf(stderr,"Acer Expert 0.9.2 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
+        fprintf(stderr,"Acer Expert 0.9.4 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
         Banks cache;
         for(;;){
             Socket s;sockaddr_in peer{};

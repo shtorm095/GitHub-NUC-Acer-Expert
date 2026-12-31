@@ -545,6 +545,17 @@ static void compute(ggml_tensor *dst,int ith,int,void *arg){
     u32 il=(uintptr_t(arg)&255)/2,kind=uintptr_t(arg)%2;
     auto down=dst->src[3],g=dst->src[4],up=dst->src[5];
     Layer l;auto &r=l.r;
+    // Two live models may share the global storage epoch. Assign a distinct
+    // serial on every source change, even if their layer IDs match.
+    struct Source {uint64_t epoch=0,serial=0; const void *gate=nullptr,*up=nullptr,*down=nullptr;};
+    static Source sources[128];
+    static uint64_t serial=0;
+    auto &source=sources[il];
+    auto epoch=duo_weight_epoch();
+    if(!tracked(down)||!tracked(g)||(up&&!tracked(up))||source.epoch!=epoch||
+       source.gate!=g->data||source.up!=(up?up->data:nullptr)||source.down!=down->data)
+        source={epoch,++serial,g->data,up?up->data:nullptr,down->data};
+    l.generation=source.serial;
     r.layer=il;r.dim=dst->ne[0];r.ff=down->ne[0];r.count=down->ne[2];
     l.w[0]=view(g);l.w[1]=up?view(up):view(g,g->nb[1]*r.ff);l.w[2]=view(down);
     for(int i=0;i<3;i++)r.bits[i]=l.w[i].bits;

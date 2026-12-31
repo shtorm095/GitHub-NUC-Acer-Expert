@@ -1,4 +1,4 @@
-"""Install the Expert 0.9.3 build into an existing NUC Media Direct container."""
+"""Install the Expert 0.9.4 build into an existing NUC Media Direct container."""
 import ast,base64,fcntl,gzip,hashlib,json,os,pwd,re,runpy,stat,subprocess as sp,sys,tempfile,time
 from pathlib import Path
 BASE=Path('/opt/nuc-media')
@@ -245,11 +245,11 @@ def route(mode):
 def status():
     secure(STORE)
     info=json.loads((STORE/'state.json').read_text())
-    print('Expert 0.9.3 | '+info['stage'])
+    print('Expert 0.9.4 | '+info['stage'])
     if info['stage']!='active':return
     i=inspect()
     print('Настройки', (BIN/'mode').read_text().strip())
-    need(engine({'id':i['Id']}),'Процесс Expert 0.9.3 не найден')
+    need(engine({'id':i['Id']}),'Процесс Expert 0.9.4 не найден')
     log=docker('exec',i['Id'],'tail','-n','500','/tmp/expert09.log')
     show_overlap(log)
     banks=docker('exec',i['Id'],'tail','-n','256','/tmp/expert09-weights.log')
@@ -322,7 +322,7 @@ def install(args):
         put(RUN,files['run.sh'],0o755);put(APP,new,info['app_mode'])
         restart(info,m);need(engine(info),'Не запущен новый движок')
         info['stage']='active';save(info)
-        print('Expert 0.9.3 запущен. Чат и MCP отвечают. Для статистики выполните sudo nuc-media acer')
+        print('Expert 0.9.4 запущен. Чат и MCP отвечают. Для статистики выполните sudo nuc-media acer')
     except BaseException:
         if info['stage'] in ('switching','active'):restore(info)
         else:info['stage']='restored';save(info)
