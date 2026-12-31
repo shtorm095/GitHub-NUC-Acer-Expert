@@ -2,6 +2,7 @@ build/
 engine/out/
 START.cmd
 Acer/Login.ps1
+Acer/Vulkan.ps1
 Acer/*.exe
 NUC/manage.py
 NUC/expert-test

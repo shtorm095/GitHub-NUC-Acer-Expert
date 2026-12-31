@@ -1,0 +1,53 @@
+﻿param([switch]$Install)
+$ErrorActionPreference = 'Stop'
+if (-not $Install) {
+    $probe = Join-Path $PSScriptRoot 'VulkanProbe.exe'
+    if ((Get-FileHash -LiteralPath $probe -Algorithm SHA256).Hash -ne '__PROBE__') {throw 'VulkanProbe checksum mismatch'}
+    & $probe
+    if ($LASTEXITCODE -eq 0) {exit 0}
+    Write-Host 'Встроенная Radeon недоступна через Vulkan. Поиск подходящего драйвера через Windows Update.'
+    $argsLine = '-NoProfile -File "' + $PSCommandPath + '" -Install'
+    $p = Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -Verb RunAs -Wait -PassThru -ArgumentList $argsLine
+    if ($p.ExitCode -eq 3010) {Write-Host 'Перезагрузите Acer и снова выберите G > 1.'; exit 3010}
+    if ($p.ExitCode -ne 0) {throw 'Windows Update не завершил установку. Сохраните режим CPU.'}
+    & $probe
+    if ($LASTEXITCODE -ne 0) {throw 'Vulkan пока недоступен. Используйте CPU и проверьте драйвер Acer.'}
+    exit 0
+}
+try {
+    $dev = @(Get-CimInstance Win32_VideoController | Where-Object { $_.PNPDeviceID -like 'PCI\VEN_1002&*' })
+    if ($dev.Count -ne 1) {throw 'Не обнаружена ровно одна видеокарта AMD. Автоустановка отменена.'}
+    $ids = @( (Get-PnpDeviceProperty -InstanceId $dev[0].PNPDeviceID -KeyName 'DEVPKEY_Device_HardwareIds').Data )
+    $session = New-Object -ComObject Microsoft.Update.Session
+    $searcher = $session.CreateUpdateSearcher()
+    $res = $searcher.Search("IsInstalled=0 and IsHidden=0 and Type='Driver'")
+    if ($res.ResultCode -ne 2) {throw 'Ошибка поиска Windows Update'}
+    $matchesForGPU = @()
+    foreach ($u in $res.Updates) {
+        if ($u.DriverClass -eq 'Display' -and $ids -contains $u.DriverHardwareID -and -not $u.BrowseOnly -and -not $u.IsBeta -and -not $u.InstallationBehavior.CanRequestUserInput) {
+            $matchesForGPU += $u
+        }
+    }
+    if ($matchesForGPU.Count -ne 1) {throw 'Нет однозначного рекомендуемого обновления дисплея. Проверьте драйвер на сайте Acer.'}
+    $driver = $matchesForGPU[0]
+    Write-Host $driver.Title
+    if (-not $driver.EulaAccepted) {Write-Host $driver.EulaText}
+    if ((Read-Host 'Сохраните работу. Принять условия и установить этот драйвер? Y/N') -ne 'Y') {exit 1}
+    if (-not $driver.EulaAccepted) {$driver.AcceptEula()}
+    $set = New-Object -ComObject Microsoft.Update.UpdateColl
+    [void]$set.Add($driver)
+    $downloader = $session.CreateUpdateDownloader()
+    $downloader.Updates = $set
+    if ($downloader.Download().ResultCode -ne 2) {throw 'Ошибка загрузки'}
+    $installer = $session.CreateUpdateInstaller()
+    if ($installer.RebootRequiredBeforeInstallation) {exit 3010}
+    $installer.Updates = $set
+    $result = $installer.Install()
+    if ($result.ResultCode -ne 2 -or $result.GetUpdateResult(0).ResultCode -ne 2) {throw 'Ошибка установки драйвера'}
+    if ($result.RebootRequired) {exit 3010}
+    exit 0
+} catch {
+    Write-Host $_.Exception.Message
+    [void](Read-Host 'Enter')
+    exit 1
+}
