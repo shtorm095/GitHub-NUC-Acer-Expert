@@ -1,0 +1,48 @@
+"""Run extracted production search loop with deterministic fixtures. No network."""
+import ast,json,sys,time,tempfile,types
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'NUC'))
+import manage as m
+def check(src):
+    code=m.patch(Path(src).read_bytes(),(m.HERE/'run.sh').read_bytes())
+    tree=ast.parse(code)
+    names={'expert_results','expert_key','expert_bound'}
+    nodes=[x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name in names]
+    run=next(x for x in tree.body if isinstance(x,ast.ClassDef) and x.name=='Run')
+    nodes+=[x for x in run.body if isinstance(x,ast.FunctionDef) and x.name in ('tool_results','work_part','expert_original')]
+    ctx=dict(json=json,time=time,SEARCH_NAMES=('web_search',),number_input=lambda *_:None,keep_sent=lambda *_:None,
+             contextlib=__import__('contextlib'),api=lambda *a,**k:dict(modalities=dict(vision=False)))
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),'test-direct','exec'),ctx)
+    def state():
+        r=types.SimpleNamespace(s=dict(last='answer',e6_file=True,step=0,body=dict(messages=[],tools=[1],tool_choice='auto')),check_text='check',conv='fixture',fixing=False)
+        r.start_batch=lambda chunk:None
+        return r
+    r=state()
+    batches=[]
+    def group(calls,start):
+        batches.append(len(calls))
+        for i,c in enumerate(calls):
+            yield i,c,[dict(text='OK')],dict(failed=False)
+    r.tool_group=group
+    def search(q):return dict(function=dict(name='web_search',arguments=json.dumps(dict(query=q))))
+    calls=[search('ABC DEF'),search('ABC   DEF'),search('XYZ')]
+    result=list(ctx['tool_results'](r,calls))
+    assert batches==[2] and len(result)==3 and result[1][-1]['duplicate']
+    for i in range(2):list(ctx['tool_results'](r,calls))
+    ctx['expert_bound'](r)
+    assert 'tools' not in r.s['body'] and batches==[2]
+    for step,elapsed,stop in [(0,0,False),(1,359,False),(2,361,True),(5,30,False),(6,30,True)]:
+        r=state();r.s.update(step=step,e6_started=time.time()-elapsed)
+        ctx['expert_bound'](r)
+        assert ('tools' not in r.s['body'])==stop and ('tool_choice' not in r.s['body'])==stop
+    r=state();r.s.update(step=8,e6_file=False);ctx['expert_bound'](r)
+    assert 'tools' in r.s['body']
+    r=state();r.s.update(step=6);r.save=lambda:None
+    r.require_source=False;r.missed=lambda out:[];r.mend=lambda out:None
+    r.turn=lambda:dict(finish='stop',content='Ответ',calls={1:search('late')})
+    answers=[]
+    r.finish=lambda out,calls:answers.append((out['content'],calls))
+    ctx['work_part'](r,8192)
+    assert len(answers)==1 and 'Лимит поиска' in answers[0][0] and not answers[0][1]
+    print(Path(src).name,'OK: duplicate, identical rounds, time, step boundary, bypass, final response')
+for src in sys.argv[1:]:check(src)

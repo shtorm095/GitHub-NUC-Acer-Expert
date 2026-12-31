@@ -1,0 +1,13 @@
+build/
+engine/out/
+START.cmd
+Acer/Login.ps1
+Acer/*.exe
+NUC/manage.py
+NUC/expert-test
+NUC/llama-server
+Tests/worker
+Tests/*.txt
+*.log
+*.gguf
+__pycache__/

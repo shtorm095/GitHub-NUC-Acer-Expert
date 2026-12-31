@@ -1,0 +1,2 @@
+Completion returned while worker stopped. Late 1 busy 7
+Worker pause and recovery OK, tokens [10, 10, 10, 10] max logprob error 0.0

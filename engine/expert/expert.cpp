@@ -1,0 +1,477 @@
+#include "expert.hpp"
+#include "math.hpp"
+#include "plan.hpp"
+#include "ggml-backend.h"
+#include <mutex>
+#include <future>
+#include <condition_variable>
+#include <array>
+extern "C" uint64_t duo_weight_epoch(void);
+namespace ex5 {
+static std::string option(const char *key){auto p=getenv(key);return p?p:"";}
+static bool active(){auto s=option("EX9_LINK");return s=="lan"||s=="usb4"||s=="loop";}
+// Tune on actual prefill graphs. Ignore each cold bank load / calibration,
+// then compare three warm samples per width, alternating for changing context.
+struct Tuning { int width=64,count[2]{}; double values[2][3]{}; bool done=false; };
+static thread_local Tuning tuning_state;
+bool tuning(){return active() && option("EX9_CHUNK")=="auto" && !tuning_state.done;}
+int tile(){
+    if(!active() || option("EX9_PIPE")=="off")return 0;
+    auto mode=option("EX9_CHUNK");
+    return mode=="auto"?tuning_state.width:mode=="64"?64:128;
+}
+void sample(int tokens,double elapsed){
+    if(tokens<192 || tokens>256 || !tuning() || elapsed<=0)return;
+    auto &a=tuning_state;
+    int i=a.width==128;
+    int n=a.count[i]++;
+    if(n>0 && n<=3)a.values[i][n-1]=elapsed/tokens;
+    fprintf(stderr,"EX9 tune width=%d tokens=%d sample=%d us_per_token=%.2f\n",a.width,tokens,n,elapsed/tokens);
+    if(a.count[0]>=4 && a.count[1]>=4){
+        for(auto &v:a.values)std::sort(v,v+3);
+        a.width=a.values[0][1]<=a.values[1][1]?64:128;
+        a.done=true;
+        fprintf(stderr,"EX9 selected_chunk=%d median64=%.2f median128=%.2f\n",a.width,a.values[0][1],a.values[1][1]);
+    }else a.width=i?64:128;
+}
+static thread_local Ahead *ahead=nullptr;
+Ahead::Ahead(bool more,std::function<ggml_tensor*()> fn,bool cross):boundary(cross),previous(ahead),make(std::move(fn)){ahead=more?this:nullptr;}
+Ahead::~Ahead(){ahead=previous;}
+bool has_next(){return ahead!=nullptr;}
+static thread_local int64_t stamp[128],attn_us[128];
+static void mark(ggml_tensor*,const ggml_tensor*,int ith,int,void* arg){
+    if(ith)return;
+    auto id=uintptr_t(arg)&127;
+    if(uintptr_t(arg)&128)attn_us[id]=us()-stamp[id];
+    else {stamp[id]=us();attn_us[id]=0;}
+}
+ggml_tensor *start(ggml_context *c,ggml_tensor *x,int il){
+    return active() && il>=0 && il<128 && x->ne[1]>=16 ?
+        ggml_map_custom1_inplace(c,x,mark,1,(void*)uintptr_t(il)):x;
+}
+ggml_tensor *stop(ggml_context *c,ggml_tensor *x,int il){
+    return ggml_map_custom1_inplace(c,x,mark,1,(void*)uintptr_t(il+128));
+}
+struct Record {
+    const Byte *address=nullptr;
+    unsigned cached=0;
+    Plan p[129];
+    bool ready[129]{};
+};
+struct Channel {
+    Socket s; u32 seq=0;
+    int64_t retry=0;
+    uint64_t epoch=0;
+    Record records[128]{};
+    void drop(int seconds=30){
+        s.reset();seq=0;retry=us()+seconds*1000000LL;
+        for(auto &r:records)r=Record{};
+    }
+    void begin(Request &r,u32 op){
+        s.limit(op==LOAD?60000:10000);
+        r.seq=++seq;r.op=op;s.sendall(&r,sizeof r);
+    }
+    u32 ack(size_t expected){
+        Reply a;s.readall(&a,sizeof a);
+        require(a.tag==magic && a.seq==seq && a.items==expected);return a.work;
+    }
+    void prepare(Layer &l){
+        auto &r=l.r;
+        if(epoch!=duo_weight_epoch() || (records[r.layer].address&&records[r.layer].address!=l.w[2].data)){
+            drop(0);epoch=duo_weight_epoch();
+        }
+        auto &state=records[r.layer];
+        if(state.cached)return;
+        if(s.h==bad){
+            auto mode=option("EX9_LINK");
+            auto from=endpoint(mode,false),to=endpoint(mode,true);from.sin_port=0;
+            s.h=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);require(s.h!=bad);
+            s.options(1800);
+            if(option("EX9_NAT")!="bridge")require(::bind(s.h,(sockaddr*)&from,sizeof from)==0);
+            require(::connect(s.h,(sockaddr*)&to,sizeof to)==0);
+            s.options(10000);Request ping;begin(ping,ECHO);ack(0);
+        }
+        size_t unit=span(r,0)+span(r,1)+span(r,2);
+        // Keep a fixed resident bank per layer. Nothing is evicted during decode.
+        size_t budget=(size_t(10)<<30)/40;
+        Request load=r;load.count=std::min<size_t>(r.count,budget/unit);
+        require(load.count>0);
+        auto a=us();begin(load,LOAD);
+        for(int i=0;i<3;i++){
+            auto &w=l.w[i];
+            if(w.stride==span(r,i))s.sendall(w.data,span(r,i)*load.count);
+            else for(u32 e=0;e<load.count;e++)s.sendall(w.data+e*w.stride,span(r,i));
+        }
+        ack(load.count);state.address=l.w[2].data;state.cached=load.count;
+        fprintf(stderr,"EX9 layer=%u resident=%u preload_us=%lld\n",r.layer,state.cached,(long long)(us()-a));
+    }
+    u32 run(Request r,Batch &peer){
+        r.tokens=peer.n;r.tasks=u32(peer.jobs.size());
+        peer.out.resize(r.dim*r.tokens);
+        begin(r,RUN);
+        s.sendall(peer.jobs.data(),peer.jobs.size()*sizeof(Route));s.sendall(peer.tile.data(),peer.tile.size());s.sendall(peer.x.data(),peer.x.size());
+        auto work=ack(peer.out.size());s.readall(peer.out.data(),peer.out.size()*4);
+        for(auto f:peer.out)require(std::isfinite(f));
+        return work;
+    }
+};
+static std::mutex guard;
+static Channel link5;
+static int bits(ggml_tensor *w){
+    return w->type==GGML_TYPE_Q4_K?4:w->type==GGML_TYPE_Q5_K?5:w->type==GGML_TYPE_Q6_K?6:0;
+}
+static Mat view(ggml_tensor *w,size_t offset=0){
+    return {(const Byte*)w->data+offset,w->nb[2],u32(bits(w))};
+}
+struct Slot {
+    Batch all,local,peer;
+    unsigned hist[9]{};
+    int64_t pack=0;
+    void prepare(ggml_tensor *dst,const Request &r,u32 pos,u32 n,u32 cached){
+        int64_t a=us();
+        auto x=dst->src[0],ids=dst->src[1],scores=dst->src[2];
+        all.n=n;all.jobs.clear();all.x.assign(n*qsize(r.dim),0);
+        std::array<unsigned,512> counts{};all.tile.fill(0);GGML_ASSERT(r.count<=512);
+        std::fill(hist,hist+9,0);
+        for(u32 t=0;t<n;t++){
+            auto row=(const float*)((Byte*)x->data+x->nb[1]*(pos+t));
+            quantize_row_q8_K_ref(row,all.x.data()+qsize(r.dim)*t,r.dim);
+            unsigned eligible=0;
+            for(u32 k=0;k<8;k++){
+                u32 e;float score;
+                memcpy(&e,(Byte*)ids->data+(pos+t)*ids->nb[1]+k*ids->nb[0],4);
+                memcpy(&score,(Byte*)scores->data+(pos+t)*scores->nb[2]+k*scores->nb[1],4);
+                GGML_ASSERT(e<r.count);
+                if(eligible==k && e<cached)++eligible;
+                all.tile[e]=(++counts[e]>=8);
+                all.jobs.push_back({t,e,score});
+            }
+            hist[eligible]++;
+        }
+        pack=us()-a;
+    }
+    void split(u32 cached,int k){
+        local.n=peer.n=all.n;local.jobs.clear();peer.jobs.clear();
+        local.tile=peer.tile=all.tile;
+        local.x=peer.x=all.x;
+        int taken=0;u32 previous=0;
+        for(auto j:all.jobs){
+            if(j.token!=previous){previous=j.token;taken=0;}
+            if(j.expert<cached&&taken<k){peer.jobs.push_back(j);taken++;}
+            else {taken=8;local.jobs.push_back(j);}
+        }
+    }
+};
+struct Flight {
+    Batch peer,local,all;
+    bool calibrate=false;
+    u32 layer=0,dim=0;
+    uint64_t epoch=0;
+    unsigned hist[9]{};
+    double attention=0;
+    int64_t ref=0,pack=0,window=0;
+    int64_t net=0,acer=0,sent_at=0;
+    std::future<void> future;
+    ~Flight(){ if(future.valid()) future.wait(); }
+};
+// Single producer, single RPC in flight. A task owns its Batch until
+// completion, including when a graph is aborted before its join node.
+class Transport {
+    std::mutex m;
+    std::condition_variable cv;
+    std::packaged_task<void()> slot;
+    bool stop=false;
+    std::thread io;
+    void run(){
+        for(;;){
+            std::packaged_task<void()> task;
+            {
+                std::unique_lock<std::mutex> lock(m);
+                cv.wait(lock,[this]{return stop||slot.valid();});
+                if(!slot.valid())return;
+                task=std::move(slot);
+            }
+            task();
+        }
+    }
+public:
+    Transport():io([this]{run();}){}
+    ~Transport(){
+        { std::lock_guard<std::mutex> lock(m); stop=true; }
+        cv.notify_one();
+        io.join();
+    }
+    std::future<void> submit(Flight *job,Request r){
+        std::packaged_task<void()> task([job,r]{
+            auto a=us();job->sent_at=a;
+            job->acer=link5.run(r,job->peer);
+            job->net=us()-a;
+        });
+        auto f=task.get_future();
+        { std::lock_guard<std::mutex> lock(m); GGML_ASSERT(!slot.valid());slot=std::move(task); }
+        cv.notify_one();
+        return f;
+    }
+};
+static Transport &transport(){static Transport t;return t;}
+struct Pending {
+    std::shared_ptr<Flight> job;
+    Layer layer;
+    ggml_tensor *parent=nullptr;
+    int64_t start=0,launched=0,local=0,pack=0;
+    int k=0; u32 kind=0; bool boundary=false;
+
+};
+static Pending pending;
+// At most one outstanding RUN. A late reply keeps only its own buffers.
+// Do not dereference graph or weight pointers after the callback returns.
+static std::shared_ptr<Flight> retired;
+static bool ready(Flight &f){
+    return f.future.wait_for(std::chrono::seconds(0))==std::future_status::ready;
+}
+static void validate(Flight &f) {
+    auto &rec=link5.records[f.layer];
+    if(f.epoch!=duo_weight_epoch() || !rec.cached)return;
+    const auto n=f.peer.n;
+    std::vector<float> joined(f.all.out.size());
+    combine(f.local,f.peer,joined.data(),f.dim);
+    float worst=0;
+    for(size_t i=0;i<joined.size();++i){
+        float y=f.all.out[i];
+        require(std::isfinite(y) && std::isfinite(joined[i]));
+        worst=std::max(worst,std::abs(joined[i]-y)/(1+std::abs(y)));
+    }
+    require(worst<=0.0001f);
+    auto &p=rec.p[n];
+    p={f.attention,double(f.ref),double(f.acer)/f.peer.jobs.size(),
+       double(std::max<int64_t>(0,f.net-f.acer)),double(f.pack),double(f.window)};
+    rec.ready[n]=true;
+    fprintf(stderr,"EX9 validated layer=%u tokens=%u error=%g local_ref_us=%lld next_limit=%d async=1\n",
+            f.layer,n,worst,(long long)f.ref,p.limit(f.hist,n*8,n,true));
+}
+static bool harvest(){
+    if(!retired)return true;
+    if(!ready(*retired))return false;
+    auto f=std::move(retired);
+    try {
+        f->future.get();
+        if(f->calibrate) validate(*f);
+        else if(f->epoch==duo_weight_epoch()){
+            auto &p=link5.records[f->layer].p[f->peer.n];
+            p.peer_unit=std::max(p.peer_unit,double(f->acer)/f->peer.jobs.size());
+            p.fixed=std::max(p.fixed,double(f->net-f->acer));
+        }
+        fprintf(stderr,"EX9 retired layer=%u net_us=%lld calibrated=%d\n",f->layer,(long long)f->net,int(f->calibrate));
+    } catch(...) {
+        link5.drop();
+        fprintf(stderr,"EX9 retired layer=%u mode=fallback\n",f->layer);
+    }
+    return true;
+}
+static void finish(ggml_tensor *dst,int ith,int,void*){
+    if(ith)return;
+    std::lock_guard<std::mutex> hold(guard);
+    auto src=dst->src[0];
+    auto &p=pending;
+    if(!p.job){memcpy(dst->data,src->data,ggml_nbytes(src));return;}
+    GGML_ASSERT(src==p.parent);
+    auto &l=p.layer;
+    auto &f=*p.job;
+    const auto local_start=us();
+    f.window=local_start-p.launched;
+    auto *y=(float*)dst->data;
+    eval(l,f.local);
+    p.local=us()-local_start;
+    if(f.calibrate){
+        const auto a=us();
+        eval(l,f.all);
+        f.ref=us()-a;
+        // Never expose a calibration result to a graph consumer.
+        memcpy(y,f.all.out.data(),f.all.out.size()*sizeof(float));
+    }
+    const auto before=us();
+    bool late=!ready(f);
+    bool fallback=false;
+    if(!late){
+        try {
+            f.future.get();
+            if(f.calibrate)validate(f);
+        }catch(...){
+            link5.drop();fallback=true;
+        }
+    }
+    int64_t rescue=0;
+    Batch prefix;
+    if(!f.calibrate && (late || fallback)){
+        auto a=us();
+        // IO owns peer.out. No access to its mutable fields until ready.
+        prefix.jobs=f.peer.jobs; prefix.tile=f.peer.tile;
+        prefix.x=f.peer.x; prefix.n=f.peer.n;
+        // Each rescue thread stops between expert groups if the original
+        // reply arrives. Only the graph thread consumes the future.
+        if(late && option("EX9_GPU")=="off"){
+            prefix.out.assign(size_t(prefix.n)*l.r.dim,0.f);
+            bool complete=eval_tiles(l,prefix,[&]{return ready(f);});
+            if(!complete || ready(f)){
+                late=false;
+                try{ f.future.get(); }
+                catch(...){
+                    link5.drop();fallback=true;
+                    if(!complete)eval(l,prefix);
+                }
+            }
+        }else eval(l,prefix);
+        rescue=us()-a;
+    }
+    const auto after=us();
+    if(!f.calibrate)combine(f.local,late||fallback?prefix:f.peer,y,l.r.dim);
+    const auto merge=us()-after;
+    if(!late&&!fallback&&!f.calibrate){
+        auto &plan=link5.records[l.r.layer].p[f.peer.n];
+        plan.overlap=.5*plan.overlap+.5*f.window;
+        plan.peer_unit=.75*plan.peer_unit+.25*double(f.acer)/f.peer.jobs.size();
+        plan.fixed=.75*plan.fixed+.25*std::max<int64_t>(0,f.net-f.acer);
+        auto cost=p.launched-p.start+p.local+after-before+merge;
+        if(rescue>0)plan.overhead=.75*plan.overhead+.25*(p.pack+merge+rescue);
+        else if(cost>=plan.all_cpu)plan.overhead+=cost-plan.all_cpu+0.05*plan.all_cpu;
+    }
+    const auto id=(l.r.layer+unsigned(p.boundary)) & 127;
+    const auto net=late?int64_t(0):f.net, acer=late?int64_t(0):f.acer;
+    const auto overlap = (late||fallback) ? int64_t(0) : std::max<int64_t>(0,
+        std::min(stamp[id]+attn_us[id],f.sent_at+net)-std::max(stamp[id],f.sent_at));
+    const auto lower=std::max<int64_t>(0,std::min(overlap,acer-(net-overlap)-2));
+    const char *mode=fallback?"fallback":late?(f.calibrate?"calibrate_late":"late_local"):f.calibrate?"calibrate_async":"pipeline";
+    fprintf(stderr,"EX9 layer=%u type=%s tokens=%u tasks=%zu limit=%d pack_us=%lld net_us=%lld acer_us=%lld local_us=%lld next_attention_hc_us=%lld prejoin_us=%lld boundary=%d overlap_us=%lld compute_min_us=%lld wait_us=0 poll_validate_us=%lld rescue_us=%lld merge_us=%lld mode=%s\n",
+        l.r.layer,p.kind?"delta":"full",f.peer.n,f.peer.jobs.size(),p.k,(long long)p.pack,(long long)net,(long long)acer,(long long)p.local,
+        (long long)attn_us[id],(long long)f.window,int(p.boundary),(long long)overlap,(long long)lower,(long long)(after-before-rescue),(long long)rescue,(long long)merge,mode);
+    if(late)retired=std::move(p.job);
+    else p.job.reset();
+}
+static void compute(ggml_tensor *dst,int ith,int,void *arg){
+    if(ith)return;
+    std::lock_guard<std::mutex> hold(guard);
+    if(pending.job){
+        // Graph was cancelled before its join. No validation possible.
+        pending.job->calibrate=false;
+        retired=std::move(pending.job);
+    }
+    const bool available=harvest();
+    const bool defer=(uintptr_t(arg)&512)!=0;
+    u32 il=(uintptr_t(arg)&255)/2,kind=uintptr_t(arg)%2;
+    auto down=dst->src[3],g=dst->src[4],up=dst->src[5];
+    Layer l;auto &r=l.r;
+    r.layer=il;r.dim=dst->ne[0];r.ff=down->ne[0];r.count=down->ne[2];
+    l.w[0]=view(g);l.w[1]=up?view(up):view(g,g->nb[1]*r.ff);l.w[2]=view(down);
+    for(int i=0;i<3;i++)r.bits[i]=l.w[i].bits;
+    u32 tokens=dst->ne[1],chunk=defer?tokens:(tile()==64?64:128);
+    const bool diagnostic=option("EX9_LINK")=="loop" && option("EX9_TEST")=="split";
+    auto &ch=link5;auto &state=ch.records[il];
+    double before=stamp[il]?double(attn_us[il]?attn_us[il]:us()-stamp[il])/tokens:0;
+    stamp[il]=0;
+    if(available && tokens>=(defer?16u:32u) && us()>=ch.retry && !(option("EX9_LINK")=="loop" && option("EX9_TEST")=="local")){
+        try{ch.prepare(l);}catch(...){ch.drop();fprintf(stderr,"EX9 unavailable, local fallback\n");}
+    }
+    Slot slots[2];
+    slots[0].prepare(dst,r,0,std::min(chunk,tokens),state.cached);
+    for(u32 pos=0,idx=0;pos<tokens;pos+=chunk,idx++){
+        auto &s=slots[idx%2];const u32 n=s.all.n;
+        auto prefetch=[&]{
+            if(pos+n<tokens)slots[1-idx%2].prepare(dst,r,pos+n,std::min(chunk,tokens-pos-n),state.cached);
+        };
+        auto output=(float*)dst->data+pos*r.dim;
+        const int bucket=n;
+        auto &p=state.p[bucket];
+        bool eligible=available && state.cached && (n>=(defer?16u:32u)&&n<=128);
+        if(!available)fprintf(stderr,"EX9 layer=%u mode=busy_local\n",il);
+        bool calibrate=eligible&&!state.ready[bucket];
+        if(defer && before>0 && state.ready[bucket])p.attention=.75*p.attention+.25*before*n;
+        int k=!eligible?0:calibrate?4:diagnostic?4:p.limit(s.hist,n*8,n,defer);
+        auto start_time=us();
+        s.split(state.cached,k);
+        auto pack=s.pack+us()-start_time;
+        if(s.peer.jobs.empty()){
+            eval(l,s.all);
+            memcpy(output,s.all.out.data(),s.all.out.size()*4);
+            fprintf(stderr,"EX9 layer=%u type=%s tokens=%u local_only_us=%lld pack_us=%lld\n",il,kind?"delta":"full",n,(long long)(us()-start_time),(long long)pack);
+            prefetch();continue;
+        }
+        int64_t net=0,acer=0,local=0,wait=0,merge=0,ref=0;
+        bool failure=false;
+        try{
+            auto job=std::make_shared<Flight>();
+            std::swap(job->peer,s.peer);
+            job->future=transport().submit(job.get(),r);
+            if(defer&&n==tokens){
+                job->layer=il;job->dim=r.dim;job->epoch=ch.epoch;
+                job->calibrate=calibrate;
+                if(calibrate){
+                    job->all=std::move(s.all);job->attention=before*n;
+                    std::copy(s.hist,s.hist+9,job->hist);
+                    job->pack=pack;
+                }
+                // The part node is a dependency token until finish(). It has
+                // no numerical consumers except the corresponding join.
+                // Launch the next attention *before* doing local experts.
+                job->local=std::move(s.local);
+                pending={job,l,dst,start_time,us(),0,pack,k,kind,(uintptr_t(arg)&1024)!=0};
+                continue;
+            }
+            auto a=us();eval(l,s.local);local=us()-a;
+            prefetch();
+            a=us();job->future.get();wait=us()-a;
+            net=job->net;acer=job->acer;
+            std::swap(job->peer,s.peer);
+            a=us();
+            combine(s.local,s.peer,output,r.dim);
+            merge=us()-a;
+            auto elapsed=us()-start_time;
+            if(calibrate){
+                a=us();eval(l,s.all);ref=us()-a;
+                float worst=0;
+                for(size_t i=0;i<s.all.out.size();i++){
+                    float y=s.all.out[i];require(std::isfinite(y)&&std::isfinite(output[i]));
+                    worst=std::max(worst,std::abs(output[i]-y)/(1+std::abs(y)));
+                    output[i]=y;
+                }
+                require(worst<=0.0001f);
+                p={before*n,double(ref),double(acer)/s.peer.jobs.size(),double(std::max<int64_t>(0,net-acer)),
+                   double(std::max<int64_t>(merge,elapsed-std::max(net,local)))};
+                state.ready[bucket]=true;
+                fprintf(stderr,"EX9 validated layer=%u tokens=%u error=%g local_ref_us=%lld next_limit=%d\n",il,n,worst,(long long)ref,p.limit(s.hist,n*8,n,defer));
+            }else if(!diagnostic){
+                p.peer_unit=.75*p.peer_unit+.25*double(acer)/s.peer.jobs.size();
+                p.fixed=.75*p.fixed+.25*std::max<int64_t>(0,net-acer);
+                if(elapsed>=p.all_cpu)p.overhead+=elapsed-p.all_cpu+0.05*p.all_cpu;
+            }
+        }catch(...){
+            ch.drop();failure=true;
+            eval(l,s.all);memcpy(output,s.all.out.data(),s.all.out.size()*4);
+            prefetch();
+        }
+        fprintf(stderr,"EX9 layer=%u type=%s tokens=%u tasks=%zu limit=%d pre_moe_us=%.0f pack_us=%lld net_us=%lld acer_us=%lld local_us=%lld wait_us=%lld merge_us=%lld mode=%s\n",
+            il,kind?"delta":"full",n,s.peer.jobs.size(),k,before*n,(long long)pack,(long long)net,(long long)acer,(long long)local,
+            (long long)wait,(long long)merge,failure?"fallback":calibrate?"calibrate":"split");
+    }
+}
+ggml_tensor *build(ggml_context *c,ggml_tensor *x,ggml_tensor *ids,ggml_tensor *scores,ggml_tensor *gate,ggml_tensor *up,ggml_tensor *down,ggml_tensor *fused,int il,bool rec,ggml_cgraph *graph){
+    if(option("EX9_LINK")=="loop" && option("EX9_TEST")=="tiles")return nullptr;
+    if(!active()||il<0||il>=128||!down||(!fused&&(!gate||!up))||x->ne[1]<(graph&&ahead?16:32))return nullptr;
+    auto d=x->ne[0],n=x->ne[1],h=down->ne[0],e=down->ne[2];
+    if(d<256||d>4096||d%256||h<256||h>2048||h%256||e<8||e>512||x->type!=GGML_TYPE_F32||x->nb[0]!=4||
+       x->ne[2]!=1||x->ne[3]!=1||ids->type!=GGML_TYPE_I32||ids->ne[0]!=8||ids->ne[1]!=n||
+       scores->type!=GGML_TYPE_F32||scores->ne[0]!=1||scores->ne[1]!=8||scores->ne[2]!=n)return nullptr;
+    auto valid=[&](ggml_tensor *w,int64_t a,int64_t b){
+        return bits(w)&&w->ne[0]==a&&w->ne[1]==b&&w->ne[2]==e&&w->ne[3]==1&&ggml_is_contiguous(w)&&
+            (!w->buffer||ggml_backend_buffer_is_host(w->buffer));
+    };
+    if(!valid(down,h,d)||(fused?!valid(fused,d,2*h):(!valid(gate,d,h)||!valid(up,d,h))))return nullptr;
+    ggml_tensor *args[]={x,ids,scores,down,fused?fused:gate,up};
+    bool defer=graph&&ahead&&n>=16&&n<=128;
+    auto *part=ggml_custom_4d(c,GGML_TYPE_F32,d,n,1,1,args,fused?5:6,compute,1,(void*)uintptr_t(2*il+rec+(defer?(ahead->boundary?1536:512):0)));
+    if(!defer)return part;
+    ggml_build_forward_expand(graph,part);
+    auto *next_input=ahead->make();
+    ggml_tensor *join[]={part,next_input,down,fused?fused:gate,up};
+    return ggml_custom_4d(c,GGML_TYPE_F32,d,n,1,1,join,fused?4:5,finish,1,nullptr);
+}
+}

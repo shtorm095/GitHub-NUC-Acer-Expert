@@ -1,0 +1,4 @@
+*.in -text
+*.ps1 -text
+*.sh text eol=lf
+vendor/source.part* binary

@@ -1,0 +1,30 @@
+﻿param([ValidateSet("enable","disable","start")][string]$Action,[ValidateSet("usb4","lan")][string]$Link="usb4",[ValidateSet("off","auto","on")][string]$GPU="off")
+$ErrorActionPreference="Stop"
+$file=Join-Path ([Environment]::GetFolderPath("Startup")) "NUC Expert 09.lnk"
+if ($Action -eq "disable") {
+    if (Test-Path -LiteralPath $file) {Remove-Item -LiteralPath $file}
+    return
+}
+if ($Action -eq "enable") {
+    $shell=New-Object -ComObject WScript.Shell
+    $s=$shell.CreateShortcut($file)
+    $s.TargetPath=Join-Path $PSHOME "powershell.exe"
+    $s.WorkingDirectory=$PSScriptRoot
+    $s.Arguments='-NoProfile -File "'+$PSCommandPath+'" start '+$Link+' '+$GPU
+    $s.Save()
+    Write-Host "Login enabled for" $Link $GPU
+    return
+}
+$exe=Join-Path $PSScriptRoot 'Acer09.exe'
+if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne '__WORKER_SHA__') {throw "Bad worker checksum"}
+$ip=if ($Link -eq "lan") {"10.77.77.2"} else {"10.77.78.2"}
+$env:EX9_GPU=$GPU
+Remove-Item Env:EX9_VK_TEST -ErrorAction SilentlyContinue
+while ($true) {
+    if (Get-NetTCPConnection -LocalPort 50778 -State Listen -ErrorAction SilentlyContinue) {exit 0}
+    if (Get-NetIPAddress -IPAddress $ip -AddressState Preferred -ErrorAction SilentlyContinue) {
+        & $exe $Link
+        exit $LASTEXITCODE
+    }
+    Start-Sleep -Seconds 5
+}

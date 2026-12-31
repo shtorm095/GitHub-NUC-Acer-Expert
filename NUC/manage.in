@@ -1,0 +1,361 @@
+"""Install the Expert 0.9 build into an existing NUC Media Direct container."""
+import ast,base64,fcntl,gzip,hashlib,json,os,pwd,re,runpy,stat,subprocess as sp,sys,tempfile,time
+from pathlib import Path
+BASE=Path('/opt/nuc-media')
+DUO=BASE/'duo'
+APP=BASE/'nuc_media.py'
+RUN=DUO/'run.sh'
+STORE=BASE/'expert09-state'
+BIN=DUO/'expert09'
+ORIG='llama-qwen4-mcp-new'
+HERE=Path(__file__).resolve().parent
+VALID={
+ 'b3b1d840a60bd5632146aa9738ff03b6a669fcc043e9c15b51a8cb800ea1768a':'9ea59da10a1bb68148d532e7337c07c3c8af15701de0ff58da73b13f1cc2306e',
+ '1c291e007b26b454dfc7b7be44ff08000ba3a50add5fc1a89ed2652c19fc200a':'9508035ec97e1a1ac7ba4e80067a2f7e98226bc81373b09dc1abded90713b326'}
+FILES=__FILES__
+def need(ok,msg):
+    if not ok: raise RuntimeError(msg)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def put(path,data,mode=0o644):
+    with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as t:
+        t.write(data)
+        os.fchmod(t.fileno(),mode)
+        t.flush()
+        os.fsync(t.fileno())
+    try:os.replace(t.name,path)
+    finally:Path(t.name).unlink(missing_ok=True)
+def secure(p):
+    s=p.lstat()
+    need(not stat.S_ISLNK(s.st_mode) and s.st_uid==0 and not s.st_mode&0o022,'Проверь владельца и права '+str(p))
+def cmd(*args,timeout=80):
+    p=sp.run(args,text=True,capture_output=True,timeout=timeout)
+    need(p.returncode==0,'Ошибка '+str(args[0])+' '+p.stderr[-420:])
+    return p.stdout
+def docker(*a):return cmd('/usr/bin/docker',*a)
+def inspect():return json.loads(docker('inspect','--type=container',ORIG))[0]
+def check_container(i):
+    need(i['State']['Running'] and not i['State'].get('Restarting'),'Чат сейчас остановлен или запускается')
+    need(i['Config']['Entrypoint']==['/bin/bash','/duo/run.sh'],'Нужен установленный Direct')
+    need(any(x['Destination']=='/duo' and x['Source']==str(DUO) and not x['RW'] for x in i['Mounts']),'Нужен штатный /duo только для чтения')
+    need(not any(x['Destination'].startswith('/duo/') for x in i['Mounts']),'Конфликт путей /duo')
+    policy=i['HostConfig']['RestartPolicy']
+    need(policy['Name'] in ['no','','always','unless-stopped','on-failure'],'Неизвестный автозапуск Docker')
+    a=i['Config']['Cmd'] or []
+    need('--path' in a and '/nuc-chat-page' in a and '--ui-mcp-proxy' in a,'Не найдена страница Direct или MCP')
+    need(not any(x.split('=')[0] in ('--models-dir','--models-preset','--rpc','--device','-dev','-hf','--hf-repo','--model-url') for x in a),'Проверьте параметры модели')
+    need(any(x.split('=')[0] in ('-m','--model') for x in a) or any(x.startswith('LLAMA_ARG_MODEL=') for x in i['Config'].get('Env',[]) or []),'Не найден локальный файл модели')
+    return policy
+def load_app():
+    secure(APP)
+    return runpy.run_path(str(APP),run_name='duo_media')
+def idle(m,base):
+    rc,r=m['http_get'](base+'/slots',timeout=6)
+    slots=json.loads(r) if rc==200 else []
+    need(isinstance(slots,list) and slots and all(x.get('is_processing') is False for x in slots),'Чат занят или /slots недоступен')
+    jobs=m['JOBFILE']
+    if jobs.is_file():
+        need(json.loads(jobs.read_text()).get('state') not in ('plan','work','summary','quick'),'Активна задача NUC Media')
+def healthy(m,base):
+    need(m['http_get'](base+'/health',timeout=5)[0]==200,'Сервер не отвечает')
+    code,html=m['http_get'](base+'/',timeout=8)
+    need(code==200 and m['MARK'][0].encode() in html,'Страница Direct недоступна')
+    need(m['disks_reachable'](base),'Связь чата с MCP не подтверждена')
+HELPERS="def expert_key(call):\n    f=call.get('function',{})\n    if f.get('name') not in SEARCH_NAMES:return None\n    try:\n        a=json.loads(f['arguments'])\n        if set(a)!={'query'} or not isinstance(a['query'],str):return None\n        return ' '.join(a['query'].split())\n    except (ValueError,TypeError,KeyError):return None\n\ndef expert_bound(run):\n    if not run.check_text or not run.s.get('e6_file'):return\n    body=run.s['body']\n    if not body.get('tools'):return\n    started=run.s.setdefault('e6_started',time.time())\n    if run.s['step']>=6 or (run.s['step'] and time.time()-started>=360) or run.s.get('e6_repeat',0)>=2:\n        body.pop('tools',None)\n        body.pop('tool_choice',None)\n        body.pop('parallel_tool_calls',None)\n        run.s['e6_limited']=True\n        body['messages'].append({'role':'user','content':'Заверши проверку по полученным данным. Укажи, что осталось непроверенным. Не выдавай догадки за факты. Не повторяй готовый текст.'})\n\ndef expert_results(run,calls):\n    if not run.check_text or not run.s.get('e6_file'):\n        yield from run.expert_original(calls)\n        return\n    seen=run.s.setdefault('e6_done',[])\n    new=0\n    for start in range(0,len(calls),8):\n        chunk=calls[start:start+8]\n        keep=[];pos={};group=set()\n        for i,c in enumerate(chunk):\n            k=expert_key(c)\n            if k and (k in seen or k in group):continue\n            if k:group.add(k)\n            pos[i]=len(keep);keep.append(c)\n        if not keep:run.start_batch(chunk)\n        new+=len(keep)\n        results=iter(run.tool_group(keep,start)) if keep else iter(())\n        for i,c in enumerate(chunk):\n            if i in pos:\n                _,_,parts,stats=next(results)\n                k=expert_key(c)\n                if k and not stats['failed'] and parts and len(seen)<256:seen.append(k)\n            else:\n                parts=[dict(type='text',text='Повтор запроса пропущен. Используй уже полученный результат или уточни запрос.')]\n                stats=dict(ms=0,raw=0,failed=False,parallel=False,duplicate=True)\n            yield start+i,c,parts,stats\n    run.s['e6_repeat']=0 if new else run.s.get('e6_repeat',0)+1\n"
+def bounded(text):
+    def edit(a,b):
+        nonlocal text
+        need(text.count(a)==1,'Входной файл не содержит ожидаемую функцию '+a[:40])
+        text=text.replace(a,b)
+    edit('class Run(threading.Thread):',HELPERS+'\nclass Run(threading.Thread):')
+    edit('    def tool_results(self,calls):','    def tool_results(self,calls): return expert_results(self,calls)\n    def expert_original(self,calls):')
+    edit('    run.check_goal=goal','    run.check_goal=goal\n    run.s["e6_file"]=bool(files)')
+    edit("            original['messages'].append(self.s['check_queue'].pop(0))",
+         """            for k in ('e6_started','e6_done','e6_repeat','e6_limited'): self.s.pop(k,None)
+            original['messages'].append(self.s['check_queue'].pop(0))""")
+    edit('            out=self.turn()\n            calls=',"""            expert_bound(self)
+            out=self.turn()
+            if self.s.get('e6_limited'):
+                out['calls']={}
+                out['content']+='\\n\\n⚠️ Лимит поиска исчерпан. Проверка может быть неполной.'
+            calls=""")
+    edit("        if self.fixing: return {**b,'thinking_budget_tokens':0}","        if self.fixing: return {**{k:v for k,v in b.items() if k not in ('tools','tool_choice','parallel_tool_calls')},'thinking_budget_tokens':0}")
+    return text
+
+def patch(old,launcher):
+    text=old.decode()
+    tree=ast.parse(text)
+    node=next(n for n in tree.body if isinstance(n,ast.Assign) and getattr(n.targets[0],'id',None)=='DUO_FILES')
+    files=ast.literal_eval(node.value)
+    files['run.sh']=base64.b64encode(gzip.compress(launcher,mtime=0)).decode()
+    lines=text.splitlines(keepends=True)
+    lines[node.lineno-1:node.end_lineno]=['DUO_FILES='+repr(files)+'\n']
+    text=''.join(lines)
+    mark="    if a[0]=='acer': return acer(a[1:])"
+    need(text.count(mark)==1,'Другая структура CLI')
+    addition='''    if a in (['acer'],['expert-status'],['expert-undo']):
+        op='undo' if a==['expert-undo'] else 'status'
+        os.execv('/usr/bin/python3',['/usr/bin/python3','-I','-B','/opt/nuc-media/expert09-state/manage.py',op])
+    if a[0] in ('direct-off','direct-install','acer'):
+        raise ValueError('Сначала верните исходный запуск командой sudo nuc-media expert-undo')
+'''
+    text=text.replace(mark,addition+mark)
+    text=text.replace("    if a in (['direct-install'],['direct-off']): return _direct_prepare(a==['direct-off'])","    if a in (['direct-install'],['direct-off']): raise ValueError('Сначала sudo nuc-media expert-undo')")
+    text=bounded(text)
+    compile(text,'nuc_media.py','exec')
+    return text.encode()
+
+def engine(info):
+    return docker('exec',info['id'],'/bin/bash','-c','for file in /proc/[0-9]*/exe; do if [[ "$file" -ef /duo/expert09/llama-server ]]; then echo active; break; fi; done').strip()=='active'
+
+def restart(info,m):
+    ident=info['id']
+    docker('restart','-t','40',ident)
+    end=time.monotonic()+900
+    while time.monotonic()<end:
+        time.sleep(3)
+        i=inspect()
+        need(i['Id']==ident and i['State']['Running'] and not i['State'].get('Restarting'),'Сбой перезапуска Docker')
+        try:
+            if m['http_get'](info['base']+'/health',timeout=5)[0]!=200:continue
+        except (OSError,m['http'].client.HTTPException):continue
+        cmd('/usr/bin/systemctl','restart','nuc-media.service')
+        for _ in range(25):
+            try:healthy(m,info['base']);break
+            except (OSError,RuntimeError,m['http'].client.HTTPException):time.sleep(1)
+        else:raise RuntimeError('Не восстановилась связь с MCP')
+        return
+    raise RuntimeError('Qwen не ответил за 15 минут')
+
+def save(info):
+    put(STORE/'state.json',json.dumps(info).encode(),0o600)
+def usb4():
+    links=json.loads(cmd('ip','-j','link','show'))
+    devs=[x['ifname'] for x in links if (Path('/sys/class/net')/x['ifname']/'device/driver').resolve().name.replace('_','-')=='thunderbolt-net' and 'LOWER_UP' in x['flags']]
+    if not devs:
+        devs=[x['ifname'] for x in links if (Path('/sys/class/net')/x['ifname']/'device/driver').resolve().name.replace('_','-')=='thunderbolt-net']
+    need(len(devs)==1,'На NUC нужен один интерфейс USB4NET. Проверьте драйвер thunderbolt-net и кабель.')
+    dev=devs[0]
+    need((Path('/sys/class/net')/dev/'device/driver').resolve().name.replace('_','-')=='thunderbolt-net','Не подтверждён драйвер USB4NET')
+    need(not cmd('ip','-4','route','show','default','dev',dev).strip(),'На интерфейсе есть шлюз')
+    for nic in json.loads(cmd('ip','-j','-4','addr')):
+        for a in nic['addr_info']:
+            ip=a['local']
+            if nic['ifname']==dev:
+                need(ip.startswith('169.254.') or (ip=='10.77.78.1' and a['prefixlen']==30),'На USB4 уже есть другой адрес')
+            else:need(not ip.startswith('10.77.78.'),'Подсеть USB4 уже занята')
+    need(cmd('systemctl','is-active','systemd-networkd').strip()=='active','Нет systemd-networkd')
+    path=Path('/etc/systemd/network/05-nuc-expert09-'+dev+'.network')
+    data=('[Match]\nName='+dev+'\n\n[Link]\nRequiredForOnline=no\n\n[Network]\nDHCP=no\nIPv6AcceptRA=no\nAddress=10.77.78.1/30\n').encode()
+    need(not path.is_symlink() and (not path.exists() or path.read_bytes()==data),'Конфликт настроек USB4')
+    path.parent.mkdir(mode=0o755,exist_ok=True)
+    need(re.fullmatch(r'[A-Za-z0-9_.-]+',dev),'Необычное имя интерфейса')
+    added=not path.exists()
+    if added:put(path,data)
+    try:
+        cmd('networkctl','reload')
+        cmd('networkctl','reconfigure',dev)
+        for _ in range(20):
+            time.sleep(.5)
+            if '10.77.78.1/30' in cmd('ip','-4','addr','show','dev',dev):
+                route('usb4')
+                print('USB4NET',dev,path);return
+        raise RuntimeError('Не настроен интерфейс USB4NET')
+    except BaseException:
+        if added:
+            path.unlink()
+            cmd('networkctl','reload')
+            cmd('networkctl','reconfigure',dev)
+        raise
+
+def pipeline_stats(log):
+    rows=[dict(re.findall(r'(\w+)=(\w+)',line)) for line in log.splitlines() if 'mode=pipeline' in line]
+    cross=[x for x in rows if x.get('boundary')=='1']
+    hits=[x for x in cross if int(x.get('overlap_us',0))>0]
+    cpu=[x for x in rows if int(x.get('compute_min_us',0))>0]
+    attempts=[dict(re.findall(r'(\w+)=(\w+)',line)) for line in log.splitlines() if 'boundary=' in line]
+    return dict(joined=len(attempts),late=log.count('mode=late_local'),busy=log.count('mode=busy_local'),
+                cal_async=log.count('mode=calibrate_async'),cal_late=log.count('mode=calibrate_late'),
+                rescue_us=sum(int(x.get('rescue_us',0)) for x in attempts),
+                pipeline=len(rows),boundaries=len(cross),overlap_count=len(hits),
+                compute_hits=len(cpu),compute_boundary_hits=sum(x.get('boundary')=='1' for x in cpu),
+                compute_min_us=sum(int(x['compute_min_us']) for x in cpu),
+                join_wait_us=sum(int(x.get('wait_us',0)) for x in rows),
+                overlap_layers=sorted({int(x['layer']) for x in hits if 'layer' in x}),
+                overlap_us=sum(int(x['overlap_us']) for x in hits))
+
+def show_overlap(log):
+    r=pipeline_stats(log)
+    print('По сохранённому фрагменту журнала, заданий конвейера',r['pipeline'])
+    print('Калибровок в конвейере',r['cal_async'],'с запоздавшим ответом',r['cal_late'])
+    print('Ответ опоздал',r['late'],'Acer занят',r['busy'],'время резервного расчёта, мкс',r['rescue_us'])
+    print('Переходов между слоями',r['boundaries'],'с пересечением запроса и внимания',r['overlap_count'])
+    print('Оценка перекрытия расчёта Acer и внимания, заданий',r['compute_hits'],'из них между слоями',r['compute_boundary_hits'])
+    print('Оценка снизу, мкс',r['compute_min_us'],'сумма ожидания при объединении, мкс',r['join_wait_us'])
+    if r['overlap_layers']:
+        print('Слои с пересечением',*r['overlap_layers'])
+    else:
+        print('В этом фрагменте межслойное перекрытие не подтверждено.')
+    return r
+
+def benchmark(info,m):
+    import statistics
+    mode=(BIN/'mode').read_bytes()
+    need(mode.split()[0]!=b'solo','Сначала включите пару.')
+    base=info['base']
+    def measure(name):
+        samples=[]
+        print(name,flush=True)
+        for n in range(5):
+            idle(m,base)
+            payload=dict(prompt=[101+(j*29)%400 for j in range(512)],cache_prompt=False,n_predict=16,
+                         temperature=0,ignore_eos=True,return_tokens=True)
+            rc,out=m['http_get'](base+'/completion',json.dumps(payload).encode(),{'Content-Type':'application/json'},timeout=600)
+            need(rc==200,'Недоступен /completion')
+            res=json.loads(out)
+            t=res['timings']
+            need(t['prompt_n']>=500 and t['predicted_n']>=15,'Неполный замер')
+            samples.append(dict(prefill_ms=t['prompt_ms'],decode_tps=t['predicted_per_second'],tokens=res['tokens']))
+            print(n+1,round(t['prompt_ms']), 'мс ввода,',round(t['predicted_per_second'],2),'ток/с',flush=True)
+        return samples
+    idle(m,base)
+    try:
+        put(BIN/'mode',b'solo 64 off\n')
+        restart(info,m)
+        one=measure('NUC')
+    finally:
+        put(BIN/'mode',mode)
+        restart(info,m)
+    pair=measure('NUC + Acer')
+    log=docker('exec',info['id'],'tail','-n','500','/tmp/expert09.log')
+    report=dict(solo=one,pair=pair,mode=mode.decode(),used=bool(re.search('mode=(pipeline|split)',log)),logs=log)
+    report['pipeline_stats']=show_overlap(log)
+    put(STORE/'benchmark.json',json.dumps(report,indent=2).encode(),0o600)
+    for k in ('prefill_ms','decode_tps'):
+        print(k,'NUC / NUC + Acer',*[round(statistics.median(x[k] for x in a[-3:]),2) for a in (one,pair)])
+    if not report['used']:print('В последних записях распределение расчёта не подтверждено.')
+    if any(x['tokens']!=one[0]['tokens'] for x in pair+one):print('Есть различия токенов. Проверьте benchmark.json.')
+    print(STORE/'benchmark.json')
+
+def route(mode):
+    if mode=='solo':return
+    prefix='10.77.78.' if mode=='usb4' else '10.77.77.'
+    hop=json.loads(cmd('ip','-j','route','get',prefix+'2'))[0]
+    need(hop.get('prefsrc')==prefix+'1' and not hop.get('gateway') and not hop.get('dev','').startswith('wl'),'Нет прямого маршрута к Acer. Проверьте адреса на кабеле.')
+    if mode=='usb4':need((Path('/sys/class/net')/hop['dev']/'device/driver').resolve().name.replace('_','-')=='thunderbolt-net','Маршрут не через USB4NET')
+def status():
+    secure(STORE)
+    info=json.loads((STORE/'state.json').read_text())
+    print('Expert 0.9 | '+info['stage'])
+    if info['stage']!='active':return
+    i=inspect()
+    print('Настройки', (BIN/'mode').read_text().strip())
+    need(engine({'id':i['Id']}),'Процесс Expert 0.9 не найден')
+    log=docker('exec',i['Id'],'tail','-n','500','/tmp/expert09.log')
+    show_overlap(log)
+    print('\n'.join(log.splitlines()[-12:]) or 'Ещё нет записей о работе экспертов.')
+def restore(info):
+    old=(STORE/'original.py').read_bytes()
+    run=(STORE/'original.sh').read_bytes()
+    need(VALID.get(sha(old))==sha(run),'Повреждена исходная копия')
+    need(sha(APP.read_bytes()) in (sha(old),info['new']) and sha(RUN.read_bytes()) in (sha(run),FILES['run.sh']),'Файлы изменены после установки. Автоматический откат остановлен.')
+    need(inspect()['Id']==info['id'],'Контейнер изменился. Откат остановлен.')
+    put(RUN,run,info['run_mode'])
+    put(APP,old,info['app_mode'])
+    info['stage']='restored';save(info)
+    restart(info,load_app())
+    print('Исходный запуск восстановлен.')
+def options(args):
+    need(len(args)==3 and args[0] in ('usb4','lan','solo') and args[1] in ('64','128','auto') and args[2] in ('off','on','auto'),'Допустимы usb4/lan/solo, 64/128/auto, off/auto/on')
+    route(args[0])
+    return (' '.join(args)+'\n').encode()
+def preflight(ident,args):
+    docker('exec',ident,'/duo/expert09/llama-server','--version')
+    if args[0]!='solo':
+        # Exercise the actual Windows peer inside this container, before switching.
+        print('Проверяю передачу экспертов на Acer…',flush=True)
+        test=sp.run(['/usr/bin/docker','exec','-e','EX9_LINK='+args[0],'-e','EX9_CHUNK='+args[1],
+                    '-e','EX9_NAT=bridge','-e','EX9_GPU='+args[2],ident,'/duo/expert09/expert-test'],
+                    text=True,capture_output=True,timeout=140)
+        need(test.returncode==0 and test.stderr.count('EX9 validated')>=4 and 'fallback' not in test.stderr and 'graph tests passed' in test.stdout,
+             'Проверка с Acer не прошла. Проверьте, что Acer09.exe запущен, адреса верны и разрешён TCP 50778 от NUC. '+test.stderr[-450:])
+
+def install(args):
+    mode=options(args)
+    for path in [BASE,DUO,APP,RUN]:secure(path)
+    old=APP.read_bytes();run=RUN.read_bytes()
+    need(VALID.get(sha(old))==sha(run),'Нужен исходный NUC Media Direct 2.0.12 или Duo 0.2. Если Expert уже установлен, выберите настройки.')
+    files={k:(HERE/k).read_bytes() for k in FILES}
+    need(all(sha(b)==FILES[k] for k,b in files.items()),'Ошибка контрольных сумм')
+    new=patch(old,files['run.sh'])
+    m=load_app();i=inspect();check_container(i)
+    need(i['HostConfig']['NetworkMode']=='bridge','Нужна стандартная сеть Docker bridge')
+    j,base=m['find_chat']()
+    need(i['Id']==j['Id'],'Другой контейнер чата')
+    healthy(m,base);idle(m,base)
+    info=dict(stage='prepared',id=i['Id'],base=base,new=sha(new),
+              app_mode=stat.S_IMODE(APP.stat().st_mode),run_mode=stat.S_IMODE(RUN.stat().st_mode))
+    if STORE.exists():
+        secure(STORE)
+        need(json.loads((STORE/'state.json').read_text())['stage']=='restored','Сначала верните исходный запуск.')
+        STORE.rename(BASE/('expert09-state-'+str(time.time_ns())))
+    STORE.mkdir(mode=0o700)
+    put(STORE/'original.py',old,0o600);put(STORE/'original.sh',run,0o600)
+    put(STORE/'manage.py',Path(__file__).read_bytes(),0o600)
+    save(info)
+    try:
+        if BIN.exists():
+            secure(BIN);BIN.rename(DUO/('expert09-archive-'+str(time.time_ns())))
+        BIN.mkdir(mode=0o755)
+        put(BIN/'mode',mode)
+        for k in ('llama-server','expert-test'):put(BIN/k,files[k],0o755)
+        ident=i['Id']
+        preflight(ident,args)
+        idle(m,base)
+        need(APP.read_bytes()==old and RUN.read_bytes()==run and inspect()['Id']==ident,'Конфигурация изменилась')
+        info['stage']='switching';save(info)
+        put(RUN,files['run.sh'],0o755);put(APP,new,info['app_mode'])
+        restart(info,m);need(engine(info),'Не запущен новый движок')
+        info['stage']='active';save(info)
+        print('Expert 0.9 запущен. Чат и MCP отвечают. Для статистики выполните sudo nuc-media acer')
+    except BaseException:
+        if info['stage'] in ('switching','active'):restore(info)
+        else:info['stage']='restored';save(info)
+        raise
+def main(argv):
+    need(os.geteuid()==0,'Нужен sudo')
+    secure(BASE)
+    lock=os.open('/run/lock/nuc-expert09.lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    op=argv[0] if argv else 'status'
+    if op=='usb4':return usb4()
+    if op=='status':return status()
+    if op=='install':return install(argv[1:])
+    secure(STORE);secure(APP);secure(RUN)
+    info=json.loads((STORE/'state.json').read_text())
+    need(info['stage']!='restored','Уже восстановлено')
+    i=inspect()
+    if i['State']['Running'] and not i['State']['Restarting']:
+        m=load_app()
+        j,base=m['find_chat']();need(j['Id']==i['Id'],'Найден другой чат')
+        info.update(base=base,id=j['Id'])
+        if info['stage']=='active' and m['http_get'](base+'/health',timeout=5)[0]==200:idle(m,base)
+    if op=='undo':return restore(info)
+    if op=='benchmark':
+        need(info['stage']=='active' and i['State']['Running'] and not i['State'].get('Restarting') and engine(info),'Сервер не работает')
+        return benchmark(info,m)
+    need(op=='set' and info['stage']=='active' and engine(info),'Режим недоступен')
+    need(i['State']['Running'] and not i['State']['Restarting'],'Чат остановлен')
+    check_container(i)
+    need(i['HostConfig']['NetworkMode']=='bridge','Нужна стандартная сеть Docker bridge')
+    new=options(argv[1:]);old=(BIN/'mode').read_bytes()
+    if old.split()[0]!=new.split()[0] or new.split()[0]!=b'solo':
+        preflight(i['Id'],argv[1:])
+    idle(m,base)
+    try:
+        put(BIN/'mode',new);restart(info,m);need(engine(info),'Expert не запущен')
+    except BaseException:
+        put(BIN/'mode',old);restart(info,m);raise
+    save(info);status()
+if __name__=='__main__':
+    try:main(sys.argv[1:])
+    except Exception as e:sys.exit('Ошибка. '+str(e))

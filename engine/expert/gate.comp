@@ -1,0 +1,52 @@
+#version 450
+// A work item computes one projection row for one routed token.
+// All offsets are in bytes. Q8_K input and Q4/5/6_K weights are little endian.
+layout(local_size_x=64) in;
+layout(binding=0,std430) readonly buffer Matrix {uint w[];};
+layout(binding=1,std430) readonly buffer X {uint x[];};
+layout(binding=2,std430) readonly buffer Jobs {uint jobs[];};
+layout(binding=3,std430) writeonly buffer Out {float y[];};
+layout(push_constant) uniform Params {uint blocks, rows, bits, bytes, start;} p;
+int v(uint i){return int(w[i>>2]>>((i&3)*8))&255;}
+int s(int a){return a>=128?a-256:a;}
+float f(uint i){return unpackHalf2x16(w[i>>2]>>((i&2)*8)).x;}
+void main(){
+    uint row=gl_GlobalInvocationID.x,task=gl_GlobalInvocationID.y;
+    uint token=jobs[task*3],e=jobs[task*3+1];
+    uint offset=(e*p.rows+row)*p.blocks*p.bytes;
+    float result=0;
+    for(uint b=0;b<p.blocks;b++){
+        uint a=offset+b*p.bytes, base=(token*p.blocks+b)*73;
+        int sum=0,mn=0;
+        if(p.bits==6){
+            for(uint j=0;j<16;j++){
+                uint halfbase=j/8,group=(j/2)%4;
+                uint low=a+halfbase*64+(group%2)*32+(j%2)*16;
+                int dotv=0;
+                for(uint i=0;i<16;i++){
+                    int hi=v(a+128+halfbase*32+(j%2)*16+i);
+                    int q=((v(low+i)>>(group>=2?4:0))&15)|(((hi>>(2*group))&3)<<4);
+                    dotv+=(q-32)*bitfieldExtract(int(x[base+1+4*j+i/4]),int(i%4)*8,8);
+                }
+                sum+=s(v(a+192+j))*dotv;
+            }
+            result+=uintBitsToFloat(x[base])*f(a+208)*float(sum);
+        }else{
+            for(uint j=0;j<8;j++){
+                uint sc=a+4;
+                int scale=j<4?v(sc+j)&63:(v(sc+j+4)&15)|((v(sc+j-4)>>6)<<4);
+                int bias=j<4?v(sc+j+4)&63:(v(sc+j+4)>>4)|((v(sc+j)>>6)<<4);
+                int dotv=0,bs=0;
+                for(uint i=0;i<32;i++){
+                    int low=(v(a+(p.bits==5?48:16)+j/2*32+i)>>(4*(j%2)))&15;
+                    int q=low+(p.bits==5?((v(a+16+i)>>j)&1)*16:0);
+                    int z=bitfieldExtract(int(x[base+1+8*j+i/4]),int(i%4)*8,8);
+                    dotv+=q*z;bs+=z;
+                }
+                sum+=scale*dotv;mn+=bias*bs;
+            }
+            result+=uintBitsToFloat(x[base])*(f(a)*float(sum)-f(a+2)*float(mn));
+        }
+    }
+    y[p.start+task*p.rows+row]=result;
+}
