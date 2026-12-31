@@ -1,0 +1,1225 @@
+EX9 load_async layer=0 staging_us=571
+EX9 layer=0 mode=loading_local
+EX9 layer=0 type=delta tokens=64 local_only_us=3888 pack_us=133
+EX9 layer=0 resident=12 preload_us=5657
+EX9 load_commit layer=0 resident=12
+EX9 validated layer=0 tokens=64 error=0 local_ref_us=2450 next_limit=3 async=1
+EX9 layer=0 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=2172 acer_us=2031 local_us=2461 next_attention_hc_us=1245 prejoin_us=1727 boundary=0 overlap_us=1245 compute_min_us=1102 wait_us=0 poll_validate_us=50 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=0 type=delta tokens=64 tasks=192 limit=3 pack_us=28 net_us=1318 acer_us=966 local_us=1201 next_attention_hc_us=1141 prejoin_us=1797 boundary=0 overlap_us=1022 compute_min_us=668 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=68 mode=pipeline
+EX9 validated layer=0 tokens=60 error=0 local_ref_us=4247 next_limit=1 async=1
+EX9 layer=0 type=delta tokens=60 tasks=240 limit=4 pack_us=36 net_us=5385 acer_us=1775 local_us=4258 next_attention_hc_us=1219 prejoin_us=1699 boundary=1 overlap_us=1219 compute_min_us=0 wait_us=0 poll_validate_us=47 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=1 staging_us=164
+EX9 layer=1 mode=loading_local
+EX9 layer=1 type=delta tokens=64 local_only_us=2356 pack_us=46
+EX9 layer=1 resident=12 preload_us=2976
+EX9 load_commit layer=1 resident=12
+EX9 validated layer=1 tokens=64 error=0 local_ref_us=3642 next_limit=4 async=1
+EX9 layer=1 type=delta tokens=64 tasks=256 limit=4 pack_us=28 net_us=2187 acer_us=2031 local_us=3654 next_attention_hc_us=1265 prejoin_us=1696 boundary=0 overlap_us=1265 compute_min_us=1107 wait_us=0 poll_validate_us=46 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=1 type=delta tokens=64 tasks=256 limit=4 pack_us=107 net_us=3359 acer_us=2995 local_us=1865 next_attention_hc_us=1190 prejoin_us=1601 boundary=0 overlap_us=1190 compute_min_us=824 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=24 mode=pipeline
+EX9 validated layer=1 tokens=60 error=0 local_ref_us=2627 next_limit=6 async=1
+EX9 layer=1 type=delta tokens=60 tasks=240 limit=4 pack_us=24 net_us=991 acer_us=784 local_us=2636 next_attention_hc_us=1099 prejoin_us=2080 boundary=1 overlap_us=261 compute_min_us=52 wait_us=0 poll_validate_us=305 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=2 staging_us=156
+EX9 layer=2 mode=loading_local
+EX9 layer=2 resident=12 preload_us=3079
+EX9 layer=2 type=delta tokens=64 local_only_us=3434 pack_us=39
+EX9 load_commit layer=2 resident=12
+EX9 validated layer=2 tokens=64 error=0 local_ref_us=2077 next_limit=3 async=1
+EX9 layer=2 type=delta tokens=64 tasks=256 limit=4 pack_us=29 net_us=2353 acer_us=1602 local_us=2089 next_attention_hc_us=1149 prejoin_us=2372 boundary=0 overlap_us=1149 compute_min_us=396 wait_us=0 poll_validate_us=48 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=2 type=delta tokens=64 tasks=192 limit=3 pack_us=28 net_us=906 acer_us=718 local_us=1551 next_attention_hc_us=2646 prejoin_us=3557 boundary=0 overlap_us=227 compute_min_us=37 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=30 mode=pipeline
+EX9 validated layer=2 tokens=60 error=0 local_ref_us=2798 next_limit=4 async=1
+EX9 layer=2 type=delta tokens=60 tasks=240 limit=4 pack_us=30 net_us=2317 acer_us=1842 local_us=2808 next_attention_hc_us=1931 prejoin_us=2718 boundary=1 overlap_us=1764 compute_min_us=1287 wait_us=0 poll_validate_us=46 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=3 staging_us=156
+EX9 layer=3 mode=loading_local
+EX9 layer=3 resident=12 preload_us=4347
+EX9 layer=3 type=full tokens=64 local_only_us=4463 pack_us=26
+EX9 load_commit layer=3 resident=12
+EX9 validated layer=3 tokens=64 error=0 local_ref_us=4510 next_limit=4 async=1
+EX9 layer=3 type=full tokens=64 tasks=256 limit=4 pack_us=32 net_us=2545 acer_us=2352 local_us=4522 next_attention_hc_us=1886 prejoin_us=2388 boundary=0 overlap_us=1886 compute_min_us=1691 wait_us=0 poll_validate_us=51 rescue_us=0 merge_us=1 mode=calibrate_async
+EX9 layer=3 type=full tokens=64 tasks=256 limit=4 pack_us=27 net_us=2651 acer_us=2438 local_us=1584 next_attention_hc_us=2095 prejoin_us=2532 boundary=0 overlap_us=2095 compute_min_us=1880 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=105 mode=pipeline
+EX9 validated layer=3 tokens=60 error=0 local_ref_us=2542 next_limit=1 async=1
+EX9 layer=3 type=full tokens=60 tasks=240 limit=4 pack_us=25 net_us=4248 acer_us=2284 local_us=2552 next_attention_hc_us=1216 prejoin_us=1800 boundary=1 overlap_us=1216 compute_min_us=0 wait_us=0 poll_validate_us=52 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=4 staging_us=190
+EX9 layer=4 mode=loading_local
+EX9 layer=4 resident=12 preload_us=1088
+EX9 layer=4 type=delta tokens=64 local_only_us=2718 pack_us=154
+EX9 load_commit layer=4 resident=12
+EX9 layer=4 type=delta tokens=64 tasks=256 limit=4 pack_us=29 net_us=0 acer_us=0 local_us=1939 next_attention_hc_us=1038 prejoin_us=1737 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=0 mode=calibrate_late
+EX9 layer=4 mode=busy_local
+EX9 layer=4 type=delta tokens=64 local_only_us=2449 pack_us=26
+EX9 validated layer=4 tokens=64 error=0 local_ref_us=1924 next_limit=2 async=1
+EX9 retired layer=4 net_us=3929 calibrated=1
+EX9 validated layer=4 tokens=60 error=0 local_ref_us=2974 next_limit=4 async=1
+EX9 layer=4 type=delta tokens=60 tasks=240 limit=4 pack_us=28 net_us=2629 acer_us=2227 local_us=2987 next_attention_hc_us=1967 prejoin_us=2474 boundary=1 overlap_us=1967 compute_min_us=1563 wait_us=0 poll_validate_us=50 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=5 staging_us=384
+EX9 layer=5 mode=loading_local
+EX9 layer=5 resident=12 preload_us=1706
+EX9 layer=5 type=delta tokens=64 local_only_us=4527 pack_us=38
+EX9 load_commit layer=5 resident=12
+EX9 validated layer=5 tokens=64 error=0 local_ref_us=2142 next_limit=8 async=1
+EX9 layer=5 type=delta tokens=64 tasks=256 limit=4 pack_us=44 net_us=2305 acer_us=1414 local_us=2159 next_attention_hc_us=13834 prejoin_us=21528 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=145 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=5 type=delta tokens=64 tasks=512 limit=8 pack_us=29 net_us=0 acer_us=0 local_us=7 next_attention_hc_us=1169 prejoin_us=1966 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=6362 merge_us=470 mode=late_local
+EX9 layer=5 mode=busy_local
+EX9 layer=5 type=delta tokens=60 local_only_us=3817 pack_us=26
+EX9 retired layer=5 net_us=11741 calibrated=0
+EX9 load_async layer=6 staging_us=147
+EX9 layer=6 mode=loading_local
+EX9 layer=6 resident=12 preload_us=962
+EX9 layer=6 type=delta tokens=64 local_only_us=2434 pack_us=29
+EX9 load_commit layer=6 resident=12
+EX9 validated layer=6 tokens=64 error=0 local_ref_us=5600 next_limit=4 async=1
+EX9 layer=6 type=delta tokens=64 tasks=256 limit=4 pack_us=47 net_us=3697 acer_us=2573 local_us=5613 next_attention_hc_us=1762 prejoin_us=2512 boundary=0 overlap_us=1762 compute_min_us=636 wait_us=0 poll_validate_us=243 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=6 type=delta tokens=64 tasks=256 limit=4 pack_us=28 net_us=3311 acer_us=2499 local_us=3323 next_attention_hc_us=1402 prejoin_us=1956 boundary=0 overlap_us=1402 compute_min_us=588 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=185 mode=pipeline
+EX9 validated layer=6 tokens=60 error=0 local_ref_us=5082 next_limit=6 async=1
+EX9 layer=6 type=delta tokens=60 tasks=240 limit=4 pack_us=28 net_us=1611 acer_us=1457 local_us=5093 next_attention_hc_us=2910 prejoin_us=3357 boundary=1 overlap_us=1403 compute_min_us=1247 wait_us=0 poll_validate_us=55 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=7 staging_us=160
+EX9 layer=7 mode=loading_local
+EX9 layer=7 resident=12 preload_us=876
+EX9 layer=7 type=full tokens=64 local_only_us=4033 pack_us=34
+EX9 load_commit layer=7 resident=12
+EX9 validated layer=7 tokens=64 error=0 local_ref_us=3326 next_limit=1 async=1
+EX9 layer=7 type=full tokens=64 tasks=256 limit=4 pack_us=29 net_us=7413 acer_us=4877 local_us=3352 next_attention_hc_us=3498 prejoin_us=4620 boundary=0 overlap_us=3498 compute_min_us=960 wait_us=0 poll_validate_us=51 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=7 type=full tokens=64 tasks=64 limit=1 pack_us=110 net_us=796 acer_us=588 local_us=2307 next_attention_hc_us=1925 prejoin_us=2456 boundary=0 overlap_us=583 compute_min_us=373 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=40 mode=pipeline
+EX9 layer=7 type=full tokens=60 tasks=240 limit=4 pack_us=27 net_us=0 acer_us=0 local_us=3021 next_attention_hc_us=1248 prejoin_us=1968 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=0 mode=calibrate_late
+EX9 layer=8 mode=busy_local
+EX9 layer=8 type=delta tokens=64 local_only_us=2530 pack_us=38
+EX9 validated layer=7 tokens=60 error=0 local_ref_us=3005 next_limit=1 async=1
+EX9 retired layer=7 net_us=5420 calibrated=1
+EX9 load_async layer=8 staging_us=148
+EX9 layer=8 mode=loading_local
+EX9 layer=8 resident=12 preload_us=2879
+EX9 layer=8 type=delta tokens=64 local_only_us=3522 pack_us=35
+EX9 load_commit layer=8 resident=12
+EX9 validated layer=8 tokens=64 error=0 local_ref_us=4801 next_limit=3 async=1
+EX9 layer=8 type=delta tokens=64 tasks=256 limit=4 pack_us=31 net_us=4249 acer_us=3340 local_us=4814 next_attention_hc_us=1199 prejoin_us=1643 boundary=0 overlap_us=1199 compute_min_us=288 wait_us=0 poll_validate_us=73 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 validated layer=8 tokens=60 error=0 local_ref_us=4754 next_limit=6 async=1
+EX9 layer=8 type=delta tokens=60 tasks=240 limit=4 pack_us=27 net_us=1523 acer_us=1404 local_us=4765 next_attention_hc_us=2142 prejoin_us=2616 boundary=1 overlap_us=1343 compute_min_us=1222 wait_us=0 poll_validate_us=51 rescue_us=0 merge_us=1 mode=calibrate_async
+EX9 load_async layer=9 staging_us=164
+EX9 layer=9 mode=loading_local
+EX9 layer=9 resident=12 preload_us=3501
+EX9 layer=9 type=delta tokens=64 local_only_us=4020 pack_us=26
+EX9 load_commit layer=9 resident=12
+EX9 layer=9 type=delta tokens=64 tasks=256 limit=4 pack_us=31 net_us=0 acer_us=0 local_us=5154 next_attention_hc_us=2385 prejoin_us=2854 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=0 mode=calibrate_late
+EX9 validated layer=9 tokens=64 error=0 local_ref_us=5142 next_limit=1 async=1
+EX9 retired layer=9 net_us=8363 calibrated=1
+EX9 layer=9 type=delta tokens=64 tasks=64 limit=1 pack_us=27 net_us=3186 acer_us=874 local_us=2758 next_attention_hc_us=1100 prejoin_us=2109 boundary=0 overlap_us=1100 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=39 mode=pipeline
+EX9 validated layer=9 tokens=60 error=0 local_ref_us=3400 next_limit=5 async=1
+EX9 layer=9 type=delta tokens=60 tasks=240 limit=4 pack_us=27 net_us=1709 acer_us=1432 local_us=3410 next_attention_hc_us=1516 prejoin_us=2347 boundary=1 overlap_us=1448 compute_min_us=1169 wait_us=0 poll_validate_us=47 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=10 staging_us=153
+EX9 layer=10 mode=loading_local
+EX9 layer=10 resident=12 preload_us=765
+EX9 layer=10 type=delta tokens=64 local_only_us=3676 pack_us=27
+EX9 load_commit layer=10 resident=12
+EX9 validated layer=10 tokens=64 error=0 local_ref_us=2155 next_limit=3 async=1
+EX9 layer=10 type=delta tokens=64 tasks=256 limit=4 pack_us=27 net_us=2751 acer_us=2500 local_us=2166 next_attention_hc_us=1319 prejoin_us=1806 boundary=0 overlap_us=1319 compute_min_us=1066 wait_us=0 poll_validate_us=50 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=10 type=delta tokens=64 tasks=192 limit=3 pack_us=28 net_us=3884 acer_us=3696 local_us=2093 next_attention_hc_us=1379 prejoin_us=2188 boundary=0 overlap_us=1379 compute_min_us=1189 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=27 mode=pipeline
+EX9 validated layer=10 tokens=60 error=0 local_ref_us=1614 next_limit=4 async=1
+EX9 layer=10 type=delta tokens=60 tasks=240 limit=4 pack_us=26 net_us=1749 acer_us=1398 local_us=1624 next_attention_hc_us=1400 prejoin_us=2027 boundary=1 overlap_us=1373 compute_min_us=1020 wait_us=0 poll_validate_us=46 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=11 staging_us=399
+EX9 layer=11 mode=loading_local
+EX9 layer=11 resident=12 preload_us=2503
+EX9 layer=11 type=full tokens=64 local_only_us=2840 pack_us=35
+EX9 load_commit layer=11 resident=12
+EX9 validated layer=11 tokens=64 error=0 local_ref_us=1849 next_limit=3 async=1
+EX9 layer=11 type=full tokens=64 tasks=256 limit=4 pack_us=27 net_us=2123 acer_us=1977 local_us=1860 next_attention_hc_us=1899 prejoin_us=2314 boundary=0 overlap_us=1899 compute_min_us=1751 wait_us=0 poll_validate_us=49 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=11 type=full tokens=64 tasks=192 limit=3 pack_us=27 net_us=1406 acer_us=1204 local_us=6434 next_attention_hc_us=3832 prejoin_us=4439 boundary=0 overlap_us=1044 compute_min_us=840 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=53 mode=pipeline
+EX9 validated layer=11 tokens=60 error=0 local_ref_us=2726 next_limit=4 async=1
+EX9 layer=11 type=full tokens=60 tasks=240 limit=4 pack_us=28 net_us=2870 acer_us=2721 local_us=2736 next_attention_hc_us=2019 prejoin_us=3779 boundary=1 overlap_us=1607 compute_min_us=1456 wait_us=0 poll_validate_us=52 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=12 staging_us=265
+EX9 layer=12 mode=loading_local
+EX9 layer=12 resident=12 preload_us=4027
+EX9 layer=12 type=delta tokens=64 local_only_us=4463 pack_us=37
+EX9 load_commit layer=12 resident=12
+EX9 validated layer=12 tokens=64 error=0 local_ref_us=2493 next_limit=5 async=1
+EX9 layer=12 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=1966 acer_us=1805 local_us=2505 next_attention_hc_us=2785 prejoin_us=3791 boundary=0 overlap_us=1320 compute_min_us=1157 wait_us=0 poll_validate_us=51 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=12 type=delta tokens=64 tasks=320 limit=5 pack_us=29 net_us=3567 acer_us=2153 local_us=3000 next_attention_hc_us=1283 prejoin_us=1759 boundary=0 overlap_us=1283 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=34 mode=pipeline
+EX9 validated layer=12 tokens=60 error=0 local_ref_us=2900 next_limit=3 async=1
+EX9 layer=12 type=delta tokens=60 tasks=240 limit=4 pack_us=28 net_us=4060 acer_us=3104 local_us=2911 next_attention_hc_us=3282 prejoin_us=4247 boundary=1 overlap_us=3282 compute_min_us=2324 wait_us=0 poll_validate_us=51 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=13 staging_us=177
+EX9 layer=13 mode=loading_local
+EX9 layer=13 resident=12 preload_us=3244
+EX9 layer=13 type=delta tokens=64 local_only_us=3395 pack_us=29
+EX9 load_commit layer=13 resident=12
+EX9 layer=13 type=delta tokens=64 tasks=256 limit=4 pack_us=29 net_us=0 acer_us=0 local_us=3137 next_attention_hc_us=1250 prejoin_us=1824 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=0 mode=calibrate_late
+EX9 validated layer=13 tokens=64 error=0 local_ref_us=3125 next_limit=0 async=1
+EX9 retired layer=13 net_us=4959 calibrated=1
+EX9 layer=13 type=delta tokens=64 local_only_us=3033 pack_us=132
+EX9 validated layer=13 tokens=60 error=0 local_ref_us=3006 next_limit=5 async=1
+EX9 layer=13 type=delta tokens=60 tasks=240 limit=4 pack_us=30 net_us=2443 acer_us=2262 local_us=3017 next_attention_hc_us=2177 prejoin_us=3612 boundary=1 overlap_us=2177 compute_min_us=1994 wait_us=0 poll_validate_us=61 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=14 staging_us=145
+EX9 layer=14 mode=loading_local
+EX9 layer=14 type=delta tokens=64 local_only_us=3035 pack_us=28
+EX9 layer=14 resident=12 preload_us=3088
+EX9 load_commit layer=14 resident=12
+EX9 validated layer=14 tokens=64 error=0 local_ref_us=2765 next_limit=5 async=1
+EX9 layer=14 type=delta tokens=64 tasks=256 limit=4 pack_us=29 net_us=1686 acer_us=1485 local_us=2776 next_attention_hc_us=1307 prejoin_us=2250 boundary=0 overlap_us=1307 compute_min_us=1104 wait_us=0 poll_validate_us=49 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=14 type=delta tokens=64 tasks=320 limit=5 pack_us=160 net_us=1907 acer_us=1281 local_us=1439 next_attention_hc_us=1018 prejoin_us=1544 boundary=0 overlap_us=1018 compute_min_us=390 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=19 mode=pipeline
+EX9 validated layer=14 tokens=60 error=0 local_ref_us=2052 next_limit=6 async=1
+EX9 layer=14 type=delta tokens=60 tasks=240 limit=4 pack_us=24 net_us=1233 acer_us=1102 local_us=2061 next_attention_hc_us=1803 prejoin_us=2330 boundary=1 overlap_us=924 compute_min_us=791 wait_us=0 poll_validate_us=68 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=15 staging_us=152
+EX9 layer=15 mode=loading_local
+EX9 layer=15 resident=12 preload_us=1936
+EX9 layer=15 type=full tokens=64 local_only_us=2554 pack_us=25
+EX9 load_commit layer=15 resident=12
+EX9 validated layer=15 tokens=64 error=0 local_ref_us=2266 next_limit=5 async=1
+EX9 layer=15 type=full tokens=64 tasks=256 limit=4 pack_us=27 net_us=1907 acer_us=1651 local_us=2278 next_attention_hc_us=2374 prejoin_us=2939 boundary=0 overlap_us=1588 compute_min_us=1330 wait_us=0 poll_validate_us=480 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=15 type=full tokens=64 tasks=320 limit=5 pack_us=27 net_us=5274 acer_us=4445 local_us=2276 next_attention_hc_us=1550 prejoin_us=2498 boundary=0 overlap_us=1550 compute_min_us=719 wait_us=0 poll_validate_us=0 rescue_us=1051 merge_us=25 mode=pipeline
+EX9 validated layer=15 tokens=60 error=0 local_ref_us=2561 next_limit=2 async=1
+EX9 layer=15 type=full tokens=60 tasks=240 limit=4 pack_us=27 net_us=3985 acer_us=3589 local_us=2572 next_attention_hc_us=1230 prejoin_us=1684 boundary=1 overlap_us=1230 compute_min_us=832 wait_us=0 poll_validate_us=79 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=16 staging_us=803
+EX9 layer=16 mode=loading_local
+EX9 layer=16 resident=12 preload_us=1294
+EX9 layer=16 type=delta tokens=64 local_only_us=2415 pack_us=38
+EX9 load_commit layer=16 resident=12
+EX9 validated layer=16 tokens=64 error=0 local_ref_us=1822 next_limit=3 async=1
+EX9 layer=16 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=1808 acer_us=1557 local_us=1833 next_attention_hc_us=1210 prejoin_us=1716 boundary=0 overlap_us=1210 compute_min_us=957 wait_us=0 poll_validate_us=48 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=16 type=delta tokens=64 tasks=192 limit=3 pack_us=27 net_us=1038 acer_us=909 local_us=1130 next_attention_hc_us=1102 prejoin_us=1526 boundary=0 overlap_us=862 compute_min_us=731 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=33 mode=pipeline
+EX9 validated layer=16 tokens=60 error=0 local_ref_us=1565 next_limit=5 async=1
+EX9 layer=16 type=delta tokens=60 tasks=240 limit=4 pack_us=25 net_us=1056 acer_us=925 local_us=1575 next_attention_hc_us=1100 prejoin_us=1553 boundary=1 overlap_us=868 compute_min_us=735 wait_us=0 poll_validate_us=42 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=17 staging_us=165
+EX9 layer=17 mode=loading_local
+EX9 layer=17 resident=12 preload_us=664
+EX9 layer=17 type=delta tokens=64 local_only_us=1743 pack_us=105
+EX9 load_commit layer=17 resident=12
+EX9 validated layer=17 tokens=64 error=0 local_ref_us=2157 next_limit=4 async=1
+EX9 layer=17 type=delta tokens=64 tasks=256 limit=4 pack_us=28 net_us=1798 acer_us=1510 local_us=2168 next_attention_hc_us=1122 prejoin_us=1562 boundary=0 overlap_us=1122 compute_min_us=832 wait_us=0 poll_validate_us=53 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=17 type=delta tokens=64 tasks=256 limit=4 pack_us=28 net_us=2439 acer_us=1677 local_us=1847 next_attention_hc_us=1081 prejoin_us=1538 boundary=0 overlap_us=1081 compute_min_us=317 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=27 mode=pipeline
+EX9 validated layer=17 tokens=60 error=0 local_ref_us=1744 next_limit=5 async=1
+EX9 layer=17 type=delta tokens=60 tasks=240 limit=4 pack_us=25 net_us=1125 acer_us=1010 local_us=1753 next_attention_hc_us=1287 prejoin_us=1687 boundary=1 overlap_us=947 compute_min_us=830 wait_us=0 poll_validate_us=42 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=18 staging_us=254
+EX9 layer=18 mode=loading_local
+EX9 layer=18 resident=12 preload_us=612
+EX9 layer=18 type=delta tokens=64 local_only_us=1779 pack_us=27
+EX9 load_commit layer=18 resident=12
+EX9 validated layer=18 tokens=64 error=0 local_ref_us=1735 next_limit=4 async=1
+EX9 layer=18 type=delta tokens=64 tasks=256 limit=4 pack_us=27 net_us=1547 acer_us=1190 local_us=1749 next_attention_hc_us=1108 prejoin_us=1545 boundary=0 overlap_us=1108 compute_min_us=749 wait_us=0 poll_validate_us=75 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=18 type=delta tokens=64 tasks=256 limit=4 pack_us=25 net_us=1071 acer_us=968 local_us=1299 next_attention_hc_us=1153 prejoin_us=1534 boundary=0 overlap_us=904 compute_min_us=799 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=27 mode=pipeline
+EX9 validated layer=18 tokens=60 error=0 local_ref_us=1510 next_limit=4 async=1
+EX9 layer=18 type=delta tokens=60 tasks=240 limit=4 pack_us=23 net_us=1373 acer_us=1277 local_us=1519 next_attention_hc_us=1526 prejoin_us=1908 boundary=1 overlap_us=1196 compute_min_us=1098 wait_us=0 poll_validate_us=42 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=19 staging_us=144
+EX9 layer=19 mode=loading_local
+EX9 layer=19 resident=12 preload_us=851
+EX9 layer=19 type=full tokens=64 local_only_us=1760 pack_us=25
+EX9 load_commit layer=19 resident=12
+EX9 validated layer=19 tokens=64 error=0 local_ref_us=1504 next_limit=4 async=1
+EX9 layer=19 type=full tokens=64 tasks=256 limit=4 pack_us=27 net_us=1495 acer_us=1349 local_us=1514 next_attention_hc_us=1536 prejoin_us=2012 boundary=0 overlap_us=1318 compute_min_us=1170 wait_us=0 poll_validate_us=47 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=19 type=full tokens=64 tasks=256 limit=4 pack_us=24 net_us=1358 acer_us=1243 local_us=1250 next_attention_hc_us=1416 prejoin_us=1807 boundary=0 overlap_us=1190 compute_min_us=1073 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=27 mode=pipeline
+EX9 validated layer=19 tokens=60 error=0 local_ref_us=2014 next_limit=5 async=1
+EX9 layer=19 type=full tokens=60 tasks=240 limit=4 pack_us=25 net_us=1247 acer_us=1137 local_us=2024 next_attention_hc_us=1278 prejoin_us=1826 boundary=1 overlap_us=905 compute_min_us=793 wait_us=0 poll_validate_us=42 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=20 staging_us=168
+EX9 layer=20 mode=loading_local
+EX9 layer=20 resident=12 preload_us=614
+EX9 layer=20 type=delta tokens=64 local_only_us=1585 pack_us=25
+EX9 load_commit layer=20 resident=12
+EX9 validated layer=20 tokens=64 error=0 local_ref_us=1739 next_limit=4 async=1
+EX9 layer=20 type=delta tokens=64 tasks=256 limit=4 pack_us=26 net_us=1629 acer_us=1409 local_us=1750 next_attention_hc_us=1040 prejoin_us=1619 boundary=0 overlap_us=1040 compute_min_us=818 wait_us=0 poll_validate_us=138 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=20 type=delta tokens=64 tasks=256 limit=4 pack_us=26 net_us=1190 acer_us=1073 local_us=683 next_attention_hc_us=989 prejoin_us=1399 boundary=0 overlap_us=989 compute_min_us=870 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=27 mode=pipeline
+EX9 validated layer=20 tokens=60 error=0 local_ref_us=1755 next_limit=5 async=1
+EX9 layer=20 type=delta tokens=60 tasks=240 limit=4 pack_us=25 net_us=996 acer_us=848 local_us=1767 next_attention_hc_us=1122 prejoin_us=1805 boundary=1 overlap_us=639 compute_min_us=489 wait_us=0 poll_validate_us=48 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=21 staging_us=195
+EX9 layer=21 mode=loading_local
+EX9 layer=21 type=delta tokens=64 local_only_us=2344 pack_us=27
+EX9 layer=21 mode=loading_local
+EX9 layer=21 resident=12 preload_us=4323
+EX9 layer=21 type=delta tokens=64 local_only_us=1977 pack_us=43
+EX9 load_commit layer=21 resident=12
+EX9 validated layer=21 tokens=64 error=0 local_ref_us=1575 next_limit=4 async=1
+EX9 layer=21 type=delta tokens=64 tasks=256 limit=4 pack_us=43 net_us=1475 acer_us=1346 local_us=1587 next_attention_hc_us=1125 prejoin_us=1529 boundary=0 overlap_us=1125 compute_min_us=994 wait_us=0 poll_validate_us=50 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 validated layer=21 tokens=60 error=0 local_ref_us=1377 next_limit=3 async=1
+EX9 layer=21 type=delta tokens=60 tasks=240 limit=4 pack_us=26 net_us=1926 acer_us=1788 local_us=1386 next_attention_hc_us=1589 prejoin_us=2079 boundary=1 overlap_us=1589 compute_min_us=1449 wait_us=0 poll_validate_us=44 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=22 staging_us=149
+EX9 layer=22 mode=loading_local
+EX9 layer=22 resident=12 preload_us=1381
+EX9 layer=22 type=delta tokens=64 local_only_us=2127 pack_us=99
+EX9 load_commit layer=22 resident=12
+EX9 validated layer=22 tokens=64 error=0 local_ref_us=3834 next_limit=3 async=1
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=49 net_us=3216 acer_us=1999 local_us=3846 next_attention_hc_us=1247 prejoin_us=1941 boundary=0 overlap_us=1247 compute_min_us=28 wait_us=0 poll_validate_us=50 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=22 type=delta tokens=64 tasks=192 limit=3 pack_us=26 net_us=1289 acer_us=1178 local_us=1515 next_attention_hc_us=980 prejoin_us=1422 boundary=0 overlap_us=980 compute_min_us=867 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=32 mode=pipeline
+EX9 validated layer=22 tokens=60 error=0 local_ref_us=5947 next_limit=6 async=1
+EX9 layer=22 type=delta tokens=60 tasks=240 limit=4 pack_us=35 net_us=1171 acer_us=994 local_us=5966 next_attention_hc_us=1445 prejoin_us=1944 boundary=1 overlap_us=998 compute_min_us=819 wait_us=0 poll_validate_us=78 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=23 staging_us=223
+EX9 layer=23 mode=loading_local
+EX9 layer=23 type=full tokens=64 local_only_us=1721 pack_us=28
+EX9 layer=23 mode=loading_local
+EX9 layer=23 resident=12 preload_us=5092
+EX9 layer=23 type=full tokens=64 local_only_us=1632 pack_us=28
+EX9 load_commit layer=23 resident=12
+EX9 validated layer=23 tokens=64 error=0 local_ref_us=2171 next_limit=4 async=1
+EX9 layer=23 type=full tokens=64 tasks=256 limit=4 pack_us=28 net_us=2167 acer_us=1865 local_us=2182 next_attention_hc_us=2041 prejoin_us=2602 boundary=0 overlap_us=1939 compute_min_us=1635 wait_us=0 poll_validate_us=48 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 validated layer=23 tokens=60 error=0 local_ref_us=2438 next_limit=6 async=1
+EX9 layer=23 type=full tokens=60 tasks=240 limit=4 pack_us=26 net_us=1119 acer_us=1001 local_us=2448 next_attention_hc_us=1843 prejoin_us=2351 boundary=1 overlap_us=892 compute_min_us=772 wait_us=0 poll_validate_us=45 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=24 staging_us=156
+EX9 layer=24 mode=loading_local
+EX9 layer=24 type=delta tokens=64 local_only_us=4167 pack_us=27
+EX9 layer=24 resident=12 preload_us=4920
+EX9 load_commit layer=24 resident=12
+EX9 validated layer=24 tokens=64 error=0 local_ref_us=8376 next_limit=4 async=1
+EX9 layer=24 type=delta tokens=64 tasks=256 limit=4 pack_us=32 net_us=3998 acer_us=3820 local_us=8392 next_attention_hc_us=1828 prejoin_us=2349 boundary=0 overlap_us=1828 compute_min_us=1648 wait_us=0 poll_validate_us=84 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=24 type=delta tokens=64 tasks=256 limit=4 pack_us=45 net_us=1055 acer_us=826 local_us=2561 next_attention_hc_us=13002 prejoin_us=20699 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=39 mode=pipeline
+EX9 validated layer=24 tokens=60 error=0 local_ref_us=2594 next_limit=1 async=1
+EX9 layer=24 type=delta tokens=60 tasks=240 limit=4 pack_us=29 net_us=3868 acer_us=2579 local_us=2611 next_attention_hc_us=961 prejoin_us=1375 boundary=1 overlap_us=961 compute_min_us=0 wait_us=0 poll_validate_us=66 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=25 staging_us=406
+EX9 layer=25 mode=loading_local
+EX9 layer=25 type=delta tokens=64 local_only_us=2436 pack_us=39
+EX9 layer=25 resident=12 preload_us=3296
+EX9 load_commit layer=25 resident=12
+EX9 validated layer=25 tokens=64 error=0 local_ref_us=2957 next_limit=5 async=1
+EX9 layer=25 type=delta tokens=64 tasks=256 limit=4 pack_us=31 net_us=2034 acer_us=1160 local_us=2970 next_attention_hc_us=1627 prejoin_us=2474 boundary=0 overlap_us=1514 compute_min_us=638 wait_us=0 poll_validate_us=51 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=25 type=delta tokens=64 tasks=320 limit=5 pack_us=29 net_us=2017 acer_us=1808 local_us=1092 next_attention_hc_us=1730 prejoin_us=2367 boundary=0 overlap_us=1730 compute_min_us=1519 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=23 mode=pipeline
+EX9 validated layer=25 tokens=60 error=0 local_ref_us=2557 next_limit=5 async=1
+EX9 layer=25 type=delta tokens=60 tasks=240 limit=4 pack_us=27 net_us=1271 acer_us=1151 local_us=2569 next_attention_hc_us=1442 prejoin_us=1938 boundary=1 overlap_us=1090 compute_min_us=968 wait_us=0 poll_validate_us=429 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=26 staging_us=266
+EX9 layer=26 mode=loading_local
+EX9 layer=26 resident=12 preload_us=2690
+EX9 layer=26 type=delta tokens=64 local_only_us=5091 pack_us=36
+EX9 load_commit layer=26 resident=12
+EX9 validated layer=26 tokens=64 error=0 local_ref_us=4434 next_limit=3 async=1
+EX9 layer=26 type=delta tokens=64 tasks=256 limit=4 pack_us=33 net_us=3019 acer_us=2782 local_us=4448 next_attention_hc_us=1302 prejoin_us=1760 boundary=0 overlap_us=1302 compute_min_us=1063 wait_us=0 poll_validate_us=59 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=26 type=delta tokens=64 tasks=192 limit=3 pack_us=29 net_us=2956 acer_us=2323 local_us=2260 next_attention_hc_us=1195 prejoin_us=1691 boundary=0 overlap_us=1195 compute_min_us=560 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=39 mode=pipeline
+EX9 validated layer=26 tokens=60 error=0 local_ref_us=3371 next_limit=6 async=1
+EX9 layer=26 type=delta tokens=60 tasks=240 limit=4 pack_us=27 net_us=2092 acer_us=1812 local_us=3382 next_attention_hc_us=3903 prejoin_us=4502 boundary=1 overlap_us=1755 compute_min_us=1473 wait_us=0 poll_validate_us=55 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=27 staging_us=303
+EX9 layer=27 mode=loading_local
+EX9 layer=27 resident=12 preload_us=1270
+EX9 layer=27 type=full tokens=64 local_only_us=3595 pack_us=35
+EX9 load_commit layer=27 resident=12
+EX9 layer=27 type=full tokens=64 tasks=256 limit=4 pack_us=33 net_us=0 acer_us=0 local_us=3763 next_attention_hc_us=1716 prejoin_us=2173 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=0 mode=calibrate_late
+EX9 layer=27 mode=busy_local
+EX9 layer=27 type=full tokens=64 local_only_us=2459 pack_us=27
+EX9 validated layer=27 tokens=64 error=0 local_ref_us=3752 next_limit=1 async=1
+EX9 retired layer=27 net_us=6547 calibrated=1
+EX9 validated layer=27 tokens=60 error=0 local_ref_us=2540 next_limit=2 async=1
+EX9 layer=27 type=full tokens=60 tasks=240 limit=4 pack_us=87 net_us=4128 acer_us=3441 local_us=2550 next_attention_hc_us=1205 prejoin_us=1642 boundary=1 overlap_us=1205 compute_min_us=516 wait_us=0 poll_validate_us=48 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=28 staging_us=145
+EX9 layer=28 mode=loading_local
+EX9 layer=28 resident=12 preload_us=2810
+EX9 layer=28 type=delta tokens=64 local_only_us=3329 pack_us=38
+EX9 load_commit layer=28 resident=12
+EX9 validated layer=28 tokens=64 error=0 local_ref_us=2125 next_limit=4 async=1
+EX9 layer=28 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=1768 acer_us=1483 local_us=2138 next_attention_hc_us=1125 prejoin_us=1593 boundary=0 overlap_us=1125 compute_min_us=838 wait_us=0 poll_validate_us=50 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=28 type=delta tokens=64 tasks=256 limit=4 pack_us=29 net_us=2839 acer_us=2685 local_us=1355 next_attention_hc_us=1052 prejoin_us=1519 boundary=0 overlap_us=1052 compute_min_us=896 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=25 mode=pipeline
+EX9 validated layer=28 tokens=60 error=0 local_ref_us=2227 next_limit=5 async=1
+EX9 layer=28 type=delta tokens=60 tasks=240 limit=4 pack_us=26 net_us=1292 acer_us=1187 local_us=2237 next_attention_hc_us=1099 prejoin_us=1534 boundary=1 overlap_us=1094 compute_min_us=987 wait_us=0 poll_validate_us=50 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=29 staging_us=150
+EX9 layer=29 mode=loading_local
+EX9 layer=29 resident=12 preload_us=1767
+EX9 layer=29 type=delta tokens=64 local_only_us=6624 pack_us=36
+EX9 load_commit layer=29 resident=12
+EX9 layer=29 type=delta tokens=64 tasks=256 limit=4 pack_us=46 net_us=0 acer_us=0 local_us=4118 next_attention_hc_us=1243 prejoin_us=2059 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=0 mode=calibrate_late
+EX9 layer=29 mode=busy_local
+EX9 layer=29 type=delta tokens=64 local_only_us=2433 pack_us=103
+EX9 validated layer=29 tokens=64 error=0 local_ref_us=4098 next_limit=2 async=1
+EX9 retired layer=29 net_us=6005 calibrated=1
+EX9 validated layer=29 tokens=60 error=0 local_ref_us=1632 next_limit=2 async=1
+EX9 layer=29 type=delta tokens=60 tasks=240 limit=4 pack_us=49 net_us=2552 acer_us=1526 local_us=1642 next_attention_hc_us=1563 prejoin_us=2051 boundary=1 overlap_us=1563 compute_min_us=535 wait_us=0 poll_validate_us=44 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=30 staging_us=181
+EX9 layer=30 mode=loading_local
+EX9 layer=30 resident=12 preload_us=2044
+EX9 layer=30 type=delta tokens=64 local_only_us=2380 pack_us=281
+EX9 load_commit layer=30 resident=12
+EX9 validated layer=30 tokens=64 error=0 local_ref_us=3169 next_limit=2 async=1
+EX9 layer=30 type=delta tokens=64 tasks=256 limit=4 pack_us=29 net_us=4735 acer_us=4584 local_us=3205 next_attention_hc_us=1134 prejoin_us=1995 boundary=0 overlap_us=1134 compute_min_us=981 wait_us=0 poll_validate_us=164 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=30 type=delta tokens=64 tasks=128 limit=2 pack_us=78 net_us=3519 acer_us=3364 local_us=4101 next_attention_hc_us=1236 prejoin_us=1701 boundary=0 overlap_us=1236 compute_min_us=1079 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=67 mode=pipeline
+EX9 validated layer=30 tokens=60 error=0 local_ref_us=5613 next_limit=4 async=1
+EX9 layer=30 type=delta tokens=60 tasks=240 limit=4 pack_us=39 net_us=2748 acer_us=2218 local_us=5629 next_attention_hc_us=1591 prejoin_us=2031 boundary=1 overlap_us=1591 compute_min_us=1059 wait_us=0 poll_validate_us=91 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=31 staging_us=510
+EX9 layer=31 mode=loading_local
+EX9 layer=31 type=full tokens=64 local_only_us=3133 pack_us=95
+EX9 layer=31 resident=12 preload_us=5865
+EX9 load_commit layer=31 resident=12
+EX9 validated layer=31 tokens=64 error=0 local_ref_us=5877 next_limit=4 async=1
+EX9 layer=31 type=full tokens=64 tasks=256 limit=4 pack_us=32 net_us=3338 acer_us=3174 local_us=5890 next_attention_hc_us=1988 prejoin_us=2465 boundary=0 overlap_us=1988 compute_min_us=1822 wait_us=0 poll_validate_us=62 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=31 type=full tokens=64 tasks=256 limit=4 pack_us=29 net_us=3835 acer_us=2099 local_us=2493 next_attention_hc_us=1743 prejoin_us=2183 boundary=0 overlap_us=1743 compute_min_us=5 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=27 mode=pipeline
+EX9 validated layer=31 tokens=60 error=0 local_ref_us=1749 next_limit=4 async=1
+EX9 layer=31 type=full tokens=60 tasks=240 limit=4 pack_us=43 net_us=1696 acer_us=1231 local_us=1760 next_attention_hc_us=1425 prejoin_us=2334 boundary=1 overlap_us=1425 compute_min_us=958 wait_us=0 poll_validate_us=51 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=32 staging_us=249
+EX9 layer=32 mode=loading_local
+EX9 layer=32 type=delta tokens=64 local_only_us=4374 pack_us=36
+EX9 layer=32 mode=loading_local
+EX9 layer=32 resident=12 preload_us=7143
+EX9 layer=32 type=delta tokens=64 local_only_us=4143 pack_us=32
+EX9 load_commit layer=32 resident=12
+EX9 validated layer=32 tokens=64 error=0 local_ref_us=2751 next_limit=3 async=1
+EX9 layer=32 type=delta tokens=64 tasks=256 limit=4 pack_us=31 net_us=3438 acer_us=3130 local_us=2765 next_attention_hc_us=2402 prejoin_us=3087 boundary=0 overlap_us=2402 compute_min_us=2092 wait_us=0 poll_validate_us=114 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=32 type=delta tokens=60 tasks=240 limit=4 pack_us=35 net_us=0 acer_us=0 local_us=1494 next_attention_hc_us=1471 prejoin_us=2091 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=0 mode=calibrate_late
+EX9 layer=33 mode=busy_local
+EX9 layer=33 type=delta tokens=64 local_only_us=1850 pack_us=26
+EX9 validated layer=32 tokens=60 error=0 local_ref_us=1483 next_limit=2 async=1
+EX9 retired layer=32 net_us=4011 calibrated=1
+EX9 load_async layer=33 staging_us=174
+EX9 layer=33 mode=loading_local
+EX9 layer=33 type=delta tokens=64 local_only_us=2525 pack_us=35
+EX9 layer=33 resident=12 preload_us=4214
+EX9 load_commit layer=33 resident=12
+EX9 validated layer=33 tokens=64 error=0 local_ref_us=2007 next_limit=2 async=1
+EX9 layer=33 type=delta tokens=64 tasks=256 limit=4 pack_us=125 net_us=3521 acer_us=3265 local_us=2020 next_attention_hc_us=1860 prejoin_us=2489 boundary=0 overlap_us=1860 compute_min_us=1602 wait_us=0 poll_validate_us=58 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 validated layer=33 tokens=60 error=0 local_ref_us=2007 next_limit=5 async=1
+EX9 layer=33 type=delta tokens=60 tasks=240 limit=4 pack_us=231 net_us=1785 acer_us=1296 local_us=2019 next_attention_hc_us=2205 prejoin_us=2767 boundary=1 overlap_us=1559 compute_min_us=1068 wait_us=0 poll_validate_us=59 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=34 staging_us=240
+EX9 layer=34 mode=loading_local
+EX9 layer=34 type=delta tokens=64 local_only_us=1853 pack_us=32
+EX9 layer=34 resident=12 preload_us=3400
+EX9 load_commit layer=34 resident=12
+EX9 layer=34 type=delta tokens=64 tasks=256 limit=4 pack_us=41 net_us=0 acer_us=0 local_us=1908 next_attention_hc_us=1445 prejoin_us=2098 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=0 mode=calibrate_late
+EX9 layer=34 mode=busy_local
+EX9 layer=34 type=delta tokens=64 local_only_us=1589 pack_us=27
+EX9 validated layer=34 tokens=64 error=0 local_ref_us=1896 next_limit=1 async=1
+EX9 retired layer=34 net_us=5858 calibrated=1
+EX9 validated layer=34 tokens=60 error=0 local_ref_us=1731 next_limit=5 async=1
+EX9 layer=34 type=delta tokens=60 tasks=240 limit=4 pack_us=31 net_us=1561 acer_us=1326 local_us=1743 next_attention_hc_us=1984 prejoin_us=3031 boundary=1 overlap_us=1172 compute_min_us=935 wait_us=0 poll_validate_us=57 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=35 staging_us=148
+EX9 layer=35 mode=loading_local
+EX9 layer=35 type=full tokens=64 local_only_us=1983 pack_us=357
+EX9 layer=35 resident=12 preload_us=4983
+EX9 load_commit layer=35 resident=12
+EX9 validated layer=35 tokens=64 error=0 local_ref_us=1421 next_limit=2 async=1
+EX9 layer=35 type=full tokens=64 tasks=256 limit=4 pack_us=33 net_us=3190 acer_us=2956 local_us=1433 next_attention_hc_us=2006 prejoin_us=2663 boundary=0 overlap_us=2006 compute_min_us=1770 wait_us=0 poll_validate_us=58 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=35 type=full tokens=64 tasks=128 limit=2 pack_us=30 net_us=587 acer_us=456 local_us=1536 next_attention_hc_us=1935 prejoin_us=2515 boundary=0 overlap_us=325 compute_min_us=192 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=42 mode=pipeline
+EX9 validated layer=35 tokens=60 error=0 local_ref_us=1677 next_limit=5 async=1
+EX9 layer=35 type=full tokens=60 tasks=240 limit=4 pack_us=29 net_us=1250 acer_us=1031 local_us=1689 next_attention_hc_us=1552 prejoin_us=2141 boundary=1 overlap_us=959 compute_min_us=738 wait_us=0 poll_validate_us=55 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=36 staging_us=181
+EX9 layer=36 mode=loading_local
+EX9 layer=36 resident=12 preload_us=6689
+EX9 layer=36 type=delta tokens=64 local_only_us=6963 pack_us=30
+EX9 load_commit layer=36 resident=12
+EX9 validated layer=36 tokens=64 error=0 local_ref_us=1795 next_limit=2 async=1
+EX9 layer=36 type=delta tokens=64 tasks=256 limit=4 pack_us=62 net_us=4141 acer_us=3744 local_us=1809 next_attention_hc_us=1818 prejoin_us=2598 boundary=0 overlap_us=1818 compute_min_us=1419 wait_us=0 poll_validate_us=59 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=36 type=delta tokens=64 tasks=128 limit=2 pack_us=30 net_us=1138 acer_us=767 local_us=1266 next_attention_hc_us=1506 prejoin_us=2425 boundary=0 overlap_us=864 compute_min_us=491 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=114 mode=pipeline
+EX9 validated layer=36 tokens=60 error=0 local_ref_us=1491 next_limit=4 async=1
+EX9 layer=36 type=delta tokens=60 tasks=240 limit=4 pack_us=30 net_us=1492 acer_us=1353 local_us=1502 next_attention_hc_us=1469 prejoin_us=2027 boundary=1 overlap_us=1248 compute_min_us=1107 wait_us=0 poll_validate_us=54 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=37 staging_us=170
+EX9 layer=37 mode=loading_local
+EX9 layer=37 type=delta tokens=64 local_only_us=1896 pack_us=28
+EX9 layer=37 resident=12 preload_us=3840
+EX9 load_commit layer=37 resident=12
+EX9 validated layer=37 tokens=64 error=0 local_ref_us=2180 next_limit=3 async=1
+EX9 layer=37 type=delta tokens=64 tasks=256 limit=4 pack_us=70 net_us=2789 acer_us=2610 local_us=2195 next_attention_hc_us=1281 prejoin_us=1923 boundary=0 overlap_us=1281 compute_min_us=1100 wait_us=0 poll_validate_us=57 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=37 type=delta tokens=64 tasks=192 limit=3 pack_us=32 net_us=1178 acer_us=969 local_us=1135 next_attention_hc_us=1400 prejoin_us=2077 boundary=0 overlap_us=917 compute_min_us=706 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=52 mode=pipeline
+EX9 validated layer=37 tokens=60 error=0 local_ref_us=1714 next_limit=5 async=1
+EX9 layer=37 type=delta tokens=60 tasks=240 limit=4 pack_us=28 net_us=1383 acer_us=1127 local_us=1727 next_attention_hc_us=1570 prejoin_us=2409 boundary=1 overlap_us=970 compute_min_us=712 wait_us=0 poll_validate_us=65 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 load_async layer=38 staging_us=150
+EX9 layer=38 mode=loading_local
+EX9 layer=38 type=delta tokens=64 local_only_us=2055 pack_us=29
+EX9 layer=38 resident=12 preload_us=3581
+EX9 load_commit layer=38 resident=12
+EX9 validated layer=38 tokens=64 error=0 local_ref_us=4129 next_limit=1 async=1
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=33 net_us=6114 acer_us=3140 local_us=4143 next_attention_hc_us=1530 prejoin_us=2248 boundary=0 overlap_us=1530 compute_min_us=0 wait_us=0 poll_validate_us=64 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=38 type=delta tokens=64 tasks=64 limit=1 pack_us=30 net_us=811 acer_us=491 local_us=1784 next_attention_hc_us=3456 prejoin_us=4026 boundary=0 overlap_us=666 compute_min_us=344 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=63 mode=pipeline
+EX9 validated layer=38 tokens=60 error=0 local_ref_us=1564 next_limit=5 async=1
+EX9 layer=38 type=delta tokens=60 tasks=240 limit=4 pack_us=30 net_us=1924 acer_us=1677 local_us=1576 next_attention_hc_us=2417 prejoin_us=3533 boundary=1 overlap_us=1119 compute_min_us=870 wait_us=0 poll_validate_us=60 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=0 type=delta tokens=64 tasks=256 limit=4 pack_us=50 net_us=1809 acer_us=1373 local_us=3921 next_attention_hc_us=1573 prejoin_us=2705 boundary=0 overlap_us=1061 compute_min_us=623 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=62 mode=pipeline
+EX9 layer=0 type=delta tokens=64 local_only_us=3125 pack_us=53
+EX9 layer=0 type=delta tokens=64 local_only_us=2639 pack_us=59
+EX9 layer=0 type=delta tokens=60 tasks=60 limit=1 pack_us=55 net_us=2112 acer_us=1282 local_us=2773 next_attention_hc_us=1712 prejoin_us=2711 boundary=1 overlap_us=1712 compute_min_us=880 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=60 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=192 limit=3 pack_us=42 net_us=3861 acer_us=2434 local_us=1610 next_attention_hc_us=1421 prejoin_us=2325 boundary=0 overlap_us=1421 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=46 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=192 limit=3 pack_us=40 net_us=2853 acer_us=2291 local_us=1606 next_attention_hc_us=1537 prejoin_us=2104 boundary=0 overlap_us=1537 compute_min_us=973 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=192 limit=3 pack_us=46 net_us=2581 acer_us=2320 local_us=1375 next_attention_hc_us=1187 prejoin_us=1767 boundary=0 overlap_us=1187 compute_min_us=924 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=87 mode=pipeline
+EX9 layer=1 type=delta tokens=60 tasks=360 limit=6 pack_us=24 net_us=2627 acer_us=2420 local_us=736 next_attention_hc_us=1535 prejoin_us=3000 boundary=1 overlap_us=1376 compute_min_us=1167 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=15 mode=pipeline
+EX9 layer=2 type=delta tokens=64 tasks=256 limit=4 pack_us=26 net_us=1552 acer_us=1330 local_us=2633 next_attention_hc_us=1370 prejoin_us=2455 boundary=0 overlap_us=731 compute_min_us=507 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=2 type=delta tokens=64 tasks=256 limit=4 pack_us=39 net_us=1822 acer_us=1651 local_us=1156 next_attention_hc_us=1218 prejoin_us=2575 boundary=0 overlap_us=930 compute_min_us=757 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=35 mode=pipeline
+EX9 layer=2 type=delta tokens=64 tasks=256 limit=4 pack_us=39 net_us=2181 acer_us=2039 local_us=2064 next_attention_hc_us=1316 prejoin_us=2924 boundary=0 overlap_us=1241 compute_min_us=1097 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=37 mode=pipeline
+EX9 layer=2 type=delta tokens=60 tasks=240 limit=4 pack_us=73 net_us=1669 acer_us=1535 local_us=961 next_attention_hc_us=2227 prejoin_us=2883 boundary=1 overlap_us=1283 compute_min_us=1147 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=32 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=256 limit=4 pack_us=37 net_us=1692 acer_us=1470 local_us=1243 next_attention_hc_us=1580 prejoin_us=4137 boundary=0 overlap_us=1344 compute_min_us=1120 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=320 limit=5 pack_us=117 net_us=1702 acer_us=1537 local_us=2276 next_attention_hc_us=2531 prejoin_us=4203 boundary=0 overlap_us=337 compute_min_us=170 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=1224 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=384 limit=6 pack_us=38 net_us=1555 acer_us=1377 local_us=3108 next_attention_hc_us=2585 prejoin_us=2997 boundary=0 overlap_us=1471 compute_min_us=1291 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=1162 mode=pipeline
+EX9 layer=3 type=full tokens=60 tasks=60 limit=1 pack_us=40 net_us=2139 acer_us=1356 local_us=1905 next_attention_hc_us=1222 prejoin_us=1642 boundary=1 overlap_us=1222 compute_min_us=437 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=57 mode=pipeline
+EX9 layer=4 type=delta tokens=64 tasks=128 limit=2 pack_us=39 net_us=762 acer_us=609 local_us=1087 next_attention_hc_us=1080 prejoin_us=1519 boundary=0 overlap_us=590 compute_min_us=435 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=54 mode=pipeline
+EX9 layer=4 type=delta tokens=64 tasks=128 limit=2 pack_us=35 net_us=2563 acer_us=1849 local_us=1892 next_attention_hc_us=1244 prejoin_us=1852 boundary=0 overlap_us=1244 compute_min_us=528 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=54 mode=pipeline
+EX9 layer=4 type=delta tokens=64 tasks=128 limit=2 pack_us=38 net_us=1855 acer_us=1353 local_us=2120 next_attention_hc_us=1033 prejoin_us=1434 boundary=0 overlap_us=1033 compute_min_us=529 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=57 mode=pipeline
+EX9 layer=4 type=delta tokens=60 tasks=240 limit=4 pack_us=36 net_us=1502 acer_us=1152 local_us=3187 next_attention_hc_us=1444 prejoin_us=1986 boundary=1 overlap_us=1258 compute_min_us=906 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=435 mode=pipeline
+EX9 layer=5 type=delta tokens=64 tasks=448 limit=7 pack_us=40 net_us=7177 acer_us=6042 local_us=1656 next_attention_hc_us=1725 prejoin_us=3606 boundary=0 overlap_us=1725 compute_min_us=588 wait_us=0 poll_validate_us=0 rescue_us=2860 merge_us=63 mode=pipeline
+EX9 layer=5 type=delta tokens=64 tasks=320 limit=5 pack_us=29 net_us=1942 acer_us=1652 local_us=886 next_attention_hc_us=1666 prejoin_us=2211 boundary=0 overlap_us=1640 compute_min_us=1348 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=19 mode=pipeline
+EX9 layer=5 type=delta tokens=64 tasks=256 limit=4 pack_us=27 net_us=2036 acer_us=1932 local_us=1312 next_attention_hc_us=1397 prejoin_us=2781 boundary=0 overlap_us=1093 compute_min_us=987 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=24 mode=pipeline
+EX9 validated layer=5 tokens=60 error=0 local_ref_us=2087 next_limit=4 async=1
+EX9 layer=5 type=delta tokens=60 tasks=240 limit=4 pack_us=27 net_us=1713 acer_us=1521 local_us=2098 next_attention_hc_us=1614 prejoin_us=2169 boundary=1 overlap_us=1324 compute_min_us=1130 wait_us=0 poll_validate_us=47 rescue_us=0 merge_us=0 mode=calibrate_async
+EX9 layer=6 type=delta tokens=64 tasks=256 limit=4 pack_us=27 net_us=1216 acer_us=1056 local_us=1219 next_attention_hc_us=1230 prejoin_us=1646 boundary=0 overlap_us=1026 compute_min_us=864 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=111 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=256 limit=4 pack_us=25 net_us=1579 acer_us=1360 local_us=898 next_attention_hc_us=3886 prejoin_us=4414 boundary=0 overlap_us=1364 compute_min_us=1143 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=320 limit=5 pack_us=40 net_us=3884 acer_us=3544 local_us=1867 next_attention_hc_us=1636 prejoin_us=2804 boundary=0 overlap_us=1636 compute_min_us=1294 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=6 type=delta tokens=60 tasks=360 limit=6 pack_us=37 net_us=2461 acer_us=2029 local_us=1388 next_attention_hc_us=1735 prejoin_us=2244 boundary=1 overlap_us=1735 compute_min_us=1301 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=7 type=full tokens=64 tasks=128 limit=2 pack_us=38 net_us=1200 acer_us=1083 local_us=1441 next_attention_hc_us=1984 prejoin_us=2513 boundary=0 overlap_us=1012 compute_min_us=893 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=55 mode=pipeline
+EX9 layer=7 type=full tokens=64 tasks=128 limit=2 pack_us=39 net_us=1682 acer_us=1332 local_us=1105 next_attention_hc_us=1908 prejoin_us=2748 boundary=0 overlap_us=1148 compute_min_us=796 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=55 mode=pipeline
+EX9 layer=7 type=full tokens=64 tasks=128 limit=2 pack_us=40 net_us=997 acer_us=860 local_us=1209 next_attention_hc_us=1770 prejoin_us=2259 boundary=0 overlap_us=784 compute_min_us=645 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=55 mode=pipeline
+EX9 layer=7 type=full tokens=60 tasks=60 limit=1 pack_us=35 net_us=850 acer_us=740 local_us=1284 next_attention_hc_us=1176 prejoin_us=1572 boundary=1 overlap_us=669 compute_min_us=557 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=57 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=192 limit=3 pack_us=39 net_us=1180 acer_us=970 local_us=931 next_attention_hc_us=1121 prejoin_us=1549 boundary=0 overlap_us=1001 compute_min_us=789 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=45 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=192 limit=3 pack_us=38 net_us=1000 acer_us=886 local_us=1300 next_attention_hc_us=1011 prejoin_us=1425 boundary=0 overlap_us=883 compute_min_us=767 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=65 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=192 limit=3 pack_us=37 net_us=1022 acer_us=912 local_us=1102 next_attention_hc_us=971 prejoin_us=1467 boundary=0 overlap_us=755 compute_min_us=643 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=46 mode=pipeline
+EX9 layer=8 type=delta tokens=60 tasks=360 limit=6 pack_us=36 net_us=1366 acer_us=1270 local_us=802 next_attention_hc_us=1141 prejoin_us=1661 boundary=1 overlap_us=1141 compute_min_us=1043 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=21 mode=pipeline
+EX9 layer=9 type=delta tokens=64 tasks=64 limit=1 pack_us=39 net_us=1206 acer_us=1012 local_us=2330 next_attention_hc_us=1229 prejoin_us=2050 boundary=0 overlap_us=1097 compute_min_us=901 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=40 mode=pipeline
+EX9 layer=9 type=delta tokens=64 tasks=128 limit=2 pack_us=27 net_us=1338 acer_us=1197 local_us=1477 next_attention_hc_us=1326 prejoin_us=2252 boundary=0 overlap_us=810 compute_min_us=667 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=35 mode=pipeline
+EX9 layer=9 type=delta tokens=64 tasks=128 limit=2 pack_us=27 net_us=974 acer_us=828 local_us=1420 next_attention_hc_us=1455 prejoin_us=1804 boundary=0 overlap_us=808 compute_min_us=660 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=32 mode=pipeline
+EX9 layer=9 type=delta tokens=60 tasks=300 limit=5 pack_us=27 net_us=2180 acer_us=2004 local_us=1074 next_attention_hc_us=1578 prejoin_us=2363 boundary=1 overlap_us=1578 compute_min_us=1400 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=17 mode=pipeline
+EX9 layer=10 type=delta tokens=64 tasks=128 limit=2 pack_us=39 net_us=2466 acer_us=2001 local_us=2365 next_attention_hc_us=1289 prejoin_us=1908 boundary=0 overlap_us=1289 compute_min_us=822 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=34 mode=pipeline
+EX9 layer=10 type=delta tokens=64 tasks=128 limit=2 pack_us=26 net_us=853 acer_us=718 local_us=1793 next_attention_hc_us=1183 prejoin_us=1727 boundary=0 overlap_us=610 compute_min_us=473 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=55 mode=pipeline
+EX9 layer=10 type=delta tokens=64 tasks=128 limit=2 pack_us=39 net_us=4398 acer_us=2124 local_us=2754 next_attention_hc_us=1321 prejoin_us=1878 boundary=0 overlap_us=1321 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=32 mode=pipeline
+EX9 layer=10 type=delta tokens=60 tasks=240 limit=4 pack_us=30 net_us=1270 acer_us=1061 local_us=2759 next_attention_hc_us=3490 prejoin_us=10849 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=37 mode=pipeline
+EX9 layer=11 type=full tokens=64 local_only_us=3690 pack_us=39
+EX9 layer=11 type=full tokens=64 local_only_us=2034 pack_us=41
+EX9 layer=11 type=full tokens=64 local_only_us=1939 pack_us=58
+EX9 layer=11 type=full tokens=60 tasks=240 limit=4 pack_us=31 net_us=1521 acer_us=1362 local_us=1099 next_attention_hc_us=5219 prejoin_us=5954 boundary=1 overlap_us=1446 compute_min_us=1285 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=12 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=2067 acer_us=1894 local_us=1088 next_attention_hc_us=3852 prejoin_us=4762 boundary=0 overlap_us=1757 compute_min_us=1582 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=25 mode=pipeline
+EX9 layer=12 type=delta tokens=64 tasks=320 limit=5 pack_us=28 net_us=1571 acer_us=1400 local_us=816 next_attention_hc_us=1242 prejoin_us=2030 boundary=0 overlap_us=1242 compute_min_us=1069 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=21 mode=pipeline
+EX9 layer=12 type=delta tokens=64 tasks=320 limit=5 pack_us=85 net_us=1962 acer_us=1760 local_us=1318 next_attention_hc_us=2196 prejoin_us=2590 boundary=0 overlap_us=1815 compute_min_us=1611 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=31 mode=pipeline
+EX9 layer=12 type=delta tokens=60 tasks=180 limit=3 pack_us=37 net_us=1967 acer_us=1683 local_us=965 next_attention_hc_us=1137 prejoin_us=2122 boundary=1 overlap_us=1137 compute_min_us=851 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=46 mode=pipeline
+EX9 layer=13 type=delta tokens=64 local_only_us=1954 pack_us=40
+EX9 layer=13 type=delta tokens=64 local_only_us=1857 pack_us=39
+EX9 layer=13 type=delta tokens=64 local_only_us=2714 pack_us=38
+EX9 layer=13 type=delta tokens=60 tasks=300 limit=5 pack_us=37 net_us=2488 acer_us=2226 local_us=857 next_attention_hc_us=1167 prejoin_us=1631 boundary=1 overlap_us=1167 compute_min_us=903 wait_us=0 poll_validate_us=0 rescue_us=254 merge_us=29 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=256 limit=4 pack_us=38 net_us=2146 acer_us=1836 local_us=915 next_attention_hc_us=3744 prejoin_us=4405 boundary=0 overlap_us=1861 compute_min_us=1549 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=320 limit=5 pack_us=40 net_us=2889 acer_us=1624 local_us=773 next_attention_hc_us=1010 prejoin_us=1532 boundary=0 overlap_us=1010 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=776 merge_us=29 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=256 limit=4 pack_us=40 net_us=1346 acer_us=1219 local_us=1304 next_attention_hc_us=1133 prejoin_us=1554 boundary=0 overlap_us=1133 compute_min_us=1004 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=35 mode=pipeline
+EX9 layer=14 type=delta tokens=60 tasks=360 limit=6 pack_us=34 net_us=1969 acer_us=1827 local_us=980 next_attention_hc_us=1621 prejoin_us=2077 boundary=1 overlap_us=1621 compute_min_us=1477 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=15 type=full tokens=64 tasks=256 limit=4 pack_us=36 net_us=4255 acer_us=1704 local_us=3784 next_attention_hc_us=1924 prejoin_us=2458 boundary=0 overlap_us=428 compute_min_us=0 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=24 mode=pipeline
+EX9 layer=15 type=full tokens=64 local_only_us=1748 pack_us=26
+EX9 layer=15 type=full tokens=64 local_only_us=5704 pack_us=35
+EX9 layer=15 type=full tokens=60 tasks=120 limit=2 pack_us=44 net_us=2171 acer_us=1568 local_us=1148 next_attention_hc_us=1476 prejoin_us=2291 boundary=1 overlap_us=1476 compute_min_us=871 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=52 mode=pipeline
+EX9 layer=16 type=delta tokens=64 tasks=256 limit=4 pack_us=40 net_us=1403 acer_us=1202 local_us=1071 next_attention_hc_us=1084 prejoin_us=2714 boundary=0 overlap_us=1084 compute_min_us=881 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=16 type=delta tokens=64 tasks=256 limit=4 pack_us=40 net_us=1869 acer_us=1536 local_us=1023 next_attention_hc_us=1709 prejoin_us=2258 boundary=0 overlap_us=1599 compute_min_us=1264 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=35 mode=pipeline
+EX9 layer=16 type=delta tokens=64 tasks=256 limit=4 pack_us=41 net_us=1090 acer_us=974 local_us=1324 next_attention_hc_us=3541 prejoin_us=4766 boundary=0 overlap_us=910 compute_min_us=792 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=16 type=delta tokens=60 tasks=300 limit=5 pack_us=40 net_us=1714 acer_us=1496 local_us=2902 next_attention_hc_us=1459 prejoin_us=1898 boundary=1 overlap_us=1459 compute_min_us=1239 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=17 type=delta tokens=64 tasks=192 limit=3 pack_us=41 net_us=1230 acer_us=1094 local_us=922 next_attention_hc_us=1585 prejoin_us=2424 boundary=0 overlap_us=650 compute_min_us=512 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=49 mode=pipeline
+EX9 layer=17 type=delta tokens=64 tasks=256 limit=4 pack_us=39 net_us=1398 acer_us=1211 local_us=820 next_attention_hc_us=1528 prejoin_us=1965 boundary=0 overlap_us=1227 compute_min_us=1038 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=17 type=delta tokens=64 tasks=256 limit=4 pack_us=37 net_us=1388 acer_us=1208 local_us=1236 next_attention_hc_us=1241 prejoin_us=1717 boundary=0 overlap_us=1184 compute_min_us=1002 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=37 mode=pipeline
+EX9 layer=17 type=delta tokens=60 tasks=300 limit=5 pack_us=35 net_us=1975 acer_us=1822 local_us=595 next_attention_hc_us=1572 prejoin_us=2022 boundary=1 overlap_us=1572 compute_min_us=1417 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=18 type=delta tokens=64 tasks=256 limit=4 pack_us=37 net_us=1247 acer_us=1132 local_us=1447 next_attention_hc_us=1229 prejoin_us=1685 boundary=0 overlap_us=1072 compute_min_us=955 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=18 type=delta tokens=64 tasks=256 limit=4 pack_us=36 net_us=1634 acer_us=1179 local_us=1278 next_attention_hc_us=1158 prejoin_us=1794 boundary=0 overlap_us=1158 compute_min_us=701 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=18 type=delta tokens=64 tasks=256 limit=4 pack_us=39 net_us=0 acer_us=0 local_us=1266 next_attention_hc_us=1481 prejoin_us=2016 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=1367 merge_us=38 mode=late_local
+EX9 layer=18 mode=busy_local
+EX9 layer=18 type=delta tokens=60 local_only_us=3095 pack_us=56
+EX9 retired layer=18 net_us=5286 calibrated=0
+EX9 layer=19 type=full tokens=64 tasks=256 limit=4 pack_us=42 net_us=2001 acer_us=1766 local_us=1615 next_attention_hc_us=2079 prejoin_us=2610 boundary=0 overlap_us=1774 compute_min_us=1537 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=19 type=full tokens=64 tasks=256 limit=4 pack_us=38 net_us=1482 acer_us=1360 local_us=886 next_attention_hc_us=2251 prejoin_us=3018 boundary=0 overlap_us=1296 compute_min_us=1172 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=19 type=full tokens=64 tasks=320 limit=5 pack_us=40 net_us=1517 acer_us=1392 local_us=1059 next_attention_hc_us=1568 prejoin_us=1966 boundary=0 overlap_us=1349 compute_min_us=1222 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=19 type=full tokens=60 tasks=300 limit=5 pack_us=35 net_us=1739 acer_us=1604 local_us=773 next_attention_hc_us=1260 prejoin_us=1765 boundary=1 overlap_us=1260 compute_min_us=1123 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=20 type=delta tokens=64 tasks=256 limit=4 pack_us=35 net_us=1173 acer_us=1059 local_us=2184 next_attention_hc_us=1484 prejoin_us=2007 boundary=0 overlap_us=895 compute_min_us=779 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=36 mode=pipeline
+EX9 layer=20 type=delta tokens=64 tasks=256 limit=4 pack_us=27 net_us=1163 acer_us=1056 local_us=1189 next_attention_hc_us=2901 prejoin_us=3400 boundary=0 overlap_us=980 compute_min_us=871 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=37 mode=pipeline
+EX9 layer=20 type=delta tokens=64 tasks=320 limit=5 pack_us=39 net_us=2328 acer_us=2113 local_us=1240 next_attention_hc_us=1161 prejoin_us=1634 boundary=0 overlap_us=1161 compute_min_us=944 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=20 type=delta tokens=60 tasks=300 limit=5 pack_us=82 net_us=1251 acer_us=1117 local_us=1215 next_attention_hc_us=1932 prejoin_us=2480 boundary=1 overlap_us=948 compute_min_us=812 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=21 type=delta tokens=64 tasks=256 limit=4 pack_us=39 net_us=1502 acer_us=1371 local_us=864 next_attention_hc_us=1079 prejoin_us=1603 boundary=0 overlap_us=1079 compute_min_us=946 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=34 mode=pipeline
+EX9 layer=21 type=delta tokens=64 tasks=256 limit=4 pack_us=37 net_us=3199 acer_us=3074 local_us=1508 next_attention_hc_us=1278 prejoin_us=1698 boundary=0 overlap_us=1278 compute_min_us=1151 wait_us=0 poll_validate_us=0 rescue_us=118 merge_us=38 mode=pipeline
+EX9 layer=21 type=delta tokens=64 tasks=192 limit=3 pack_us=39 net_us=1495 acer_us=1242 local_us=1236 next_attention_hc_us=870 prejoin_us=1342 boundary=0 overlap_us=870 compute_min_us=615 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=46 mode=pipeline
+EX9 layer=21 type=delta tokens=60 tasks=180 limit=3 pack_us=36 net_us=2438 acer_us=1154 local_us=1556 next_attention_hc_us=2430 prejoin_us=2895 boundary=1 overlap_us=2268 compute_min_us=982 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=45 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=192 limit=3 pack_us=39 net_us=1633 acer_us=1230 local_us=1214 next_attention_hc_us=1077 prejoin_us=1583 boundary=0 overlap_us=1077 compute_min_us=672 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=47 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=192 limit=3 pack_us=39 net_us=1381 acer_us=1267 local_us=1862 next_attention_hc_us=1367 prejoin_us=3953 boundary=0 overlap_us=1077 compute_min_us=961 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=83 net_us=1227 acer_us=1079 local_us=1219 next_attention_hc_us=847 prejoin_us=1178 boundary=0 overlap_us=847 compute_min_us=697 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=25 mode=pipeline
+EX9 layer=22 type=delta tokens=60 tasks=360 limit=6 pack_us=25 net_us=1513 acer_us=1363 local_us=642 next_attention_hc_us=1594 prejoin_us=1955 boundary=1 overlap_us=1323 compute_min_us=1171 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=14 mode=pipeline
+EX9 layer=23 type=full tokens=64 tasks=256 limit=4 pack_us=27 net_us=1767 acer_us=1645 local_us=1186 next_attention_hc_us=2062 prejoin_us=2660 boundary=0 overlap_us=1459 compute_min_us=1335 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=26 mode=pipeline
+EX9 layer=23 type=full tokens=64 tasks=256 limit=4 pack_us=61 net_us=2168 acer_us=2015 local_us=1875 next_attention_hc_us=2274 prejoin_us=2959 boundary=0 overlap_us=2168 compute_min_us=2013 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=24 mode=pipeline
+EX9 layer=23 type=full tokens=64 tasks=256 limit=4 pack_us=71 net_us=10764 acer_us=7515 local_us=8051 next_attention_hc_us=1678 prejoin_us=3688 boundary=0 overlap_us=1678 compute_min_us=0 wait_us=0 poll_validate_us=66 rescue_us=0 merge_us=275 mode=pipeline
+EX9 layer=23 type=full tokens=60 tasks=360 limit=6 pack_us=378 net_us=15319 acer_us=9978 local_us=2651 next_attention_hc_us=10482 prejoin_us=20720 boundary=1 overlap_us=10455 compute_min_us=5112 wait_us=0 poll_validate_us=79 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=24 type=delta tokens=64 tasks=512 limit=8 pack_us=247 net_us=0 acer_us=0 local_us=7 next_attention_hc_us=1031 prejoin_us=1893 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=4279 merge_us=28 mode=late_local
+EX9 retired layer=24 net_us=6494 calibrated=0
+EX9 layer=24 type=delta tokens=64 tasks=448 limit=7 pack_us=44 net_us=6310 acer_us=5829 local_us=1691 next_attention_hc_us=1382 prejoin_us=1999 boundary=0 overlap_us=1382 compute_min_us=899 wait_us=0 poll_validate_us=0 rescue_us=3035 merge_us=14 mode=pipeline
+EX9 layer=24 type=delta tokens=64 tasks=320 limit=5 pack_us=86 net_us=8141 acer_us=7934 local_us=2709 next_attention_hc_us=2011 prejoin_us=2562 boundary=0 overlap_us=2011 compute_min_us=1802 wait_us=0 poll_validate_us=1 rescue_us=3381 merge_us=31 mode=pipeline
+EX9 layer=24 type=delta tokens=60 tasks=60 limit=1 pack_us=37 net_us=1104 acer_us=941 local_us=1456 next_attention_hc_us=1098 prejoin_us=1718 boundary=1 overlap_us=716 compute_min_us=551 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=141 mode=pipeline
+EX9 layer=25 type=delta tokens=64 tasks=320 limit=5 pack_us=41 net_us=2257 acer_us=2051 local_us=836 next_attention_hc_us=3952 prejoin_us=4608 boundary=0 overlap_us=1920 compute_min_us=1712 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=56 mode=pipeline
+EX9 layer=25 type=delta tokens=64 tasks=384 limit=6 pack_us=40 net_us=3765 acer_us=2696 local_us=1456 next_attention_hc_us=1357 prejoin_us=2336 boundary=0 overlap_us=1357 compute_min_us=286 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=22 mode=pipeline
+EX9 layer=25 type=delta tokens=64 tasks=320 limit=5 pack_us=40 net_us=5842 acer_us=2763 local_us=1205 next_attention_hc_us=1050 prejoin_us=1529 boundary=0 overlap_us=745 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=4563 merge_us=25 mode=pipeline
+EX9 layer=25 type=delta tokens=60 tasks=300 limit=5 pack_us=31 net_us=2060 acer_us=1900 local_us=3421 next_attention_hc_us=1766 prejoin_us=2315 boundary=1 overlap_us=1766 compute_min_us=1604 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=192 limit=3 pack_us=31 net_us=2301 acer_us=2085 local_us=2982 next_attention_hc_us=2622 prejoin_us=3275 boundary=0 overlap_us=2016 compute_min_us=1798 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=1363 acer_us=1243 local_us=1909 next_attention_hc_us=1294 prejoin_us=1787 boundary=0 overlap_us=1140 compute_min_us=1018 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=256 limit=4 pack_us=28 net_us=1356 acer_us=1141 local_us=1446 next_attention_hc_us=1184 prejoin_us=1674 boundary=0 overlap_us=1156 compute_min_us=939 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=24 mode=pipeline
+EX9 layer=26 type=delta tokens=60 tasks=360 limit=6 pack_us=26 net_us=1380 acer_us=1240 local_us=1039 next_attention_hc_us=1629 prejoin_us=2301 boundary=1 overlap_us=1006 compute_min_us=864 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=16 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=64 limit=1 pack_us=27 net_us=813 acer_us=633 local_us=2443 next_attention_hc_us=3212 prejoin_us=4339 boundary=0 overlap_us=616 compute_min_us=434 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=42 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=128 limit=2 pack_us=32 net_us=2950 acer_us=2380 local_us=1658 next_attention_hc_us=1738 prejoin_us=2398 boundary=0 overlap_us=1738 compute_min_us=1166 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=128 limit=2 pack_us=28 net_us=1034 acer_us=912 local_us=1598 next_attention_hc_us=2185 prejoin_us=2619 boundary=0 overlap_us=924 compute_min_us=800 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=60 mode=pipeline
+EX9 layer=27 type=full tokens=60 tasks=120 limit=2 pack_us=25 net_us=1338 acer_us=1217 local_us=1770 next_attention_hc_us=1122 prejoin_us=1942 boundary=1 overlap_us=813 compute_min_us=690 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=56 mode=pipeline
+EX9 layer=28 type=delta tokens=64 tasks=192 limit=3 pack_us=30 net_us=0 acer_us=0 local_us=1283 next_attention_hc_us=1284 prejoin_us=1830 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=912 merge_us=235 mode=late_local
+EX9 retired layer=28 net_us=4060 calibrated=0
+EX9 layer=28 type=delta tokens=64 tasks=64 limit=1 pack_us=28 net_us=1558 acer_us=1303 local_us=1790 next_attention_hc_us=1170 prejoin_us=1641 boundary=0 overlap_us=1170 compute_min_us=913 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=42 mode=pipeline
+EX9 layer=28 type=delta tokens=64 tasks=64 limit=1 pack_us=28 net_us=768 acer_us=657 local_us=1691 next_attention_hc_us=1087 prejoin_us=1569 boundary=0 overlap_us=594 compute_min_us=481 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=28 type=delta tokens=60 tasks=300 limit=5 pack_us=84 net_us=1611 acer_us=1488 local_us=1340 next_attention_hc_us=1622 prejoin_us=2436 boundary=1 overlap_us=1237 compute_min_us=1112 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=22 mode=pipeline
+EX9 layer=29 type=delta tokens=64 tasks=128 limit=2 pack_us=29 net_us=1598 acer_us=1261 local_us=1529 next_attention_hc_us=1569 prejoin_us=2156 boundary=0 overlap_us=1337 compute_min_us=998 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=35 mode=pipeline
+EX9 layer=29 type=delta tokens=64 tasks=128 limit=2 pack_us=27 net_us=1470 acer_us=1156 local_us=3906 next_attention_hc_us=1211 prejoin_us=1689 boundary=0 overlap_us=1211 compute_min_us=895 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=491 mode=pipeline
+EX9 layer=29 type=delta tokens=64 tasks=128 limit=2 pack_us=29 net_us=1707 acer_us=1446 local_us=2618 next_attention_hc_us=4497 prejoin_us=4970 boundary=0 overlap_us=1519 compute_min_us=1256 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=29 type=delta tokens=60 tasks=120 limit=2 pack_us=50 net_us=2090 acer_us=1786 local_us=2180 next_attention_hc_us=1561 prejoin_us=2092 boundary=1 overlap_us=1561 compute_min_us=1255 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=72 mode=pipeline
+EX9 layer=30 type=delta tokens=64 local_only_us=1692 pack_us=40
+EX9 layer=30 type=delta tokens=64 local_only_us=3022 pack_us=26
+EX9 layer=30 type=delta tokens=64 local_only_us=2646 pack_us=27
+EX9 layer=30 type=delta tokens=60 tasks=240 limit=4 pack_us=32 net_us=1846 acer_us=1660 local_us=1226 next_attention_hc_us=2977 prejoin_us=3858 boundary=1 overlap_us=1724 compute_min_us=1536 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=24 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=256 limit=4 pack_us=30 net_us=1847 acer_us=1568 local_us=3355 next_attention_hc_us=3884 prejoin_us=5117 boundary=0 overlap_us=1258 compute_min_us=977 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=27 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=30 net_us=1839 acer_us=1427 local_us=1452 next_attention_hc_us=1625 prejoin_us=3908 boundary=0 overlap_us=1587 compute_min_us=1173 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=18 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=28 net_us=2559 acer_us=2120 local_us=1199 next_attention_hc_us=1649 prejoin_us=2228 boundary=0 overlap_us=1649 compute_min_us=1208 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=31 type=full tokens=60 tasks=240 limit=4 pack_us=25 net_us=1654 acer_us=1535 local_us=4992 next_attention_hc_us=1136 prejoin_us=3624 boundary=1 overlap_us=1136 compute_min_us=1015 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=25 mode=pipeline
+EX9 layer=32 type=delta tokens=64 tasks=192 limit=3 pack_us=317 net_us=2069 acer_us=1632 local_us=1818 next_attention_hc_us=3357 prejoin_us=6216 boundary=0 overlap_us=1905 compute_min_us=1466 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=31 mode=pipeline
+EX9 layer=32 type=delta tokens=64 tasks=256 limit=4 pack_us=42 net_us=1624 acer_us=1412 local_us=1299 next_attention_hc_us=1338 prejoin_us=1974 boundary=0 overlap_us=1166 compute_min_us=952 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=32 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=4202 acer_us=2099 local_us=2118 next_attention_hc_us=1290 prejoin_us=2266 boundary=0 overlap_us=1290 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=32 type=delta tokens=60 tasks=120 limit=2 pack_us=25 net_us=1380 acer_us=1079 local_us=1660 next_attention_hc_us=1585 prejoin_us=2311 boundary=1 overlap_us=1197 compute_min_us=894 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=34 mode=pipeline
+EX9 layer=33 type=delta tokens=64 tasks=128 limit=2 pack_us=27 net_us=3185 acer_us=1686 local_us=1477 next_attention_hc_us=1072 prejoin_us=1544 boundary=0 overlap_us=1072 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=307 merge_us=39 mode=pipeline
+EX9 layer=33 type=delta tokens=64 local_only_us=2925 pack_us=25
+EX9 layer=33 type=delta tokens=64 local_only_us=1902 pack_us=32
+EX9 layer=33 type=delta tokens=60 tasks=300 limit=5 pack_us=30 net_us=2285 acer_us=1951 local_us=1157 next_attention_hc_us=2373 prejoin_us=3186 boundary=1 overlap_us=1849 compute_min_us=1513 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=34 type=delta tokens=64 tasks=64 limit=1 pack_us=29 net_us=1713 acer_us=1497 local_us=1875 next_attention_hc_us=1237 prejoin_us=1795 boundary=0 overlap_us=1237 compute_min_us=1019 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=43 mode=pipeline
+EX9 layer=34 type=delta tokens=64 local_only_us=2452 pack_us=26
+EX9 layer=34 type=delta tokens=64 local_only_us=2316 pack_us=30
+EX9 layer=34 type=delta tokens=60 tasks=300 limit=5 pack_us=31 net_us=2796 acer_us=2603 local_us=1091 next_attention_hc_us=5022 prejoin_us=12591 boundary=1 overlap_us=2796 compute_min_us=2601 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=22 mode=pipeline
+EX9 layer=35 type=full tokens=64 tasks=192 limit=3 pack_us=30 net_us=2564 acer_us=1327 local_us=1395 next_attention_hc_us=2265 prejoin_us=2890 boundary=0 overlap_us=2265 compute_min_us=1026 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=35 mode=pipeline
+EX9 layer=35 type=full tokens=64 tasks=192 limit=3 pack_us=31 net_us=1374 acer_us=1159 local_us=1154 next_attention_hc_us=1987 prejoin_us=2470 boundary=0 overlap_us=1177 compute_min_us=960 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=34 mode=pipeline
+EX9 layer=35 type=full tokens=64 tasks=192 limit=3 pack_us=29 net_us=3618 acer_us=3407 local_us=1348 next_attention_hc_us=1690 prejoin_us=2094 boundary=0 overlap_us=1690 compute_min_us=1477 wait_us=0 poll_validate_us=0 rescue_us=2974 merge_us=35 mode=pipeline
+EX9 layer=35 type=full tokens=60 tasks=300 limit=5 pack_us=28 net_us=2202 acer_us=1914 local_us=1036 next_attention_hc_us=2030 prejoin_us=2481 boundary=1 overlap_us=2023 compute_min_us=1733 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=22 mode=pipeline
+EX9 layer=36 type=delta tokens=64 tasks=128 limit=2 pack_us=27 net_us=953 acer_us=760 local_us=1996 next_attention_hc_us=1202 prejoin_us=1688 boundary=0 overlap_us=744 compute_min_us=549 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=36 type=delta tokens=64 local_only_us=3889 pack_us=28
+EX9 layer=36 type=delta tokens=64 local_only_us=2732 pack_us=166
+EX9 layer=36 type=delta tokens=60 tasks=240 limit=4 pack_us=32 net_us=1849 acer_us=1469 local_us=2014 next_attention_hc_us=4094 prejoin_us=5480 boundary=1 overlap_us=1620 compute_min_us=1238 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=37 type=delta tokens=64 tasks=192 limit=3 pack_us=29 net_us=5570 acer_us=1763 local_us=3945 next_attention_hc_us=1088 prejoin_us=1693 boundary=0 overlap_us=1088 compute_min_us=0 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=104 mode=pipeline
+EX9 layer=37 type=delta tokens=64 local_only_us=3181 pack_us=27
+EX9 layer=37 type=delta tokens=64 local_only_us=2447 pack_us=29
+EX9 layer=37 type=delta tokens=60 tasks=300 limit=5 pack_us=30 net_us=3976 acer_us=3278 local_us=3190 next_attention_hc_us=1149 prejoin_us=1708 boundary=1 overlap_us=1149 compute_min_us=449 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=128 limit=2 pack_us=57 net_us=1668 acer_us=1336 local_us=2976 next_attention_hc_us=7442 prejoin_us=8833 boundary=0 overlap_us=817 compute_min_us=483 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=132 net_us=1890 acer_us=1552 local_us=1273 next_attention_hc_us=1273 prejoin_us=2038 boundary=0 overlap_us=1273 compute_min_us=933 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=372 net_us=3362 acer_us=2350 local_us=3519 next_attention_hc_us=1032 prejoin_us=3912 boundary=0 overlap_us=1032 compute_min_us=18 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=38 type=delta tokens=60 tasks=300 limit=5 pack_us=37 net_us=4587 acer_us=4257 local_us=2614 next_attention_hc_us=2210 prejoin_us=3278 boundary=1 overlap_us=2210 compute_min_us=1878 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=19 mode=pipeline
+EX9 layer=0 type=delta tokens=64 local_only_us=3503 pack_us=91
+EX9 layer=0 type=delta tokens=64 local_only_us=2057 pack_us=35
+EX9 layer=0 type=delta tokens=64 local_only_us=2681 pack_us=30
+EX9 layer=0 type=delta tokens=60 tasks=60 limit=1 pack_us=30 net_us=1217 acer_us=977 local_us=2823 next_attention_hc_us=1293 prejoin_us=1797 boundary=1 overlap_us=1035 compute_min_us=793 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=192 limit=3 pack_us=30 net_us=2534 acer_us=2082 local_us=2023 next_attention_hc_us=2051 prejoin_us=2591 boundary=0 overlap_us=2051 compute_min_us=1597 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=57 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=192 limit=3 pack_us=113 net_us=1895 acer_us=970 local_us=1102 next_attention_hc_us=3395 prejoin_us=3935 boundary=0 overlap_us=1627 compute_min_us=700 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=85 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=256 limit=4 pack_us=42 net_us=0 acer_us=0 local_us=2428 next_attention_hc_us=977 prejoin_us=1429 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=1374 merge_us=27 mode=late_local
+EX9 layer=1 mode=busy_local
+EX9 layer=1 type=delta tokens=60 local_only_us=2616 pack_us=25
+EX9 retired layer=1 net_us=4289 calibrated=0
+EX9 layer=2 type=delta tokens=64 tasks=256 limit=4 pack_us=62 net_us=2108 acer_us=1961 local_us=1338 next_attention_hc_us=1421 prejoin_us=2954 boundary=0 overlap_us=889 compute_min_us=740 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=48 mode=pipeline
+EX9 layer=2 type=delta tokens=64 tasks=256 limit=4 pack_us=40 net_us=2547 acer_us=2151 local_us=973 next_attention_hc_us=1706 prejoin_us=3069 boundary=0 overlap_us=1519 compute_min_us=1121 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=32 mode=pipeline
+EX9 layer=2 type=delta tokens=64 tasks=256 limit=4 pack_us=36 net_us=1556 acer_us=1158 local_us=946 next_attention_hc_us=4400 prejoin_us=5807 boundary=0 overlap_us=500 compute_min_us=100 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=108 mode=pipeline
+EX9 layer=2 type=delta tokens=60 tasks=240 limit=4 pack_us=38 net_us=1373 acer_us=856 local_us=997 next_attention_hc_us=1722 prejoin_us=2594 boundary=1 overlap_us=1090 compute_min_us=571 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=384 limit=6 pack_us=37 net_us=2381 acer_us=2193 local_us=1236 next_attention_hc_us=1731 prejoin_us=2336 boundary=0 overlap_us=1731 compute_min_us=1541 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=320 limit=5 pack_us=101 net_us=2959 acer_us=2690 local_us=1123 next_attention_hc_us=2577 prejoin_us=3802 boundary=0 overlap_us=2494 compute_min_us=2223 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=24 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=384 limit=6 pack_us=28 net_us=2508 acer_us=2369 local_us=765 next_attention_hc_us=1722 prejoin_us=2519 boundary=0 overlap_us=1722 compute_min_us=1581 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=18 mode=pipeline
+EX9 layer=3 type=full tokens=60 tasks=60 limit=1 pack_us=26 net_us=556 acer_us=435 local_us=1874 next_attention_hc_us=1081 prejoin_us=1514 boundary=1 overlap_us=352 compute_min_us=229 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=41 mode=pipeline
+EX9 layer=4 type=delta tokens=64 local_only_us=1735 pack_us=28
+EX9 layer=4 type=delta tokens=64 local_only_us=2216 pack_us=27
+EX9 layer=4 type=delta tokens=64 local_only_us=1723 pack_us=253
+EX9 layer=4 type=delta tokens=60 tasks=240 limit=4 pack_us=31 net_us=0 acer_us=0 local_us=2523 next_attention_hc_us=1243 prejoin_us=1730 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=1178 merge_us=26 mode=late_local
+EX9 retired layer=4 net_us=5409 calibrated=0
+EX9 layer=5 type=delta tokens=64 local_only_us=1983 pack_us=28
+EX9 layer=5 type=delta tokens=64 local_only_us=2108 pack_us=28
+EX9 layer=5 type=delta tokens=64 local_only_us=2328 pack_us=122
+EX9 layer=5 type=delta tokens=60 tasks=240 limit=4 pack_us=177 net_us=2865 acer_us=2342 local_us=1954 next_attention_hc_us=1117 prejoin_us=1654 boundary=1 overlap_us=1117 compute_min_us=592 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=26 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=320 limit=5 pack_us=29 net_us=2003 acer_us=1784 local_us=1053 next_attention_hc_us=1491 prejoin_us=2431 boundary=0 overlap_us=1491 compute_min_us=1270 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=24 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=320 limit=5 pack_us=30 net_us=2526 acer_us=2327 local_us=1023 next_attention_hc_us=1581 prejoin_us=2286 boundary=0 overlap_us=1581 compute_min_us=1380 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=24 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=320 limit=5 pack_us=126 net_us=4774 acer_us=4279 local_us=2388 next_attention_hc_us=1786 prejoin_us=2480 boundary=0 overlap_us=1786 compute_min_us=1289 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=6 type=delta tokens=60 tasks=360 limit=6 pack_us=29 net_us=2238 acer_us=2092 local_us=664 next_attention_hc_us=1498 prejoin_us=1981 boundary=1 overlap_us=1498 compute_min_us=1350 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=16 mode=pipeline
+EX9 layer=7 type=full tokens=64 tasks=192 limit=3 pack_us=45 net_us=2147 acer_us=1700 local_us=3077 next_attention_hc_us=1357 prejoin_us=1822 boundary=0 overlap_us=1357 compute_min_us=908 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=7 type=full tokens=64 tasks=192 limit=3 pack_us=30 net_us=1727 acer_us=1434 local_us=2151 next_attention_hc_us=1700 prejoin_us=2316 boundary=0 overlap_us=1534 compute_min_us=1239 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=7 type=full tokens=64 tasks=192 limit=3 pack_us=29 net_us=1293 acer_us=1087 local_us=3412 next_attention_hc_us=1677 prejoin_us=2136 boundary=0 overlap_us=1117 compute_min_us=909 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=7 type=full tokens=60 tasks=120 limit=2 pack_us=57 net_us=1128 acer_us=978 local_us=5133 next_attention_hc_us=1209 prejoin_us=1760 boundary=1 overlap_us=948 compute_min_us=796 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=256 limit=4 pack_us=33 net_us=1661 acer_us=1221 local_us=988 next_attention_hc_us=3008 prejoin_us=3581 boundary=0 overlap_us=1273 compute_min_us=831 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=27 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=320 limit=5 pack_us=28 net_us=1779 acer_us=1662 local_us=1321 next_attention_hc_us=1418 prejoin_us=1887 boundary=0 overlap_us=1418 compute_min_us=1299 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=320 limit=5 pack_us=27 net_us=1559 acer_us=1391 local_us=1008 next_attention_hc_us=1332 prejoin_us=1849 boundary=0 overlap_us=1332 compute_min_us=1162 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=8 type=delta tokens=60 tasks=360 limit=6 pack_us=25 net_us=2334 acer_us=2175 local_us=697 next_attention_hc_us=2148 prejoin_us=2633 boundary=1 overlap_us=2130 compute_min_us=1969 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=16 mode=pipeline
+EX9 layer=9 type=delta tokens=64 tasks=192 limit=3 pack_us=27 net_us=1669 acer_us=1477 local_us=1725 next_attention_hc_us=1283 prejoin_us=1780 boundary=0 overlap_us=1283 compute_min_us=1089 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=32 mode=pipeline
+EX9 layer=9 type=delta tokens=64 tasks=192 limit=3 pack_us=28 net_us=1452 acer_us=1290 local_us=8710 next_attention_hc_us=1360 prejoin_us=1909 boundary=0 overlap_us=1275 compute_min_us=1111 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=34 mode=pipeline
+EX9 layer=9 type=delta tokens=64 local_only_us=4407 pack_us=32
+EX9 layer=9 type=delta tokens=60 tasks=300 limit=5 pack_us=31 net_us=2184 acer_us=1570 local_us=848 next_attention_hc_us=2118 prejoin_us=2698 boundary=1 overlap_us=2021 compute_min_us=1405 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=21 mode=pipeline
+EX9 layer=10 type=delta tokens=64 local_only_us=1867 pack_us=26
+EX9 layer=10 type=delta tokens=64 local_only_us=2140 pack_us=26
+EX9 layer=10 type=delta tokens=64 local_only_us=2760 pack_us=30
+EX9 layer=10 type=delta tokens=60 tasks=480 limit=8 pack_us=28 net_us=4352 acer_us=4152 local_us=8 next_attention_hc_us=5167 prejoin_us=7324 boundary=1 overlap_us=4141 compute_min_us=3939 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=12 mode=pipeline
+EX9 layer=11 type=full tokens=64 local_only_us=5036 pack_us=31
+EX9 layer=11 type=full tokens=64 local_only_us=1933 pack_us=71
+EX9 layer=11 type=full tokens=64 local_only_us=1780 pack_us=28
+EX9 layer=11 type=full tokens=60 tasks=300 limit=5 pack_us=101 net_us=3723 acer_us=3213 local_us=1659 next_attention_hc_us=1093 prejoin_us=1547 boundary=1 overlap_us=1093 compute_min_us=581 wait_us=0 poll_validate_us=0 rescue_us=1841 merge_us=145 mode=pipeline
+EX9 layer=12 type=delta tokens=64 tasks=320 limit=5 pack_us=124 net_us=4236 acer_us=4003 local_us=4268 next_attention_hc_us=3841 prejoin_us=5330 boundary=0 overlap_us=3841 compute_min_us=3606 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=24 mode=pipeline
+EX9 layer=12 type=delta tokens=64 local_only_us=2573 pack_us=759
+EX9 layer=12 type=delta tokens=64 local_only_us=3055 pack_us=32
+EX9 layer=12 type=delta tokens=60 tasks=180 limit=3 pack_us=39 net_us=2188 acer_us=1876 local_us=1697 next_attention_hc_us=1403 prejoin_us=1985 boundary=1 overlap_us=1403 compute_min_us=1089 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=185 mode=pipeline
+EX9 layer=13 type=delta tokens=64 local_only_us=2323 pack_us=42
+EX9 layer=13 type=delta tokens=64 local_only_us=2363 pack_us=288
+EX9 layer=13 type=delta tokens=64 local_only_us=2485 pack_us=43
+EX9 layer=13 type=delta tokens=60 tasks=240 limit=4 pack_us=39 net_us=1509 acer_us=1192 local_us=1142 next_attention_hc_us=1437 prejoin_us=2036 boundary=1 overlap_us=1238 compute_min_us=919 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=46 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=256 limit=4 pack_us=36 net_us=1435 acer_us=1250 local_us=1075 next_attention_hc_us=1592 prejoin_us=2196 boundary=0 overlap_us=1153 compute_min_us=966 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=50 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=320 limit=5 pack_us=37 net_us=1388 acer_us=1229 local_us=1239 next_attention_hc_us=1564 prejoin_us=2262 boundary=0 overlap_us=1100 compute_min_us=939 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=36 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=320 limit=5 pack_us=37 net_us=1461 acer_us=1236 local_us=1557 next_attention_hc_us=1386 prejoin_us=2790 boundary=0 overlap_us=1202 compute_min_us=975 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=27 mode=pipeline
+EX9 layer=14 type=delta tokens=60 tasks=300 limit=5 pack_us=39 net_us=3289 acer_us=2821 local_us=871 next_attention_hc_us=1488 prejoin_us=2066 boundary=1 overlap_us=1488 compute_min_us=1018 wait_us=0 poll_validate_us=0 rescue_us=757 merge_us=30 mode=pipeline
+EX9 layer=15 type=full tokens=64 local_only_us=2046 pack_us=44
+EX9 layer=15 type=full tokens=64 local_only_us=2700 pack_us=42
+EX9 layer=15 type=full tokens=64 local_only_us=2332 pack_us=44
+EX9 layer=15 type=full tokens=60 tasks=120 limit=2 pack_us=131 net_us=1274 acer_us=739 local_us=1704 next_attention_hc_us=2470 prejoin_us=3597 boundary=1 overlap_us=405 compute_min_us=0 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=36 mode=pipeline
+EX9 layer=16 type=delta tokens=64 tasks=384 limit=6 pack_us=210 net_us=1671 acer_us=1472 local_us=12265 next_attention_hc_us=1495 prejoin_us=1986 boundary=0 overlap_us=1473 compute_min_us=1272 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=212 mode=pipeline
+EX9 layer=16 type=delta tokens=64 local_only_us=5041 pack_us=42
+EX9 layer=16 type=delta tokens=64 local_only_us=2944 pack_us=32
+EX9 layer=16 type=delta tokens=60 local_only_us=2067 pack_us=28
+EX9 layer=17 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=0 acer_us=0 local_us=2960 next_attention_hc_us=900 prejoin_us=3255 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=6903 merge_us=32 mode=late_local
+EX9 layer=17 mode=busy_local
+EX9 layer=17 type=delta tokens=64 local_only_us=3877 pack_us=25
+EX9 layer=17 mode=busy_local
+EX9 layer=17 type=delta tokens=64 local_only_us=3209 pack_us=32
+EX9 layer=17 mode=busy_local
+EX9 layer=17 type=delta tokens=60 local_only_us=1760 pack_us=27
+EX9 layer=18 mode=busy_local
+EX9 layer=18 type=delta tokens=64 local_only_us=3258 pack_us=26
+EX9 retired layer=17 net_us=30432 calibrated=0
+EX9 layer=18 type=delta tokens=64 tasks=64 limit=1 pack_us=88 net_us=3281 acer_us=656 local_us=4894 next_attention_hc_us=2579 prejoin_us=5167 boundary=0 overlap_us=2579 compute_min_us=0 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=43 mode=pipeline
+EX9 layer=18 type=delta tokens=64 local_only_us=11185 pack_us=27
+EX9 layer=18 type=delta tokens=60 tasks=240 limit=4 pack_us=33 net_us=2552 acer_us=2195 local_us=2174 next_attention_hc_us=1720 prejoin_us=2372 boundary=1 overlap_us=1720 compute_min_us=1361 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=25 mode=pipeline
+EX9 layer=19 type=full tokens=64 tasks=256 limit=4 pack_us=28 net_us=1199 acer_us=928 local_us=2199 next_attention_hc_us=1706 prejoin_us=2226 boundary=0 overlap_us=940 compute_min_us=667 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=26 mode=pipeline
+EX9 layer=19 type=full tokens=64 local_only_us=3366 pack_us=24
+EX9 layer=19 type=full tokens=64 local_only_us=2157 pack_us=29
+EX9 layer=19 type=full tokens=60 tasks=300 limit=5 pack_us=28 net_us=4782 acer_us=4595 local_us=3003 next_attention_hc_us=1230 prejoin_us=1910 boundary=1 overlap_us=1230 compute_min_us=1041 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=419 mode=pipeline
+EX9 layer=20 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=0 acer_us=0 local_us=2435 next_attention_hc_us=1991 prejoin_us=3131 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=2501 merge_us=28 mode=late_local
+EX9 retired layer=20 net_us=7899 calibrated=0
+EX9 layer=20 type=delta tokens=64 local_only_us=2206 pack_us=28
+EX9 layer=20 type=delta tokens=64 local_only_us=1634 pack_us=28
+EX9 layer=20 type=delta tokens=60 tasks=360 limit=6 pack_us=32 net_us=2302 acer_us=1882 local_us=1824 next_attention_hc_us=1312 prejoin_us=2012 boundary=1 overlap_us=1110 compute_min_us=688 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=15 mode=pipeline
+EX9 layer=21 type=delta tokens=64 tasks=192 limit=3 pack_us=29 net_us=1294 acer_us=1143 local_us=1396 next_attention_hc_us=1305 prejoin_us=1792 boundary=0 overlap_us=1081 compute_min_us=928 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=21 type=delta tokens=64 tasks=192 limit=3 pack_us=29 net_us=1407 acer_us=1159 local_us=1010 next_attention_hc_us=1308 prejoin_us=1742 boundary=0 overlap_us=1226 compute_min_us=976 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=21 type=delta tokens=64 tasks=192 limit=3 pack_us=26 net_us=1189 acer_us=1046 local_us=1884 next_attention_hc_us=1084 prejoin_us=1574 boundary=0 overlap_us=1027 compute_min_us=882 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=21 type=delta tokens=60 tasks=180 limit=3 pack_us=39 net_us=2216 acer_us=2075 local_us=4232 next_attention_hc_us=964 prejoin_us=1368 boundary=1 overlap_us=964 compute_min_us=821 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=1741 acer_us=1462 local_us=1227 next_attention_hc_us=1470 prejoin_us=1942 boundary=0 overlap_us=1470 compute_min_us=1189 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=27 net_us=1749 acer_us=1630 local_us=1185 next_attention_hc_us=1147 prejoin_us=1689 boundary=0 overlap_us=1147 compute_min_us=1026 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=82 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=27 net_us=1113 acer_us=973 local_us=948 next_attention_hc_us=1137 prejoin_us=1556 boundary=0 overlap_us=1013 compute_min_us=871 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=22 type=delta tokens=60 tasks=360 limit=6 pack_us=24 net_us=1329 acer_us=1202 local_us=2432 next_attention_hc_us=1519 prejoin_us=1940 boundary=1 overlap_us=1117 compute_min_us=988 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=15 mode=pipeline
+EX9 layer=23 type=full tokens=64 local_only_us=3128 pack_us=29
+EX9 layer=23 type=full tokens=64 local_only_us=4200 pack_us=34
+EX9 layer=23 type=full tokens=64 local_only_us=4084 pack_us=35
+EX9 layer=23 type=full tokens=60 tasks=480 limit=8 pack_us=31 net_us=3958 acer_us=3427 local_us=10 next_attention_hc_us=1363 prejoin_us=2077 boundary=1 overlap_us=1363 compute_min_us=830 wait_us=0 poll_validate_us=1 rescue_us=2107 merge_us=8 mode=pipeline
+EX9 layer=24 type=delta tokens=64 tasks=256 limit=4 pack_us=32 net_us=3862 acer_us=2848 local_us=2604 next_attention_hc_us=1197 prejoin_us=1674 boundary=0 overlap_us=1081 compute_min_us=65 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=24 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=1419 acer_us=1296 local_us=2325 next_attention_hc_us=1292 prejoin_us=1904 boundary=0 overlap_us=1195 compute_min_us=1070 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=117 mode=pipeline
+EX9 layer=24 type=delta tokens=64 tasks=256 limit=4 pack_us=29 net_us=3880 acer_us=3616 local_us=3165 next_attention_hc_us=1268 prejoin_us=1848 boundary=0 overlap_us=1268 compute_min_us=1002 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=24 type=delta tokens=60 tasks=120 limit=2 pack_us=27 net_us=1469 acer_us=967 local_us=5858 next_attention_hc_us=1469 prejoin_us=2705 boundary=1 overlap_us=1275 compute_min_us=771 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=35 mode=pipeline
+EX9 layer=25 type=delta tokens=64 local_only_us=3144 pack_us=28
+EX9 layer=25 type=delta tokens=64 local_only_us=3158 pack_us=37
+EX9 layer=25 type=delta tokens=64 local_only_us=2988 pack_us=98
+EX9 layer=25 type=delta tokens=60 tasks=300 limit=5 pack_us=29 net_us=2515 acer_us=2121 local_us=2397 next_attention_hc_us=1120 prejoin_us=1600 boundary=1 overlap_us=1120 compute_min_us=724 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=22 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=256 limit=4 pack_us=28 net_us=2431 acer_us=1971 local_us=3316 next_attention_hc_us=1142 prejoin_us=1732 boundary=0 overlap_us=1142 compute_min_us=680 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=49 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=256 limit=4 pack_us=29 net_us=2546 acer_us=2384 local_us=835 next_attention_hc_us=2294 prejoin_us=2946 boundary=0 overlap_us=2294 compute_min_us=2130 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=26 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=256 limit=4 pack_us=28 net_us=1115 acer_us=987 local_us=1077 next_attention_hc_us=1086 prejoin_us=1600 boundary=0 overlap_us=868 compute_min_us=738 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=26 type=delta tokens=60 tasks=360 limit=6 pack_us=24 net_us=1558 acer_us=1433 local_us=1121 next_attention_hc_us=1470 prejoin_us=2088 boundary=1 overlap_us=1244 compute_min_us=1117 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=17 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=128 limit=2 pack_us=27 net_us=2353 acer_us=1751 local_us=3653 next_attention_hc_us=3774 prejoin_us=4274 boundary=0 overlap_us=2353 compute_min_us=1749 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=37 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=192 limit=3 pack_us=32 net_us=1191 acer_us=938 local_us=3364 next_attention_hc_us=3712 prejoin_us=4163 boundary=0 overlap_us=1013 compute_min_us=758 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=48 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=256 limit=4 pack_us=32 net_us=10134 acer_us=9802 local_us=7784 next_attention_hc_us=1597 prejoin_us=2066 boundary=0 overlap_us=1597 compute_min_us=1263 wait_us=0 poll_validate_us=1 rescue_us=201 merge_us=228 mode=pipeline
+EX9 layer=27 type=full tokens=60 tasks=120 limit=2 pack_us=28 net_us=3673 acer_us=2882 local_us=2200 next_attention_hc_us=1703 prejoin_us=2175 boundary=1 overlap_us=1703 compute_min_us=910 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=28 type=delta tokens=64 tasks=64 limit=1 pack_us=29 net_us=827 acer_us=629 local_us=3893 next_attention_hc_us=1287 prejoin_us=1755 boundary=0 overlap_us=634 compute_min_us=434 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=64 mode=pipeline
+EX9 layer=28 type=delta tokens=64 local_only_us=2654 pack_us=144
+EX9 layer=28 type=delta tokens=64 local_only_us=4245 pack_us=32
+EX9 layer=28 type=delta tokens=60 tasks=300 limit=5 pack_us=36 net_us=2712 acer_us=1780 local_us=3429 next_attention_hc_us=1239 prejoin_us=1756 boundary=1 overlap_us=1239 compute_min_us=305 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=29 type=delta tokens=64 tasks=192 limit=3 pack_us=110 net_us=3545 acer_us=2767 local_us=3533 next_attention_hc_us=3265 prejoin_us=4130 boundary=0 overlap_us=2991 compute_min_us=2211 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=29 type=delta tokens=64 tasks=192 limit=3 pack_us=31 net_us=2154 acer_us=1883 local_us=1786 next_attention_hc_us=1532 prejoin_us=2194 boundary=0 overlap_us=1532 compute_min_us=1259 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=40 mode=pipeline
+EX9 layer=29 type=delta tokens=64 tasks=192 limit=3 pack_us=256 net_us=1183 acer_us=973 local_us=1601 next_attention_hc_us=1363 prejoin_us=1787 boundary=0 overlap_us=1032 compute_min_us=820 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=29 type=delta tokens=60 local_only_us=2514 pack_us=26
+EX9 layer=30 type=delta tokens=64 local_only_us=3707 pack_us=37
+EX9 layer=30 type=delta tokens=64 local_only_us=3507 pack_us=32
+EX9 layer=30 type=delta tokens=64 local_only_us=2866 pack_us=30
+EX9 layer=30 type=delta tokens=60 tasks=300 limit=5 pack_us=105 net_us=1925 acer_us=1652 local_us=785 next_attention_hc_us=2225 prejoin_us=2725 boundary=1 overlap_us=1695 compute_min_us=1420 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=49 net_us=1541 acer_us=1387 local_us=845 next_attention_hc_us=2467 prejoin_us=2924 boundary=0 overlap_us=1367 compute_min_us=1211 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=36 net_us=1809 acer_us=1672 local_us=830 next_attention_hc_us=1560 prejoin_us=2106 boundary=0 overlap_us=1560 compute_min_us=1421 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=19 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=27 net_us=2893 acer_us=2324 local_us=1225 next_attention_hc_us=1593 prejoin_us=2004 boundary=0 overlap_us=1593 compute_min_us=1022 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=23 mode=pipeline
+EX9 layer=31 type=full tokens=60 local_only_us=2371 pack_us=48
+EX9 layer=32 type=delta tokens=64 tasks=192 limit=3 pack_us=30 net_us=1886 acer_us=1582 local_us=1429 next_attention_hc_us=1751 prejoin_us=2435 boundary=0 overlap_us=1534 compute_min_us=1228 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=31 mode=pipeline
+EX9 layer=32 type=delta tokens=64 tasks=192 limit=3 pack_us=28 net_us=1606 acer_us=1392 local_us=2946 next_attention_hc_us=1262 prejoin_us=1800 boundary=0 overlap_us=1262 compute_min_us=1046 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=32 type=delta tokens=64 tasks=192 limit=3 pack_us=31 net_us=5103 acer_us=3498 local_us=2472 next_attention_hc_us=1969 prejoin_us=4062 boundary=0 overlap_us=1969 compute_min_us=362 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=200 mode=pipeline
+EX9 layer=32 type=delta tokens=60 local_only_us=2227 pack_us=50
+EX9 layer=33 type=delta tokens=64 local_only_us=3501 pack_us=29
+EX9 layer=33 type=delta tokens=64 local_only_us=3416 pack_us=35
+EX9 layer=33 type=delta tokens=64 local_only_us=2620 pack_us=29
+EX9 layer=33 type=delta tokens=60 tasks=300 limit=5 pack_us=32 net_us=2231 acer_us=1832 local_us=951 next_attention_hc_us=1264 prejoin_us=1713 boundary=1 overlap_us=1264 compute_min_us=863 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=21 mode=pipeline
+EX9 layer=34 type=delta tokens=64 local_only_us=2884 pack_us=26
+EX9 layer=34 type=delta tokens=64 local_only_us=2264 pack_us=33
+EX9 layer=34 type=delta tokens=64 local_only_us=5153 pack_us=28
+EX9 layer=34 type=delta tokens=60 tasks=480 limit=8 pack_us=30 net_us=3775 acer_us=3307 local_us=7 next_attention_hc_us=1626 prejoin_us=2215 boundary=1 overlap_us=1626 compute_min_us=1156 wait_us=0 poll_validate_us=0 rescue_us=2086 merge_us=8 mode=pipeline
+EX9 layer=35 type=full tokens=64 local_only_us=8317 pack_us=28
+EX9 layer=35 type=full tokens=64 local_only_us=1657 pack_us=33
+EX9 layer=35 type=full tokens=64 local_only_us=1823 pack_us=29
+EX9 layer=35 type=full tokens=60 tasks=300 limit=5 pack_us=54 net_us=1646 acer_us=1304 local_us=3090 next_attention_hc_us=1246 prejoin_us=1762 boundary=1 overlap_us=1246 compute_min_us=902 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=22 mode=pipeline
+EX9 layer=36 type=delta tokens=64 local_only_us=3472 pack_us=29
+EX9 layer=36 type=delta tokens=64 local_only_us=3012 pack_us=28
+EX9 layer=36 type=delta tokens=64 local_only_us=1868 pack_us=35
+EX9 layer=36 type=delta tokens=60 tasks=360 limit=6 pack_us=28 net_us=2982 acer_us=2690 local_us=1302 next_attention_hc_us=1219 prejoin_us=1676 boundary=1 overlap_us=1219 compute_min_us=925 wait_us=0 poll_validate_us=0 rescue_us=205 merge_us=82 mode=pipeline
+EX9 layer=37 type=delta tokens=64 local_only_us=2321 pack_us=48
+EX9 layer=37 type=delta tokens=64 local_only_us=2281 pack_us=26
+EX9 layer=37 type=delta tokens=64 local_only_us=2872 pack_us=96
+EX9 layer=37 type=delta tokens=60 local_only_us=1732 pack_us=30
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=31 net_us=2402 acer_us=1575 local_us=2384 next_attention_hc_us=1028 prejoin_us=1504 boundary=0 overlap_us=1028 compute_min_us=199 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=27 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=192 limit=3 pack_us=38 net_us=1192 acer_us=1013 local_us=1215 next_attention_hc_us=1463 prejoin_us=2002 boundary=0 overlap_us=992 compute_min_us=811 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=120 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=1510 acer_us=1186 local_us=1218 next_attention_hc_us=1265 prejoin_us=2128 boundary=0 overlap_us=966 compute_min_us=640 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=38 type=delta tokens=60 local_only_us=1982 pack_us=26
+EX9 layer=0 type=delta tokens=64 local_only_us=2132 pack_us=35
+EX9 layer=0 type=delta tokens=64 local_only_us=3700 pack_us=36
+EX9 layer=0 type=delta tokens=64 local_only_us=5754 pack_us=38
+EX9 layer=0 type=delta tokens=60 tasks=120 limit=2 pack_us=39 net_us=1449 acer_us=1097 local_us=1294 next_attention_hc_us=1430 prejoin_us=2004 boundary=1 overlap_us=1366 compute_min_us=1012 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=41 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=192 limit=3 pack_us=29 net_us=1206 acer_us=1062 local_us=1213 next_attention_hc_us=1451 prejoin_us=2094 boundary=0 overlap_us=890 compute_min_us=744 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=53 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=192 limit=3 pack_us=29 net_us=996 acer_us=854 local_us=1356 next_attention_hc_us=1425 prejoin_us=2038 boundary=0 overlap_us=701 compute_min_us=557 wait_us=0 poll_validate_us=4 rescue_us=0 merge_us=54 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=192 limit=3 pack_us=30 net_us=1316 acer_us=1060 local_us=1725 next_attention_hc_us=1242 prejoin_us=1792 boundary=0 overlap_us=1084 compute_min_us=826 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=40 mode=pipeline
+EX9 layer=1 type=delta tokens=60 tasks=360 limit=6 pack_us=25 net_us=1392 acer_us=1239 local_us=737 next_attention_hc_us=1298 prejoin_us=2708 boundary=1 overlap_us=306 compute_min_us=151 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=35 mode=pipeline
+EX9 layer=2 type=delta tokens=64 tasks=384 limit=6 pack_us=27 net_us=1580 acer_us=1398 local_us=794 next_attention_hc_us=1364 prejoin_us=2938 boundary=0 overlap_us=358 compute_min_us=174 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=2 type=delta tokens=64 tasks=384 limit=6 pack_us=27 net_us=1765 acer_us=1585 local_us=750 next_attention_hc_us=1541 prejoin_us=3253 boundary=0 overlap_us=403 compute_min_us=221 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=25 mode=pipeline
+EX9 layer=2 type=delta tokens=64 tasks=384 limit=6 pack_us=29 net_us=1806 acer_us=1633 local_us=600 next_attention_hc_us=1299 prejoin_us=2933 boundary=0 overlap_us=741 compute_min_us=566 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=2 type=delta tokens=60 tasks=300 limit=5 pack_us=52 net_us=1054 acer_us=918 local_us=939 next_attention_hc_us=1737 prejoin_us=2342 boundary=1 overlap_us=751 compute_min_us=613 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=24 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=320 limit=5 pack_us=29 net_us=1623 acer_us=1472 local_us=1542 next_attention_hc_us=1796 prejoin_us=2368 boundary=0 overlap_us=1370 compute_min_us=1217 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=28 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=320 limit=5 pack_us=29 net_us=1158 acer_us=984 local_us=826 next_attention_hc_us=1757 prejoin_us=2529 boundary=0 overlap_us=760 compute_min_us=584 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=83 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=384 limit=6 pack_us=27 net_us=1341 acer_us=1140 local_us=641 next_attention_hc_us=1768 prejoin_us=2356 boundary=0 overlap_us=1066 compute_min_us=863 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=3 type=full tokens=60 tasks=60 limit=1 pack_us=93 net_us=991 acer_us=824 local_us=2235 next_attention_hc_us=2391 prejoin_us=3595 boundary=1 overlap_us=576 compute_min_us=407 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=61 mode=pipeline
+EX9 layer=4 type=delta tokens=64 local_only_us=1631 pack_us=31
+EX9 layer=4 type=delta tokens=64 local_only_us=1631 pack_us=31
+EX9 layer=4 type=delta tokens=64 local_only_us=1869 pack_us=45
+EX9 layer=4 type=delta tokens=60 local_only_us=1803 pack_us=31
+EX9 layer=5 type=delta tokens=64 local_only_us=1894 pack_us=30
+EX9 layer=5 type=delta tokens=64 local_only_us=1859 pack_us=32
+EX9 layer=5 type=delta tokens=64 local_only_us=1652 pack_us=31
+EX9 layer=5 type=delta tokens=60 tasks=180 limit=3 pack_us=31 net_us=857 acer_us=629 local_us=1027 next_attention_hc_us=1839 prejoin_us=2424 boundary=1 overlap_us=571 compute_min_us=341 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=75 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=256 limit=4 pack_us=42 net_us=1161 acer_us=1015 local_us=1206 next_attention_hc_us=1889 prejoin_us=3036 boundary=0 overlap_us=289 compute_min_us=141 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=48 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=320 limit=5 pack_us=29 net_us=1662 acer_us=1458 local_us=848 next_attention_hc_us=1234 prejoin_us=1909 boundary=0 overlap_us=1234 compute_min_us=1028 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=45 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=320 limit=5 pack_us=29 net_us=1787 acer_us=1534 local_us=808 next_attention_hc_us=1476 prejoin_us=2239 boundary=0 overlap_us=1476 compute_min_us=1221 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=40 mode=pipeline
+EX9 layer=6 type=delta tokens=60 tasks=360 limit=6 pack_us=25 net_us=1834 acer_us=1692 local_us=670 next_attention_hc_us=1693 prejoin_us=2209 boundary=1 overlap_us=1562 compute_min_us=1418 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=34 mode=pipeline
+EX9 layer=7 type=full tokens=64 tasks=192 limit=3 pack_us=30 net_us=999 acer_us=844 local_us=999 next_attention_hc_us=1564 prejoin_us=2285 boundary=0 overlap_us=713 compute_min_us=556 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=80 mode=pipeline
+EX9 layer=7 type=full tokens=64 tasks=256 limit=4 pack_us=30 net_us=1749 acer_us=1562 local_us=1215 next_attention_hc_us=1848 prejoin_us=2602 boundary=0 overlap_us=1487 compute_min_us=1298 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=48 mode=pipeline
+EX9 layer=7 type=full tokens=64 tasks=256 limit=4 pack_us=33 net_us=0 acer_us=0 local_us=1419 next_attention_hc_us=1890 prejoin_us=2680 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=8832 merge_us=54 mode=late_local
+EX9 layer=7 mode=busy_local
+EX9 layer=7 type=full tokens=60 local_only_us=2869 pack_us=42
+EX9 layer=8 mode=busy_local
+EX9 layer=8 type=delta tokens=64 local_only_us=2021 pack_us=44
+EX9 layer=8 mode=busy_local
+EX9 layer=8 type=delta tokens=64 local_only_us=2114 pack_us=58
+EX9 layer=8 mode=busy_local
+EX9 layer=8 type=delta tokens=64 local_only_us=1939 pack_us=58
+EX9 layer=8 mode=busy_local
+EX9 layer=8 type=delta tokens=60 local_only_us=2771 pack_us=53
+EX9 retired layer=7 net_us=32628 calibrated=0
+EX9 layer=9 type=delta tokens=64 local_only_us=1844 pack_us=32
+EX9 layer=9 type=delta tokens=64 local_only_us=2451 pack_us=57
+EX9 layer=9 type=delta tokens=64 local_only_us=2877 pack_us=33
+EX9 layer=9 type=delta tokens=60 tasks=300 limit=5 pack_us=34 net_us=1904 acer_us=1708 local_us=1562 next_attention_hc_us=1858 prejoin_us=2302 boundary=1 overlap_us=1730 compute_min_us=1532 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=10 type=delta tokens=64 local_only_us=3312 pack_us=28
+EX9 layer=10 type=delta tokens=64 local_only_us=2187 pack_us=29
+EX9 layer=10 type=delta tokens=64 local_only_us=1601 pack_us=30
+EX9 layer=10 type=delta tokens=60 tasks=480 limit=8 pack_us=27 net_us=0 acer_us=0 local_us=8 next_attention_hc_us=1384 prejoin_us=1838 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=2909 merge_us=10 mode=late_local
+EX9 layer=11 mode=busy_local
+EX9 layer=11 type=full tokens=64 local_only_us=2915 pack_us=28
+EX9 retired layer=10 net_us=8543 calibrated=0
+EX9 layer=11 type=full tokens=64 local_only_us=2571 pack_us=45
+EX9 layer=11 type=full tokens=64 local_only_us=1625 pack_us=32
+EX9 layer=11 type=full tokens=60 tasks=240 limit=4 pack_us=34 net_us=1583 acer_us=1350 local_us=2751 next_attention_hc_us=1325 prejoin_us=1870 boundary=1 overlap_us=807 compute_min_us=572 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=26 mode=pipeline
+EX9 layer=12 type=delta tokens=64 local_only_us=2231 pack_us=28
+EX9 layer=12 type=delta tokens=64 local_only_us=5720 pack_us=31
+EX9 layer=12 type=delta tokens=64 local_only_us=4692 pack_us=35
+EX9 layer=12 type=delta tokens=60 tasks=180 limit=3 pack_us=33 net_us=2512 acer_us=2267 local_us=1924 next_attention_hc_us=2597 prejoin_us=4194 boundary=1 overlap_us=2357 compute_min_us=2110 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=32 mode=pipeline
+EX9 layer=13 type=delta tokens=64 local_only_us=3087 pack_us=28
+EX9 layer=13 type=delta tokens=64 local_only_us=2793 pack_us=31
+EX9 layer=13 type=delta tokens=64 local_only_us=3336 pack_us=37
+EX9 layer=13 type=delta tokens=60 tasks=240 limit=4 pack_us=45 net_us=0 acer_us=0 local_us=2808 next_attention_hc_us=1153 prejoin_us=1634 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=917 merge_us=35 mode=late_local
+EX9 layer=14 mode=busy_local
+EX9 layer=14 type=delta tokens=64 local_only_us=2306 pack_us=42
+EX9 retired layer=13 net_us=8075 calibrated=0
+EX9 layer=14 type=delta tokens=64 tasks=320 limit=5 pack_us=34 net_us=1721 acer_us=1464 local_us=978 next_attention_hc_us=1089 prejoin_us=1544 boundary=0 overlap_us=1089 compute_min_us=830 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=22 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=320 limit=5 pack_us=30 net_us=2729 acer_us=2512 local_us=1455 next_attention_hc_us=1074 prejoin_us=1523 boundary=0 overlap_us=1074 compute_min_us=855 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=31 mode=pipeline
+EX9 layer=14 type=delta tokens=60 tasks=240 limit=4 pack_us=28 net_us=1252 acer_us=1052 local_us=1038 next_attention_hc_us=1503 prejoin_us=1915 boundary=1 overlap_us=1084 compute_min_us=882 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=25 mode=pipeline
+EX9 layer=15 type=full tokens=64 local_only_us=1844 pack_us=29
+EX9 layer=15 type=full tokens=64 local_only_us=1735 pack_us=30
+EX9 layer=15 type=full tokens=64 local_only_us=2006 pack_us=32
+EX9 layer=15 type=full tokens=60 tasks=180 limit=3 pack_us=34 net_us=1865 acer_us=1610 local_us=1662 next_attention_hc_us=1366 prejoin_us=1813 boundary=1 overlap_us=1366 compute_min_us=1109 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=16 type=delta tokens=64 local_only_us=2417 pack_us=28
+EX9 layer=16 type=delta tokens=64 local_only_us=2137 pack_us=30
+EX9 layer=16 type=delta tokens=64 local_only_us=2590 pack_us=31
+EX9 layer=16 type=delta tokens=60 local_only_us=1893 pack_us=30
+EX9 layer=17 type=delta tokens=64 local_only_us=2744 pack_us=28
+EX9 layer=17 type=delta tokens=64 local_only_us=2140 pack_us=30
+EX9 layer=17 type=delta tokens=64 local_only_us=2439 pack_us=30
+EX9 layer=17 type=delta tokens=60 tasks=300 limit=5 pack_us=187 net_us=2718 acer_us=2291 local_us=904 next_attention_hc_us=1208 prejoin_us=2040 boundary=1 overlap_us=1208 compute_min_us=779 wait_us=0 poll_validate_us=1 rescue_us=301 merge_us=31 mode=pipeline
+EX9 layer=18 type=delta tokens=64 local_only_us=3885 pack_us=39
+EX9 layer=18 type=delta tokens=64 local_only_us=4444 pack_us=47
+EX9 layer=18 type=delta tokens=64 local_only_us=1737 pack_us=48
+EX9 layer=18 type=delta tokens=60 local_only_us=3265 pack_us=35
+EX9 layer=19 type=full tokens=64 local_only_us=1843 pack_us=44
+EX9 layer=19 type=full tokens=64 local_only_us=1708 pack_us=49
+EX9 layer=19 type=full tokens=64 local_only_us=2014 pack_us=46
+EX9 layer=19 type=full tokens=60 local_only_us=1844 pack_us=44
+EX9 layer=20 type=delta tokens=64 local_only_us=1829 pack_us=48
+EX9 layer=20 type=delta tokens=64 local_only_us=2547 pack_us=50
+EX9 layer=20 type=delta tokens=64 local_only_us=1621 pack_us=44
+EX9 layer=20 type=delta tokens=60 tasks=300 limit=5 pack_us=50 net_us=1915 acer_us=1589 local_us=1056 next_attention_hc_us=1131 prejoin_us=1596 boundary=1 overlap_us=1131 compute_min_us=803 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=37 mode=pipeline
+EX9 layer=21 type=delta tokens=64 local_only_us=1642 pack_us=42
+EX9 layer=21 type=delta tokens=64 local_only_us=2763 pack_us=46
+EX9 layer=21 type=delta tokens=64 local_only_us=2244 pack_us=47
+EX9 layer=21 type=delta tokens=60 local_only_us=12770 pack_us=48
+EX9 layer=22 type=delta tokens=64 tasks=320 limit=5 pack_us=52 net_us=2410 acer_us=2081 local_us=1596 next_attention_hc_us=1092 prejoin_us=1578 boundary=0 overlap_us=1092 compute_min_us=761 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=40 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=67 net_us=1864 acer_us=1523 local_us=1189 next_attention_hc_us=1095 prejoin_us=1686 boundary=0 overlap_us=1095 compute_min_us=752 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=51 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=65 net_us=3310 acer_us=3122 local_us=1317 next_attention_hc_us=2175 prejoin_us=2668 boundary=0 overlap_us=1633 compute_min_us=1443 wait_us=0 poll_validate_us=1 rescue_us=714 merge_us=47 mode=pipeline
+EX9 layer=22 type=delta tokens=60 tasks=360 limit=6 pack_us=58 net_us=0 acer_us=0 local_us=795 next_attention_hc_us=1458 prejoin_us=1940 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=2402 merge_us=112 mode=late_local
+EX9 retired layer=22 net_us=3046 calibrated=0
+EX9 layer=23 type=full tokens=64 local_only_us=2662 pack_us=66
+EX9 layer=23 type=full tokens=64 local_only_us=4147 pack_us=94
+EX9 layer=23 type=full tokens=64 local_only_us=2541 pack_us=141
+EX9 layer=23 type=full tokens=60 tasks=300 limit=5 pack_us=31 net_us=0 acer_us=0 local_us=1393 next_attention_hc_us=1019 prejoin_us=1431 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=1069 merge_us=21 mode=late_local
+EX9 layer=24 mode=busy_local
+EX9 layer=24 type=delta tokens=64 local_only_us=2777 pack_us=26
+EX9 retired layer=23 net_us=6025 calibrated=0
+EX9 layer=24 type=delta tokens=64 tasks=256 limit=4 pack_us=38 net_us=0 acer_us=0 local_us=1443 next_attention_hc_us=1035 prejoin_us=1604 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=1202 merge_us=29 mode=late_local
+EX9 layer=24 mode=busy_local
+EX9 layer=24 type=delta tokens=64 local_only_us=1843 pack_us=25
+EX9 layer=24 mode=busy_local
+EX9 layer=24 type=delta tokens=60 local_only_us=3026 pack_us=30
+EX9 layer=25 mode=busy_local
+EX9 layer=25 type=delta tokens=64 local_only_us=3710 pack_us=31
+EX9 retired layer=24 net_us=16305 calibrated=0
+EX9 layer=25 type=delta tokens=64 local_only_us=1654 pack_us=30
+EX9 layer=25 type=delta tokens=64 local_only_us=3117 pack_us=49
+EX9 layer=25 type=delta tokens=60 tasks=240 limit=4 pack_us=31 net_us=0 acer_us=0 local_us=1020 next_attention_hc_us=1012 prejoin_us=1436 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=1103 merge_us=27 mode=late_local
+EX9 layer=26 mode=busy_local
+EX9 layer=26 type=delta tokens=64 local_only_us=2363 pack_us=25
+EX9 layer=26 mode=busy_local
+EX9 layer=26 type=delta tokens=64 local_only_us=1860 pack_us=31
+EX9 retired layer=25 net_us=8705 calibrated=0
+EX9 layer=26 type=delta tokens=64 tasks=256 limit=4 pack_us=89 net_us=1816 acer_us=1579 local_us=1019 next_attention_hc_us=1731 prejoin_us=2157 boundary=0 overlap_us=1698 compute_min_us=1459 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=25 mode=pipeline
+EX9 layer=26 type=delta tokens=60 tasks=300 limit=5 pack_us=29 net_us=3679 acer_us=1591 local_us=959 next_attention_hc_us=1427 prejoin_us=1849 boundary=1 overlap_us=1427 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=1140 merge_us=22 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=128 limit=2 pack_us=28 net_us=1338 acer_us=1230 local_us=1124 next_attention_hc_us=1507 prejoin_us=2065 boundary=0 overlap_us=1112 compute_min_us=1002 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=36 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=128 limit=2 pack_us=29 net_us=1187 acer_us=1010 local_us=1661 next_attention_hc_us=1486 prejoin_us=3350 boundary=0 overlap_us=1003 compute_min_us=824 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=36 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=192 limit=3 pack_us=32 net_us=5101 acer_us=2772 local_us=4268 next_attention_hc_us=1445 prejoin_us=2003 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=1362 merge_us=121 mode=pipeline
+EX9 layer=27 type=full tokens=60 tasks=120 limit=2 pack_us=27 net_us=1905 acer_us=1616 local_us=3658 next_attention_hc_us=1167 prejoin_us=2153 boundary=1 overlap_us=1167 compute_min_us=876 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=28 type=delta tokens=64 local_only_us=3014 pack_us=30
+EX9 layer=28 type=delta tokens=64 local_only_us=4751 pack_us=50
+EX9 layer=28 type=delta tokens=64 local_only_us=2854 pack_us=108
+EX9 layer=28 type=delta tokens=60 local_only_us=1929 pack_us=38
+EX9 layer=29 type=delta tokens=64 tasks=192 limit=3 pack_us=32 net_us=0 acer_us=0 local_us=1991 next_attention_hc_us=926 prejoin_us=1372 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=3932 merge_us=39 mode=late_local
+EX9 layer=29 mode=busy_local
+EX9 layer=29 type=delta tokens=64 local_only_us=3802 pack_us=28
+EX9 retired layer=29 net_us=7700 calibrated=0
+EX9 layer=29 type=delta tokens=64 local_only_us=4108 pack_us=29
+EX9 layer=29 type=delta tokens=60 local_only_us=1730 pack_us=29
+EX9 layer=30 type=delta tokens=64 local_only_us=1789 pack_us=33
+EX9 layer=30 type=delta tokens=64 local_only_us=2060 pack_us=215
+EX9 layer=30 type=delta tokens=64 local_only_us=3763 pack_us=31
+EX9 layer=30 type=delta tokens=60 tasks=300 limit=5 pack_us=45 net_us=4758 acer_us=3355 local_us=1184 next_attention_hc_us=1665 prejoin_us=2215 boundary=1 overlap_us=1665 compute_min_us=260 wait_us=0 poll_validate_us=1 rescue_us=2303 merge_us=51 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=48 net_us=2780 acer_us=2633 local_us=999 next_attention_hc_us=2009 prejoin_us=2865 boundary=0 overlap_us=2009 compute_min_us=1860 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=36 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=39 net_us=2604 acer_us=2462 local_us=992 next_attention_hc_us=2189 prejoin_us=2702 boundary=0 overlap_us=2189 compute_min_us=2045 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=19 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=29 net_us=3635 acer_us=3319 local_us=1093 next_attention_hc_us=2380 prejoin_us=3370 boundary=0 overlap_us=2380 compute_min_us=2062 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=198 mode=pipeline
+EX9 layer=31 type=full tokens=60 local_only_us=1808 pack_us=40
+EX9 layer=32 type=delta tokens=64 tasks=192 limit=3 pack_us=39 net_us=1789 acer_us=1629 local_us=1340 next_attention_hc_us=1549 prejoin_us=2137 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=0 rescue_us=798 merge_us=36 mode=pipeline
+EX9 layer=32 type=delta tokens=64 tasks=128 limit=2 pack_us=34 net_us=827 acer_us=722 local_us=1564 next_attention_hc_us=1403 prejoin_us=2550 boundary=0 overlap_us=512 compute_min_us=405 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=335 mode=pipeline
+EX9 layer=32 type=delta tokens=64 tasks=192 limit=3 pack_us=60 net_us=1238 acer_us=1113 local_us=1288 next_attention_hc_us=1195 prejoin_us=1654 boundary=0 overlap_us=1041 compute_min_us=914 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=50 mode=pipeline
+EX9 layer=32 type=delta tokens=60 local_only_us=1416 pack_us=123
+EX9 layer=33 type=delta tokens=64 local_only_us=2704 pack_us=55
+EX9 layer=33 type=delta tokens=64 local_only_us=2785 pack_us=50
+EX9 layer=33 type=delta tokens=64 local_only_us=2031 pack_us=39
+EX9 layer=33 type=delta tokens=60 tasks=240 limit=4 pack_us=40 net_us=1988 acer_us=1839 local_us=841 next_attention_hc_us=1617 prejoin_us=2634 boundary=1 overlap_us=1617 compute_min_us=1466 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=121 mode=pipeline
+EX9 layer=34 type=delta tokens=64 local_only_us=2026 pack_us=37
+EX9 layer=34 type=delta tokens=64 local_only_us=1793 pack_us=31
+EX9 layer=34 type=delta tokens=64 local_only_us=1828 pack_us=38
+EX9 layer=34 type=delta tokens=60 tasks=420 limit=7 pack_us=41 net_us=2912 acer_us=2610 local_us=922 next_attention_hc_us=1403 prejoin_us=1822 boundary=1 overlap_us=1403 compute_min_us=1099 wait_us=0 poll_validate_us=1 rescue_us=325 merge_us=11 mode=pipeline
+EX9 layer=35 type=full tokens=64 local_only_us=1876 pack_us=26
+EX9 layer=35 type=full tokens=64 local_only_us=1766 pack_us=45
+EX9 layer=35 type=full tokens=64 local_only_us=2246 pack_us=45
+EX9 layer=35 type=full tokens=60 local_only_us=2988 pack_us=42
+EX9 layer=36 type=delta tokens=64 local_only_us=2339 pack_us=43
+EX9 layer=36 type=delta tokens=64 local_only_us=2477 pack_us=114
+EX9 layer=36 type=delta tokens=64 local_only_us=7993 pack_us=39
+EX9 layer=36 type=delta tokens=60 tasks=240 limit=4 pack_us=41 net_us=1569 acer_us=1342 local_us=1563 next_attention_hc_us=1079 prejoin_us=2274 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=41 mode=pipeline
+EX9 layer=37 type=delta tokens=64 local_only_us=4335 pack_us=41
+EX9 layer=37 type=delta tokens=64 local_only_us=5867 pack_us=45
+EX9 layer=37 type=delta tokens=64 local_only_us=3144 pack_us=38
+EX9 layer=37 type=delta tokens=60 local_only_us=2115 pack_us=37
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=49 net_us=3438 acer_us=3250 local_us=1699 next_attention_hc_us=1193 prejoin_us=1720 boundary=0 overlap_us=1193 compute_min_us=1003 wait_us=0 poll_validate_us=0 rescue_us=496 merge_us=46 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=192 limit=3 pack_us=39 net_us=996 acer_us=911 local_us=1973 next_attention_hc_us=1056 prejoin_us=1513 boundary=0 overlap_us=799 compute_min_us=712 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=73 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=40 net_us=1500 acer_us=1275 local_us=1177 next_attention_hc_us=1024 prejoin_us=1534 boundary=0 overlap_us=1024 compute_min_us=797 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=44 mode=pipeline
+EX9 layer=38 type=delta tokens=60 local_only_us=1358 pack_us=38
+EX9 layer=0 type=delta tokens=64 local_only_us=1690 pack_us=93
+EX9 layer=0 type=delta tokens=64 local_only_us=1826 pack_us=42
+EX9 layer=0 type=delta tokens=64 local_only_us=1499 pack_us=40
+EX9 layer=0 type=delta tokens=60 tasks=120 limit=2 pack_us=36 net_us=504 acer_us=383 local_us=1207 next_attention_hc_us=1128 prejoin_us=1564 boundary=1 overlap_us=323 compute_min_us=200 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=34 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=256 limit=4 pack_us=46 net_us=1379 acer_us=1270 local_us=936 next_attention_hc_us=946 prejoin_us=1405 boundary=0 overlap_us=946 compute_min_us=835 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=256 limit=4 pack_us=44 net_us=831 acer_us=736 local_us=1019 next_attention_hc_us=1058 prejoin_us=1584 boundary=0 overlap_us=595 compute_min_us=498 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=29 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=256 limit=4 pack_us=45 net_us=1116 acer_us=881 local_us=819 next_attention_hc_us=893 prejoin_us=1400 boundary=0 overlap_us=893 compute_min_us=656 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=26 mode=pipeline
+EX9 layer=1 type=delta tokens=60 tasks=360 limit=6 pack_us=59 net_us=1329 acer_us=1185 local_us=439 next_attention_hc_us=909 prejoin_us=1952 boundary=1 overlap_us=546 compute_min_us=400 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=18 mode=pipeline
+EX9 layer=2 type=delta tokens=64 tasks=384 limit=6 pack_us=174 net_us=1100 acer_us=963 local_us=2485 next_attention_hc_us=1557 prejoin_us=2664 boundary=0 overlap_us=350 compute_min_us=211 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=83 mode=pipeline
+EX9 layer=2 type=delta tokens=64 local_only_us=1306 pack_us=42
+EX9 layer=2 type=delta tokens=64 local_only_us=6008 pack_us=32
+EX9 layer=2 type=delta tokens=60 tasks=300 limit=5 pack_us=37 net_us=2629 acer_us=2415 local_us=2235 next_attention_hc_us=8401 prejoin_us=9053 boundary=1 overlap_us=2344 compute_min_us=2128 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=25 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=384 limit=6 pack_us=31 net_us=5025 acer_us=4606 local_us=1110 next_attention_hc_us=2658 prejoin_us=6638 boundary=0 overlap_us=1321 compute_min_us=900 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=25 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=384 limit=6 pack_us=56 net_us=3216 acer_us=3027 local_us=1192 next_attention_hc_us=1601 prejoin_us=2081 boundary=0 overlap_us=1219 compute_min_us=1028 wait_us=0 poll_validate_us=1 rescue_us=1487 merge_us=30 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=320 limit=5 pack_us=108 net_us=2295 acer_us=2147 local_us=2237 next_attention_hc_us=1452 prejoin_us=1940 boundary=0 overlap_us=1452 compute_min_us=1302 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=3 type=full tokens=60 tasks=120 limit=2 pack_us=59 net_us=1412 acer_us=841 local_us=1497 next_attention_hc_us=1132 prejoin_us=1638 boundary=1 overlap_us=1132 compute_min_us=559 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=87 mode=pipeline
+EX9 layer=4 type=delta tokens=64 local_only_us=2037 pack_us=60
+EX9 layer=4 type=delta tokens=64 local_only_us=1703 pack_us=98
+EX9 layer=4 type=delta tokens=64 local_only_us=1992 pack_us=293
+EX9 layer=4 type=delta tokens=60 local_only_us=2691 pack_us=29
+EX9 layer=5 type=delta tokens=64 local_only_us=2939 pack_us=28
+EX9 layer=5 type=delta tokens=64 local_only_us=2195 pack_us=31
+EX9 layer=5 type=delta tokens=64 local_only_us=1501 pack_us=29
+EX9 layer=5 type=delta tokens=60 tasks=240 limit=4 pack_us=28 net_us=911 acer_us=773 local_us=733 next_attention_hc_us=1703 prejoin_us=2427 boundary=1 overlap_us=517 compute_min_us=377 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=51 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=320 limit=5 pack_us=28 net_us=971 acer_us=894 local_us=1041 next_attention_hc_us=1444 prejoin_us=2121 boundary=0 overlap_us=643 compute_min_us=564 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=58 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=384 limit=6 pack_us=28 net_us=1597 acer_us=1494 local_us=710 next_attention_hc_us=1700 prejoin_us=2641 boundary=0 overlap_us=1079 compute_min_us=974 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=384 limit=6 pack_us=29 net_us=1442 acer_us=1292 local_us=853 next_attention_hc_us=1755 prejoin_us=2455 boundary=0 overlap_us=1062 compute_min_us=910 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=31 mode=pipeline
+EX9 layer=6 type=delta tokens=60 tasks=360 limit=6 pack_us=166 net_us=1862 acer_us=1713 local_us=568 next_attention_hc_us=2103 prejoin_us=2766 boundary=1 overlap_us=1549 compute_min_us=1398 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=7 type=full tokens=64 local_only_us=3938 pack_us=27
+EX9 layer=7 type=full tokens=64 local_only_us=2128 pack_us=49
+EX9 layer=7 type=full tokens=64 local_only_us=2960 pack_us=46
+EX9 layer=7 type=full tokens=60 local_only_us=1949 pack_us=43
+EX9 layer=8 type=delta tokens=64 tasks=320 limit=5 pack_us=51 net_us=3943 acer_us=3667 local_us=2331 next_attention_hc_us=1560 prejoin_us=2345 boundary=0 overlap_us=1560 compute_min_us=1282 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=41 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=320 limit=5 pack_us=315 net_us=1886 acer_us=1667 local_us=1475 next_attention_hc_us=2060 prejoin_us=2657 boundary=0 overlap_us=1624 compute_min_us=1403 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=70 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=320 limit=5 pack_us=47 net_us=2833 acer_us=2517 local_us=1354 next_attention_hc_us=1344 prejoin_us=2714 boundary=0 overlap_us=1344 compute_min_us=1026 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=45 mode=pipeline
+EX9 layer=8 type=delta tokens=60 tasks=360 limit=6 pack_us=92 net_us=2500 acer_us=2037 local_us=774 next_attention_hc_us=2210 prejoin_us=3808 boundary=1 overlap_us=2170 compute_min_us=1705 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=9 type=delta tokens=64 local_only_us=2333 pack_us=27
+EX9 layer=9 type=delta tokens=64 local_only_us=2182 pack_us=199
+EX9 layer=9 type=delta tokens=64 local_only_us=1740 pack_us=102
+EX9 layer=9 type=delta tokens=60 tasks=300 limit=5 pack_us=48 net_us=1396 acer_us=1226 local_us=2768 next_attention_hc_us=1517 prejoin_us=2143 boundary=1 overlap_us=1131 compute_min_us=959 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=41 mode=pipeline
+EX9 layer=10 type=delta tokens=64 local_only_us=3326 pack_us=36
+EX9 layer=10 type=delta tokens=64 local_only_us=1878 pack_us=36
+EX9 layer=10 type=delta tokens=64 local_only_us=2585 pack_us=41
+EX9 layer=10 type=delta tokens=60 local_only_us=3042 pack_us=40
+EX9 layer=11 type=full tokens=64 local_only_us=2111 pack_us=42
+EX9 layer=11 type=full tokens=64 local_only_us=3348 pack_us=43
+EX9 layer=11 type=full tokens=64 local_only_us=5144 pack_us=31
+EX9 layer=11 type=full tokens=60 tasks=240 limit=4 pack_us=48 net_us=2138 acer_us=1969 local_us=973 next_attention_hc_us=3038 prejoin_us=3705 boundary=1 overlap_us=2138 compute_min_us=1967 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=100 mode=pipeline
+EX9 layer=12 type=delta tokens=64 local_only_us=3205 pack_us=27
+EX9 layer=12 type=delta tokens=64 local_only_us=2188 pack_us=26
+EX9 layer=12 type=delta tokens=64 local_only_us=3531 pack_us=40
+EX9 layer=12 type=delta tokens=60 tasks=180 limit=3 pack_us=46 net_us=3090 acer_us=2951 local_us=938 next_attention_hc_us=1644 prejoin_us=2255 boundary=1 overlap_us=1644 compute_min_us=1503 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=79 mode=pipeline
+EX9 layer=13 type=delta tokens=64 local_only_us=2977 pack_us=39
+EX9 layer=13 type=delta tokens=64 local_only_us=2824 pack_us=46
+EX9 layer=13 type=delta tokens=64 local_only_us=4180 pack_us=45
+EX9 layer=13 type=delta tokens=60 local_only_us=4647 pack_us=30
+EX9 layer=14 type=delta tokens=64 tasks=256 limit=4 pack_us=33 net_us=2667 acer_us=2514 local_us=1215 next_attention_hc_us=1817 prejoin_us=2789 boundary=0 overlap_us=1817 compute_min_us=1662 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=111 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=2176 acer_us=2072 local_us=1018 next_attention_hc_us=1723 prejoin_us=2429 boundary=0 overlap_us=1723 compute_min_us=1617 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=46 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=256 limit=4 pack_us=31 net_us=1321 acer_us=1228 local_us=956 next_attention_hc_us=1764 prejoin_us=3006 boundary=0 overlap_us=1054 compute_min_us=959 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=37 mode=pipeline
+EX9 layer=14 type=delta tokens=60 tasks=240 limit=4 pack_us=27 net_us=1724 acer_us=1483 local_us=2168 next_attention_hc_us=2162 prejoin_us=2937 boundary=1 overlap_us=1332 compute_min_us=1089 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=51 mode=pipeline
+EX9 layer=15 type=full tokens=64 local_only_us=1662 pack_us=37
+EX9 layer=15 type=full tokens=64 local_only_us=1453 pack_us=38
+EX9 layer=15 type=full tokens=64 local_only_us=2096 pack_us=36
+EX9 layer=15 type=full tokens=60 tasks=180 limit=3 pack_us=40 net_us=2380 acer_us=2211 local_us=1548 next_attention_hc_us=1652 prejoin_us=2319 boundary=1 overlap_us=1652 compute_min_us=1481 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=66 mode=pipeline
+EX9 layer=16 type=delta tokens=64 local_only_us=3036 pack_us=34
+EX9 layer=16 type=delta tokens=64 local_only_us=1336 pack_us=38
+EX9 layer=16 type=delta tokens=64 local_only_us=1891 pack_us=35
+EX9 layer=16 type=delta tokens=60 local_only_us=1951 pack_us=33
+EX9 layer=17 type=delta tokens=64 local_only_us=2333 pack_us=32
+EX9 layer=17 type=delta tokens=64 local_only_us=1750 pack_us=28
+EX9 layer=17 type=delta tokens=64 local_only_us=1967 pack_us=36
+EX9 layer=17 type=delta tokens=60 tasks=240 limit=4 pack_us=34 net_us=0 acer_us=0 local_us=875 next_attention_hc_us=1535 prejoin_us=2105 boundary=1 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=777 merge_us=62 mode=late_local
+EX9 retired layer=17 net_us=3956 calibrated=0
+EX9 layer=18 type=delta tokens=64 local_only_us=3596 pack_us=57
+EX9 layer=18 type=delta tokens=64 local_only_us=1890 pack_us=68
+EX9 layer=18 type=delta tokens=64 local_only_us=10912 pack_us=43
+EX9 layer=18 type=delta tokens=60 local_only_us=4742 pack_us=132
+EX9 layer=19 type=full tokens=64 local_only_us=3438 pack_us=44
+EX9 layer=19 type=full tokens=64 local_only_us=2287 pack_us=45
+EX9 layer=19 type=full tokens=64 local_only_us=3702 pack_us=48
+EX9 layer=19 type=full tokens=60 local_only_us=3279 pack_us=43
+EX9 layer=20 type=delta tokens=64 local_only_us=3241 pack_us=70
+EX9 layer=20 type=delta tokens=64 local_only_us=1826 pack_us=61
+EX9 layer=20 type=delta tokens=64 local_only_us=1893 pack_us=45
+EX9 layer=20 type=delta tokens=60 tasks=300 limit=5 pack_us=46 net_us=1992 acer_us=1850 local_us=826 next_attention_hc_us=1545 prejoin_us=2183 boundary=1 overlap_us=1545 compute_min_us=1401 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=65 mode=pipeline
+EX9 layer=21 type=delta tokens=64 local_only_us=1502 pack_us=35
+EX9 layer=21 type=delta tokens=64 local_only_us=1501 pack_us=66
+EX9 layer=21 type=delta tokens=64 local_only_us=3174 pack_us=63
+EX9 layer=21 type=delta tokens=60 local_only_us=3167 pack_us=45
+EX9 layer=22 type=delta tokens=64 tasks=192 limit=3 pack_us=68 net_us=1592 acer_us=1216 local_us=2935 next_attention_hc_us=1737 prejoin_us=2426 boundary=0 overlap_us=1584 compute_min_us=1206 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=81 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=44 net_us=1378 acer_us=1263 local_us=1628 next_attention_hc_us=1458 prejoin_us=2152 boundary=0 overlap_us=1107 compute_min_us=990 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=94 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=320 limit=5 pack_us=43 net_us=3283 acer_us=3016 local_us=2928 next_attention_hc_us=1348 prejoin_us=2017 boundary=0 overlap_us=1348 compute_min_us=1079 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=91 mode=pipeline
+EX9 layer=22 type=delta tokens=60 tasks=300 limit=5 pack_us=42 net_us=7743 acer_us=7534 local_us=2693 next_attention_hc_us=1958 prejoin_us=2684 boundary=1 overlap_us=1958 compute_min_us=1747 wait_us=0 poll_validate_us=0 rescue_us=2960 merge_us=71 mode=pipeline
+EX9 layer=23 type=full tokens=64 local_only_us=9308 pack_us=43
+EX9 layer=23 type=full tokens=64 local_only_us=1690 pack_us=117
+EX9 layer=23 type=full tokens=64 local_only_us=1706 pack_us=39
+EX9 layer=23 type=full tokens=60 local_only_us=1561 pack_us=49
+EX9 layer=24 type=delta tokens=64 local_only_us=1982 pack_us=52
+EX9 layer=24 type=delta tokens=64 local_only_us=1699 pack_us=52
+EX9 layer=24 type=delta tokens=64 local_only_us=1760 pack_us=49
+EX9 layer=24 type=delta tokens=60 local_only_us=4693 pack_us=54
+EX9 layer=25 type=delta tokens=64 local_only_us=4115 pack_us=30
+EX9 layer=25 type=delta tokens=64 local_only_us=1813 pack_us=37
+EX9 layer=25 type=delta tokens=64 local_only_us=1915 pack_us=29
+EX9 layer=25 type=delta tokens=60 local_only_us=1280 pack_us=39
+EX9 layer=26 type=delta tokens=64 tasks=320 limit=5 pack_us=41 net_us=4442 acer_us=4109 local_us=1584 next_attention_hc_us=1423 prejoin_us=2053 boundary=0 overlap_us=1423 compute_min_us=1088 wait_us=0 poll_validate_us=1 rescue_us=955 merge_us=124 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=256 limit=4 pack_us=30 net_us=1935 acer_us=1719 local_us=1620 next_attention_hc_us=1994 prejoin_us=2924 boundary=0 overlap_us=1384 compute_min_us=1166 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=187 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=320 limit=5 pack_us=30 net_us=2107 acer_us=1971 local_us=1336 next_attention_hc_us=1417 prejoin_us=2212 boundary=0 overlap_us=1417 compute_min_us=1279 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=26 type=delta tokens=60 tasks=240 limit=4 pack_us=51 net_us=2266 acer_us=2174 local_us=1269 next_attention_hc_us=2092 prejoin_us=2783 boundary=1 overlap_us=1886 compute_min_us=1792 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=44 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=128 limit=2 pack_us=27 net_us=1889 acer_us=1794 local_us=1202 next_attention_hc_us=1855 prejoin_us=2648 boundary=0 overlap_us=1457 compute_min_us=1360 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=349 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=192 limit=3 pack_us=28 net_us=963 acer_us=890 local_us=1964 next_attention_hc_us=2355 prejoin_us=3194 boundary=0 overlap_us=646 compute_min_us=571 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=54 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=192 limit=3 pack_us=28 net_us=1288 acer_us=1186 local_us=1193 next_attention_hc_us=2009 prejoin_us=2770 boundary=0 overlap_us=916 compute_min_us=812 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=54 mode=pipeline
+EX9 layer=27 type=full tokens=60 local_only_us=1390 pack_us=25
+EX9 layer=28 type=delta tokens=64 local_only_us=2712 pack_us=35
+EX9 layer=28 type=delta tokens=64 local_only_us=3371 pack_us=38
+EX9 layer=28 type=delta tokens=64 local_only_us=4132 pack_us=40
+EX9 layer=28 type=delta tokens=60 local_only_us=1493 pack_us=27
+EX9 layer=29 type=delta tokens=64 local_only_us=1330 pack_us=29
+EX9 layer=29 type=delta tokens=64 local_only_us=1831 pack_us=30
+EX9 layer=29 type=delta tokens=64 local_only_us=2978 pack_us=29
+EX9 layer=29 type=delta tokens=60 local_only_us=4277 pack_us=44
+EX9 layer=30 type=delta tokens=64 local_only_us=1897 pack_us=30
+EX9 layer=30 type=delta tokens=64 local_only_us=1527 pack_us=27
+EX9 layer=30 type=delta tokens=64 local_only_us=1724 pack_us=133
+EX9 layer=30 type=delta tokens=60 tasks=240 limit=4 pack_us=25 net_us=1146 acer_us=946 local_us=2827 next_attention_hc_us=1633 prejoin_us=2237 boundary=1 overlap_us=841 compute_min_us=639 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=30 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=28 net_us=1491 acer_us=1309 local_us=1085 next_attention_hc_us=2029 prejoin_us=3081 boundary=0 overlap_us=1206 compute_min_us=1022 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=44 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=384 limit=6 pack_us=27 net_us=1421 acer_us=1297 local_us=725 next_attention_hc_us=1923 prejoin_us=2604 boundary=0 overlap_us=1121 compute_min_us=995 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=20 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=384 limit=6 pack_us=115 net_us=1253 acer_us=1139 local_us=678 next_attention_hc_us=2052 prejoin_us=2708 boundary=0 overlap_us=1006 compute_min_us=890 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=40 mode=pipeline
+EX9 layer=31 type=full tokens=60 local_only_us=1591 pack_us=25
+EX9 layer=32 type=delta tokens=64 tasks=192 limit=3 pack_us=46 net_us=2656 acer_us=2435 local_us=1116 next_attention_hc_us=1922 prejoin_us=2611 boundary=0 overlap_us=1922 compute_min_us=1699 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=82 mode=pipeline
+EX9 layer=32 type=delta tokens=64 tasks=192 limit=3 pack_us=39 net_us=717 acer_us=646 local_us=1206 next_attention_hc_us=1440 prejoin_us=2286 boundary=0 overlap_us=231 compute_min_us=158 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=84 mode=pipeline
+EX9 layer=32 type=delta tokens=64 tasks=256 limit=4 pack_us=41 net_us=1036 acer_us=893 local_us=886 next_attention_hc_us=1283 prejoin_us=1912 boundary=0 overlap_us=783 compute_min_us=638 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=73 mode=pipeline
+EX9 layer=32 type=delta tokens=60 local_only_us=1649 pack_us=36
+EX9 layer=33 type=delta tokens=64 local_only_us=2068 pack_us=40
+EX9 layer=33 type=delta tokens=64 local_only_us=4175 pack_us=30
+EX9 layer=33 type=delta tokens=64 local_only_us=1547 pack_us=29
+EX9 layer=33 type=delta tokens=60 tasks=240 limit=4 pack_us=39 net_us=1991 acer_us=1814 local_us=2277 next_attention_hc_us=2257 prejoin_us=3102 boundary=1 overlap_us=1604 compute_min_us=1425 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=64 mode=pipeline
+EX9 layer=34 type=delta tokens=64 local_only_us=4186 pack_us=36
+EX9 layer=34 type=delta tokens=64 local_only_us=1611 pack_us=30
+EX9 layer=34 type=delta tokens=64 local_only_us=1887 pack_us=80
+EX9 layer=34 type=delta tokens=60 tasks=300 limit=5 pack_us=32 net_us=4132 acer_us=3954 local_us=1038 next_attention_hc_us=8227 prejoin_us=8849 boundary=1 overlap_us=3920 compute_min_us=3740 wait_us=0 poll_validate_us=1239 rescue_us=0 merge_us=38 mode=pipeline
+EX9 layer=35 type=full tokens=64 local_only_us=3284 pack_us=28
+EX9 layer=35 type=full tokens=64 local_only_us=1864 pack_us=39
+EX9 layer=35 type=full tokens=64 local_only_us=1776 pack_us=36
+EX9 layer=35 type=full tokens=60 local_only_us=1218 pack_us=35
+EX9 layer=36 type=delta tokens=64 local_only_us=1332 pack_us=38
+EX9 layer=36 type=delta tokens=64 local_only_us=1401 pack_us=36
+EX9 layer=36 type=delta tokens=64 local_only_us=2692 pack_us=33
+EX9 layer=36 type=delta tokens=60 local_only_us=1623 pack_us=32
+EX9 layer=37 type=delta tokens=64 local_only_us=1855 pack_us=33
+EX9 layer=37 type=delta tokens=64 local_only_us=1457 pack_us=34
+EX9 layer=37 type=delta tokens=64 local_only_us=1767 pack_us=33
+EX9 layer=37 type=delta tokens=60 local_only_us=1375 pack_us=28
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=46 net_us=1914 acer_us=1725 local_us=1212 next_attention_hc_us=1381 prejoin_us=2007 boundary=0 overlap_us=1381 compute_min_us=1190 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=65 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=31 net_us=2681 acer_us=2561 local_us=1201 next_attention_hc_us=1391 prejoin_us=1980 boundary=0 overlap_us=1391 compute_min_us=1269 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=66 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=42 net_us=1351 acer_us=1176 local_us=961 next_attention_hc_us=1310 prejoin_us=1904 boundary=0 overlap_us=1083 compute_min_us=906 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=74 mode=pipeline
+EX9 layer=38 type=delta tokens=60 local_only_us=2133 pack_us=38
+EX9 layer=0 type=delta tokens=64 local_only_us=1832 pack_us=31
+EX9 layer=0 type=delta tokens=64 local_only_us=1771 pack_us=36
+EX9 layer=0 type=delta tokens=64 local_only_us=2049 pack_us=27
+EX9 layer=0 type=delta tokens=60 tasks=180 limit=3 pack_us=29 net_us=956 acer_us=810 local_us=1104 next_attention_hc_us=1400 prejoin_us=2012 boundary=1 overlap_us=661 compute_min_us=513 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=256 limit=4 pack_us=61 net_us=1105 acer_us=1008 local_us=1239 next_attention_hc_us=1507 prejoin_us=2116 boundary=0 overlap_us=819 compute_min_us=720 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=49 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=320 limit=5 pack_us=35 net_us=2280 acer_us=2107 local_us=1047 next_attention_hc_us=1489 prejoin_us=2388 boundary=0 overlap_us=1489 compute_min_us=1314 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=108 mode=pipeline
+EX9 layer=1 type=delta tokens=64 tasks=320 limit=5 pack_us=34 net_us=1495 acer_us=1406 local_us=889 next_attention_hc_us=1457 prejoin_us=2054 boundary=0 overlap_us=1218 compute_min_us=1127 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=27 mode=pipeline
+EX9 layer=1 type=delta tokens=60 tasks=360 limit=6 pack_us=51 net_us=1740 acer_us=1596 local_us=721 next_attention_hc_us=1637 prejoin_us=3214 boundary=1 overlap_us=519 compute_min_us=373 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=74 mode=pipeline
+EX9 layer=2 type=delta tokens=64 local_only_us=2100 pack_us=35
+EX9 layer=2 type=delta tokens=64 local_only_us=2606 pack_us=40
+EX9 layer=2 type=delta tokens=64 local_only_us=1739 pack_us=38
+EX9 layer=2 type=delta tokens=60 tasks=480 limit=8 pack_us=33 net_us=2292 acer_us=2148 local_us=6 next_attention_hc_us=1750 prejoin_us=2344 boundary=1 overlap_us=1750 compute_min_us=1604 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=15 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=320 limit=5 pack_us=31 net_us=1596 acer_us=1504 local_us=3287 next_attention_hc_us=1768 prejoin_us=2418 boundary=0 overlap_us=1333 compute_min_us=1239 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=46 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=320 limit=5 pack_us=61 net_us=3144 acer_us=2931 local_us=1430 next_attention_hc_us=1863 prejoin_us=2495 boundary=0 overlap_us=1863 compute_min_us=1648 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=968 mode=pipeline
+EX9 layer=3 type=full tokens=64 tasks=320 limit=5 pack_us=30 net_us=1591 acer_us=1479 local_us=1676 next_attention_hc_us=2424 prejoin_us=3359 boundary=0 overlap_us=1591 compute_min_us=1477 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=135 mode=pipeline
+EX9 layer=3 type=full tokens=60 tasks=120 limit=2 pack_us=44 net_us=1280 acer_us=1105 local_us=2106 next_attention_hc_us=1427 prejoin_us=2057 boundary=1 overlap_us=986 compute_min_us=809 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=54 mode=pipeline
+EX9 layer=4 type=delta tokens=64 local_only_us=1943 pack_us=27
+EX9 layer=4 type=delta tokens=64 local_only_us=1568 pack_us=177
+EX9 layer=4 type=delta tokens=64 local_only_us=2003 pack_us=29
+EX9 layer=4 type=delta tokens=60 local_only_us=1726 pack_us=27
+EX9 layer=5 type=delta tokens=64 local_only_us=2233 pack_us=27
+EX9 layer=5 type=delta tokens=64 local_only_us=1836 pack_us=28
+EX9 layer=5 type=delta tokens=64 local_only_us=2661 pack_us=31
+EX9 layer=5 type=delta tokens=60 tasks=300 limit=5 pack_us=29 net_us=1613 acer_us=1465 local_us=1030 next_attention_hc_us=1639 prejoin_us=2214 boundary=1 overlap_us=1347 compute_min_us=1197 wait_us=0 poll_validate_us=3 rescue_us=0 merge_us=46 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=384 limit=6 pack_us=27 net_us=1760 acer_us=1591 local_us=638 next_attention_hc_us=1484 prejoin_us=2115 boundary=0 overlap_us=1484 compute_min_us=1313 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=39 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=384 limit=6 pack_us=28 net_us=2005 acer_us=1928 local_us=721 next_attention_hc_us=1790 prejoin_us=2393 boundary=0 overlap_us=1717 compute_min_us=1638 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=40 mode=pipeline
+EX9 layer=6 type=delta tokens=64 tasks=384 limit=6 pack_us=27 net_us=2360 acer_us=2170 local_us=553 next_attention_hc_us=1927 prejoin_us=2549 boundary=0 overlap_us=1927 compute_min_us=1735 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=31 mode=pipeline
+EX9 layer=6 type=delta tokens=60 tasks=360 limit=6 pack_us=25 net_us=2247 acer_us=2047 local_us=518 next_attention_hc_us=2127 prejoin_us=2727 boundary=1 overlap_us=1951 compute_min_us=1749 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=33 mode=pipeline
+EX9 layer=7 type=full tokens=64 local_only_us=1991 pack_us=27
+EX9 layer=7 type=full tokens=64 local_only_us=2340 pack_us=28
+EX9 layer=7 type=full tokens=64 local_only_us=2453 pack_us=28
+EX9 layer=7 type=full tokens=60 local_only_us=2621 pack_us=26
+EX9 layer=8 type=delta tokens=64 tasks=320 limit=5 pack_us=212 net_us=2343 acer_us=2182 local_us=1569 next_attention_hc_us=1512 prejoin_us=2147 boundary=0 overlap_us=1512 compute_min_us=1349 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=41 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=320 limit=5 pack_us=33 net_us=1398 acer_us=1255 local_us=773 next_attention_hc_us=1742 prejoin_us=2409 boundary=0 overlap_us=1135 compute_min_us=990 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=65 mode=pipeline
+EX9 layer=8 type=delta tokens=64 tasks=320 limit=5 pack_us=43 net_us=1381 acer_us=1282 local_us=880 next_attention_hc_us=1298 prejoin_us=1986 boundary=0 overlap_us=1038 compute_min_us=937 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=66 mode=pipeline
+EX9 layer=8 type=delta tokens=60 tasks=360 limit=6 pack_us=44 net_us=3883 acer_us=3367 local_us=1185 next_attention_hc_us=1696 prejoin_us=2266 boundary=1 overlap_us=1696 compute_min_us=1178 wait_us=0 poll_validate_us=1 rescue_us=754 merge_us=44 mode=pipeline
+EX9 layer=9 type=delta tokens=64 local_only_us=2282 pack_us=40
+EX9 layer=9 type=delta tokens=64 local_only_us=2166 pack_us=41
+EX9 layer=9 type=delta tokens=64 local_only_us=3498 pack_us=29
+EX9 layer=9 type=delta tokens=60 tasks=300 limit=5 pack_us=45 net_us=1620 acer_us=1367 local_us=921 next_attention_hc_us=1531 prejoin_us=2159 boundary=1 overlap_us=1328 compute_min_us=1073 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=49 mode=pipeline
+EX9 layer=10 type=delta tokens=64 local_only_us=1969 pack_us=40
+EX9 layer=10 type=delta tokens=64 local_only_us=2481 pack_us=40
+EX9 layer=10 type=delta tokens=64 local_only_us=2305 pack_us=43
+EX9 layer=10 type=delta tokens=60 local_only_us=1536 pack_us=59
+EX9 layer=11 type=full tokens=64 local_only_us=1429 pack_us=43
+EX9 layer=11 type=full tokens=64 local_only_us=3291 pack_us=42
+EX9 layer=11 type=full tokens=64 local_only_us=1730 pack_us=41
+EX9 layer=11 type=full tokens=60 tasks=240 limit=4 pack_us=41 net_us=1141 acer_us=965 local_us=910 next_attention_hc_us=1468 prejoin_us=2115 boundary=1 overlap_us=823 compute_min_us=645 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=71 mode=pipeline
+EX9 layer=12 type=delta tokens=64 local_only_us=2071 pack_us=39
+EX9 layer=12 type=delta tokens=64 local_only_us=1699 pack_us=38
+EX9 layer=12 type=delta tokens=64 local_only_us=1660 pack_us=34
+EX9 layer=12 type=delta tokens=60 tasks=180 limit=3 pack_us=32 net_us=1055 acer_us=927 local_us=911 next_attention_hc_us=1465 prejoin_us=2089 boundary=1 overlap_us=736 compute_min_us=606 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=69 mode=pipeline
+EX9 layer=13 type=delta tokens=64 local_only_us=1744 pack_us=29
+EX9 layer=13 type=delta tokens=64 local_only_us=1594 pack_us=31
+EX9 layer=13 type=delta tokens=64 local_only_us=1644 pack_us=40
+EX9 layer=13 type=delta tokens=60 local_only_us=1824 pack_us=24
+EX9 layer=14 type=delta tokens=64 tasks=320 limit=5 pack_us=27 net_us=1703 acer_us=1535 local_us=954 next_attention_hc_us=1544 prejoin_us=2216 boundary=0 overlap_us=1423 compute_min_us=1253 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=44 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=320 limit=5 pack_us=36 net_us=3327 acer_us=3176 local_us=1016 next_attention_hc_us=1503 prejoin_us=2270 boundary=0 overlap_us=1503 compute_min_us=1350 wait_us=0 poll_validate_us=0 rescue_us=130 merge_us=145 mode=pipeline
+EX9 layer=14 type=delta tokens=64 tasks=256 limit=4 pack_us=27 net_us=1149 acer_us=1063 local_us=1177 next_attention_hc_us=2393 prejoin_us=3043 boundary=0 overlap_us=819 compute_min_us=731 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=65 mode=pipeline
+EX9 layer=14 type=delta tokens=60 tasks=300 limit=5 pack_us=38 net_us=2368 acer_us=2095 local_us=788 next_attention_hc_us=1774 prejoin_us=2376 boundary=1 overlap_us=1774 compute_min_us=1499 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=51 mode=pipeline
+EX9 layer=15 type=full tokens=64 local_only_us=1768 pack_us=34
+EX9 layer=15 type=full tokens=64 local_only_us=1964 pack_us=43
+EX9 layer=15 type=full tokens=64 local_only_us=2186 pack_us=48
+EX9 layer=15 type=full tokens=60 tasks=180 limit=3 pack_us=40 net_us=1036 acer_us=913 local_us=1372 next_attention_hc_us=1507 prejoin_us=2112 boundary=1 overlap_us=749 compute_min_us=624 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=66 mode=pipeline
+EX9 layer=16 type=delta tokens=64 local_only_us=2198 pack_us=34
+EX9 layer=16 type=delta tokens=64 local_only_us=1792 pack_us=37
+EX9 layer=16 type=delta tokens=64 local_only_us=1428 pack_us=38
+EX9 layer=16 type=delta tokens=60 local_only_us=1431 pack_us=33
+EX9 layer=17 type=delta tokens=64 local_only_us=2140 pack_us=36
+EX9 layer=17 type=delta tokens=64 local_only_us=3812 pack_us=36
+EX9 layer=17 type=delta tokens=64 local_only_us=1790 pack_us=35
+EX9 layer=17 type=delta tokens=60 tasks=120 limit=2 pack_us=34 net_us=1861 acer_us=1709 local_us=1472 next_attention_hc_us=1428 prejoin_us=2056 boundary=1 overlap_us=1428 compute_min_us=1274 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=78 mode=pipeline
+EX9 layer=18 type=delta tokens=64 local_only_us=2369 pack_us=33
+EX9 layer=18 type=delta tokens=64 local_only_us=2462 pack_us=41
+EX9 layer=18 type=delta tokens=64 local_only_us=1792 pack_us=43
+EX9 layer=18 type=delta tokens=60 local_only_us=1705 pack_us=38
+EX9 layer=19 type=full tokens=64 local_only_us=2211 pack_us=41
+EX9 layer=19 type=full tokens=64 local_only_us=2146 pack_us=45
+EX9 layer=19 type=full tokens=64 local_only_us=2015 pack_us=43
+EX9 layer=19 type=full tokens=60 local_only_us=3694 pack_us=25
+EX9 layer=20 type=delta tokens=64 local_only_us=2194 pack_us=33
+EX9 layer=20 type=delta tokens=64 local_only_us=2031 pack_us=30
+EX9 layer=20 type=delta tokens=64 local_only_us=1717 pack_us=103
+EX9 layer=20 type=delta tokens=60 tasks=300 limit=5 pack_us=39 net_us=3464 acer_us=1099 local_us=1494 next_attention_hc_us=1685 prejoin_us=2281 boundary=1 overlap_us=1685 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=61 mode=pipeline
+EX9 layer=21 type=delta tokens=64 local_only_us=2694 pack_us=38
+EX9 layer=21 type=delta tokens=64 local_only_us=1392 pack_us=40
+EX9 layer=21 type=delta tokens=64 local_only_us=1986 pack_us=39
+EX9 layer=21 type=delta tokens=60 local_only_us=1709 pack_us=41
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=41 net_us=3613 acer_us=3370 local_us=1269 next_attention_hc_us=1458 prejoin_us=2119 boundary=0 overlap_us=1458 compute_min_us=1213 wait_us=0 poll_validate_us=1 rescue_us=1366 merge_us=68 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=192 limit=3 pack_us=38 net_us=827 acer_us=752 local_us=859 next_attention_hc_us=1415 prejoin_us=2049 boundary=0 overlap_us=535 compute_min_us=458 wait_us=0 poll_validate_us=0 rescue_us=0 merge_us=78 mode=pipeline
+EX9 layer=22 type=delta tokens=64 tasks=256 limit=4 pack_us=33 net_us=1493 acer_us=1384 local_us=1714 next_attention_hc_us=1347 prejoin_us=2045 boundary=0 overlap_us=1167 compute_min_us=1056 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=92 mode=pipeline
+EX9 layer=22 type=delta tokens=60 tasks=240 limit=4 pack_us=35 net_us=2386 acer_us=2169 local_us=1205 next_attention_hc_us=1836 prejoin_us=2543 boundary=1 overlap_us=1836 compute_min_us=1617 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=53 mode=pipeline
+EX9 layer=23 type=full tokens=64 local_only_us=2176 pack_us=38
+EX9 layer=23 type=full tokens=64 local_only_us=1480 pack_us=36
+EX9 layer=23 type=full tokens=64 local_only_us=2142 pack_us=35
+EX9 layer=23 type=full tokens=60 local_only_us=3980 pack_us=39
+EX9 layer=24 type=delta tokens=64 local_only_us=2368 pack_us=40
+EX9 layer=24 type=delta tokens=64 local_only_us=2704 pack_us=38
+EX9 layer=24 type=delta tokens=64 local_only_us=2253 pack_us=30
+EX9 layer=24 type=delta tokens=60 local_only_us=2501 pack_us=37
+EX9 layer=25 type=delta tokens=64 local_only_us=1866 pack_us=34
+EX9 layer=25 type=delta tokens=64 local_only_us=3167 pack_us=32
+EX9 layer=25 type=delta tokens=64 local_only_us=1812 pack_us=38
+EX9 layer=25 type=delta tokens=60 local_only_us=1431 pack_us=31
+EX9 layer=26 type=delta tokens=64 tasks=320 limit=5 pack_us=36 net_us=2030 acer_us=1242 local_us=1826 next_attention_hc_us=1548 prejoin_us=2162 boundary=0 overlap_us=1548 compute_min_us=758 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=61 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=320 limit=5 pack_us=37 net_us=3008 acer_us=2898 local_us=1035 next_attention_hc_us=1411 prejoin_us=2024 boundary=0 overlap_us=1411 compute_min_us=1299 wait_us=0 poll_validate_us=0 rescue_us=118 merge_us=45 mode=pipeline
+EX9 layer=26 type=delta tokens=64 tasks=256 limit=4 pack_us=33 net_us=1112 acer_us=1046 local_us=939 next_attention_hc_us=1327 prejoin_us=2002 boundary=0 overlap_us=836 compute_min_us=768 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=60 mode=pipeline
+EX9 layer=26 type=delta tokens=60 tasks=240 limit=4 pack_us=31 net_us=2027 acer_us=1930 local_us=1028 next_attention_hc_us=1736 prejoin_us=2319 boundary=1 overlap_us=1736 compute_min_us=1637 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=85 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=256 limit=4 pack_us=33 net_us=1564 acer_us=1477 local_us=1957 next_attention_hc_us=1869 prejoin_us=2450 boundary=0 overlap_us=1324 compute_min_us=1235 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=55 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=256 limit=4 pack_us=60 net_us=3569 acer_us=1535 local_us=1119 next_attention_hc_us=1913 prejoin_us=2649 boundary=0 overlap_us=1913 compute_min_us=0 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=65 mode=pipeline
+EX9 layer=27 type=full tokens=64 tasks=256 limit=4 pack_us=33 net_us=2353 acer_us=2175 local_us=1187 next_attention_hc_us=1808 prejoin_us=2399 boundary=0 overlap_us=1808 compute_min_us=1628 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=66 mode=pipeline
+EX9 layer=27 type=full tokens=60 local_only_us=4049 pack_us=30
+EX9 layer=28 type=delta tokens=64 local_only_us=1930 pack_us=32
+EX9 layer=28 type=delta tokens=64 local_only_us=2605 pack_us=29
+EX9 layer=28 type=delta tokens=64 local_only_us=1835 pack_us=49
+EX9 layer=28 type=delta tokens=60 local_only_us=1646 pack_us=28
+EX9 layer=29 type=delta tokens=64 local_only_us=3523 pack_us=41
+EX9 layer=29 type=delta tokens=64 local_only_us=3536 pack_us=40
+EX9 layer=29 type=delta tokens=64 local_only_us=2072 pack_us=38
+EX9 layer=29 type=delta tokens=60 local_only_us=4088 pack_us=28
+EX9 layer=30 type=delta tokens=64 local_only_us=4097 pack_us=40
+EX9 layer=30 type=delta tokens=64 local_only_us=2201 pack_us=47
+EX9 layer=30 type=delta tokens=64 local_only_us=4252 pack_us=62
+EX9 layer=30 type=delta tokens=60 tasks=300 limit=5 pack_us=44 net_us=2589 acer_us=2428 local_us=2745 next_attention_hc_us=1711 prejoin_us=2291 boundary=1 overlap_us=1711 compute_min_us=1548 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=47 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=384 limit=6 pack_us=42 net_us=1688 acer_us=1473 local_us=617 next_attention_hc_us=1909 prejoin_us=2584 boundary=0 overlap_us=1396 compute_min_us=1179 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=56 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=384 limit=6 pack_us=38 net_us=4835 acer_us=4689 local_us=2150 next_attention_hc_us=1933 prejoin_us=2579 boundary=0 overlap_us=1933 compute_min_us=1785 wait_us=0 poll_validate_us=0 rescue_us=442 merge_us=33 mode=pipeline
+EX9 layer=31 type=full tokens=64 tasks=320 limit=5 pack_us=30 net_us=1954 acer_us=1857 local_us=1531 next_attention_hc_us=1987 prejoin_us=3435 boundary=0 overlap_us=880 compute_min_us=781 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=44 mode=pipeline
+EX9 layer=31 type=full tokens=60 local_only_us=2264 pack_us=25
+EX9 layer=32 type=delta tokens=64 tasks=256 limit=4 pack_us=53 net_us=7270 acer_us=7070 local_us=3541 next_attention_hc_us=3040 prejoin_us=3726 boundary=0 overlap_us=3040 compute_min_us=2838 wait_us=0 poll_validate_us=1 rescue_us=2265 merge_us=50 mode=pipeline
+EX9 layer=32 type=delta tokens=64 local_only_us=2094 pack_us=40
+EX9 layer=32 type=delta tokens=64 local_only_us=1769 pack_us=39
+EX9 layer=32 type=delta tokens=60 local_only_us=1283 pack_us=40
+EX9 layer=33 type=delta tokens=64 local_only_us=1678 pack_us=38
+EX9 layer=33 type=delta tokens=64 local_only_us=2215 pack_us=40
+EX9 layer=33 type=delta tokens=64 local_only_us=2874 pack_us=44
+EX9 layer=33 type=delta tokens=60 tasks=240 limit=4 pack_us=39 net_us=1559 acer_us=1429 local_us=1153 next_attention_hc_us=1460 prejoin_us=2112 boundary=1 overlap_us=1257 compute_min_us=1125 wait_us=0 poll_validate_us=2 rescue_us=0 merge_us=69 mode=pipeline
+EX9 layer=34 type=delta tokens=64 local_only_us=1651 pack_us=42
+EX9 layer=34 type=delta tokens=64 local_only_us=1854 pack_us=46
+EX9 layer=34 type=delta tokens=64 local_only_us=1712 pack_us=42
+EX9 layer=34 type=delta tokens=60 tasks=420 limit=7 pack_us=42 net_us=2485 acer_us=2297 local_us=762 next_attention_hc_us=1724 prejoin_us=2327 boundary=1 overlap_us=1724 compute_min_us=1534 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=36 mode=pipeline
+EX9 layer=35 type=full tokens=64 local_only_us=1802 pack_us=37
+EX9 layer=35 type=full tokens=64 local_only_us=2166 pack_us=41
+EX9 layer=35 type=full tokens=64 local_only_us=2102 pack_us=43
+EX9 layer=35 type=full tokens=60 local_only_us=2077 pack_us=158
+EX9 layer=36 type=delta tokens=64 local_only_us=2327 pack_us=41
+EX9 layer=36 type=delta tokens=64 local_only_us=1733 pack_us=44
+EX9 layer=36 type=delta tokens=64 local_only_us=1443 pack_us=41
+EX9 layer=36 type=delta tokens=60 local_only_us=1827 pack_us=39
+EX9 layer=37 type=delta tokens=64 local_only_us=1600 pack_us=41
+EX9 layer=37 type=delta tokens=64 local_only_us=4458 pack_us=42
+EX9 layer=37 type=delta tokens=64 local_only_us=1927 pack_us=29
+EX9 layer=37 type=delta tokens=60 local_only_us=1747 pack_us=27
+EX9 layer=38 type=delta tokens=64 tasks=256 limit=4 pack_us=29 net_us=1559 acer_us=1418 local_us=986 next_attention_hc_us=1509 prejoin_us=2473 boundary=0 overlap_us=1102 compute_min_us=959 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=50 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=320 limit=5 pack_us=28 net_us=1357 acer_us=1224 local_us=1018 next_attention_hc_us=1498 prejoin_us=2130 boundary=0 overlap_us=1094 compute_min_us=959 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=44 mode=pipeline
+EX9 layer=38 type=delta tokens=64 tasks=320 limit=5 pack_us=26 net_us=1534 acer_us=1403 local_us=1708 next_attention_hc_us=1694 prejoin_us=2293 boundary=0 overlap_us=1292 compute_min_us=1159 wait_us=0 poll_validate_us=1 rescue_us=0 merge_us=63 mode=pipeline
+EX9 layer=38 type=delta tokens=60 local_only_us=1564 pack_us=36

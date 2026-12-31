@@ -1,2 +1,2 @@
-EX9 layer=0 type=delta tokens=64 tasks=256 limit=4 pack_us=47 net_us=0 acer_us=0 local_us=5285 next_attention_hc_us=1085 prejoin_us=1584 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=121 rescue_us=1101 merge_us=30 mode=fallback
+EX9 layer=0 type=delta tokens=64 tasks=256 limit=4 pack_us=43 net_us=0 acer_us=0 local_us=1559 next_attention_hc_us=1022 prejoin_us=1440 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=119 rescue_us=806 merge_us=40 mode=fallback
 Deferred join fallback OK, tokens [10, 10, 10, 10] max logprob error 0.0

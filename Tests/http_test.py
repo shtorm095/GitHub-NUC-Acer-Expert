@@ -46,7 +46,7 @@ with tempfile.TemporaryDirectory() as d:
                 else:raise TimeoutError()
                 assert b'expert-fixture' in call('') and json.loads(call('slots'))[0]['is_processing']==False
                 assert w.poll() is None
-                for i in range(len(sizes) if edges else (6 if mode!='solo' else 2) if deep else 9 if mode=='adaptive' else 3):
+                for i in range(len(sizes) if edges else (6 if mode!='solo' else 2) if deep else 9 if mode=='adaptive' else 6 if mode=='split' else 3):
                     prompt=([4,6,9,10]*64,[(j*31+17)%252+3 for j in range(256)], [44,77,82,27]*64+[29]*89)[i%(2 if deep else 3)]
                     if edges: prompt=[100+(j+i)%20 for j in range(sizes[i])]
                     body=json.dumps(dict(prompt=prompt,n_probs=6,n_predict=4,ignore_eos=True,temperature=0,cache_prompt=False,return_tokens=True)).encode()

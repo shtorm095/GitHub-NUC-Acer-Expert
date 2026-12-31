@@ -1,0 +1,12 @@
+mid-request disconnect fallback passed
+Inference completed before LOAD ACK. Bytes 1622016 tokens [10, 10, 10, 10]
+Unacknowledged bank discarded, local result verified
+Completion returned while worker stopped. Late 1 busy 7
+Worker pause and recovery OK, tokens [10, 10, 10, 10] max logprob error 0.0
+EX9 layer=0 type=delta tokens=64 tasks=256 limit=4 pack_us=47 net_us=0 acer_us=0 local_us=3357 next_attention_hc_us=1571 prejoin_us=2135 boundary=0 overlap_us=0 compute_min_us=0 wait_us=0 poll_validate_us=171 rescue_us=1632 merge_us=42 mode=fallback
+Deferred join fallback OK, tokens [10, 10, 10, 10] max logprob error 0.0
+auto 64 [113, 113, 113, 113]
+joined 441 late 37 busy 32
+RPCs 338 compute overlap estimated positive 287 across layers 108
+boundaries 127 positive overlap 117
+HTTP OK

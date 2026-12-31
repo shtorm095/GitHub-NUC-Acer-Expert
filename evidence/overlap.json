@@ -1,23 +1,23 @@
 {
   "http-auto64": {
-    "total": 37,
-    "positive": 37,
-    "distinct": 37,
-    "late": 5,
-    "busy": 3
+    "total": 123,
+    "positive": 118,
+    "distinct": 39,
+    "late": 17,
+    "busy": 27
   },
   "http-split128": {
     "total": 191,
-    "positive": 188,
+    "positive": 191,
     "distinct": 39,
-    "late": 4,
+    "late": 5,
     "busy": 4
   },
   "http-split64": {
     "total": 188,
     "positive": 183,
     "distinct": 39,
-    "late": 17,
-    "busy": 16
+    "late": 14,
+    "busy": 15
   }
 }

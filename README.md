@@ -1,4 +1,4 @@
-# NUC + Acer Expert 0.9
+# NUC + Acer Expert 0.9.1
 
 Экспериментальная сборка для одного потока Qwen4Exp на двух компьютерах. Генерация одного токена остаётся на NUC. Модель и ключи доступа в репозиторий не входят.
 
@@ -23,6 +23,7 @@ bash Tests/check.sh
 cd Tests
 export PYTHONPATH=../engine/gguf-py
 python3 ../engine/expert/tiny.py ple.gguf --qsa --ple
+python3 stall_load.py ../NUC/llama-server ./worker ple.gguf
 python3 stall_pipeline.py ../NUC/llama-server ./worker ple.gguf
 python3 drop_pipeline.py ../NUC/llama-server ./worker ple.gguf
 python3 ../engine/expert/tiny.py deep.gguf --qsa --ple --deep
