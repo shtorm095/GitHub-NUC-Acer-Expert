@@ -2,9 +2,9 @@
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
 cd /d "%~dp0"
-title Expert 0.9.5
+title Expert 0.9.6
 set "host=__NUC__"
-echo Expert 0.9.5    NUC + Acer    %host%
+echo Expert 0.9.6    NUC + Acer    %host%
 echo.
 echo 1. Установить и переключить NUC Media Direct на Expert
 echo 2. Запустить только помощник Acer
@@ -46,7 +46,7 @@ if "%a%"=="2" set "EX9_GPU=auto"
 if "%a%"=="3" set "EX9_GPU=on"
 powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; if((Get-FileHash -LiteralPath '.\Acer\Acer09.exe' -Algorithm SHA256).Hash -ne '__WORKER_SHA__'){Write-Host 'Ошибка контрольной суммы Acer';exit 4}; $ip=if($env:link -eq 'lan'){'10.77.77.2'}else{'10.77.78.2'}; if(-not (Get-NetIPAddress -IPAddress $ip -AddressState Preferred -ErrorAction SilentlyContinue)){Write-Host ('Нет адреса Acer '+$ip);exit 2}; if(Get-NetTCPConnection -LocalPort 50778 -State Listen -ErrorAction SilentlyContinue){Write-Host 'Закройте старое окно Acer Expert и повторите'; exit 3}"
 if errorlevel 1 goto failed
-start "Acer Expert 0.9.5" "%~dp0Acer\Acer09.exe" %link%
+start "Acer Expert 0.9.6" "%~dp0Acer\Acer09.exe" %link%
 if errorlevel 1 goto failed
 if "%action%"=="worker" goto login
 goto settings

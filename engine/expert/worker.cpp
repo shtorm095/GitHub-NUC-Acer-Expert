@@ -7,6 +7,32 @@ struct Stored {
     size_t received=0;
     bool complete=false;
     HostBytes data[3];
+    std::string name()const{return "bank-"+std::to_string(l.r.layer)+".bin";}
+    void restore(){
+        try{
+            auto dir=directory();if(dir.empty()||getenv("EX9_NO_DISK"))return;
+            auto path=dir/name();
+            if(!fs::is_regular_file(path)||fs::is_symlink(path)||fs::file_size(path)!=sizeof(key)+bank_size(l.r))return;
+            std::ifstream in(path,std::ios::binary);
+            Identity id{};
+            if(!in.read((char*)id.data(),sizeof id)||id!=key)return;
+            for(int i=0;i<3;i++){
+                size_t stride=span(l.r,i),n=stride*l.r.count;
+                data[i].resize(n);
+                if(!in.read((char*)data[i].data(),n)||digest(data[i].data(),n)!=key[i])return;
+                l.host[i]=data[i];l.w[i]={data[i].data(),stride,l.r.bits[i]};
+            }
+            received=bank_size(l.r);complete=true;
+            fprintf(stderr,"EX9 disk_hit layer=%u bytes=%zu\n",l.r.layer,received);
+        }catch(...){}
+    }
+    void persist(){
+        if(getenv("EX9_NO_DISK")||directory().empty())return;
+        if(!save(name(),[&](std::ostream &o){
+            o.write((const char*)key.data(),sizeof key);
+            for(auto &d:data)o.write((const char*)d.data(),d.size());
+        }))fprintf(stderr,"EX9 disk_save_failed layer=%u\n",l.r.layer);
+    }
     void fill(Socket &s,bool check){
         size_t start=0;
         for(int i=0;i<3;i++){
@@ -63,6 +89,7 @@ static void session(Socket &s,Banks &cache){
                 require(used+n<=(size_t(12)<<30));
                 static uint64_t serial=0;
                 auto &fresh=models[r.layer];fresh.l.generation=++serial;fresh.l.r=r;fresh.key=key;used+=n;
+                if(keep)fresh.restore();
             }
             auto &m=models.at(r.layer);
             size_t offset=m.received;
@@ -70,7 +97,7 @@ static void session(Socket &s,Banks &cache){
                 Reply progress;progress.seq=r.seq;progress.work=u32(offset);
                 s.sendall(&progress,sizeof progress);
             }
-            if(!m.complete)m.fill(s,keep);
+            if(!m.complete){m.fill(s,keep);if(keep)m.persist();}
             require(m.complete && m.received==n);
             bound[r.layer]=&m.l;
             ans.items=r.count;
@@ -86,6 +113,7 @@ static void session(Socket &s,Banks &cache){
             for(auto &j:b.jobs){
                 require(j.expert<m.r.count&&j.token>=t&&j.token<b.n&&std::isfinite(j.score));t=j.token;
             }
+            if(getenv("EX9_VK_TEST")&&getenv("EX9_TEST_PEER_MS"))std::this_thread::sleep_for(std::chrono::milliseconds(interval("EX9_TEST_PEER_MS",1)));
             auto a=us();eval(m,b);ans.work=u32(us()-a);ans.items=u32(b.out.size());
         }else require(false);
         s.sendall(&ans,sizeof ans);if(!b.out.empty())s.sendall(b.out.data(),b.out.size()*4);
@@ -103,7 +131,7 @@ int main(int argc,char **argv){
         int one=1;setsockopt(server.h,SOL_SOCKET,SO_REUSEADDR,&one,sizeof one);
 #endif
         require(bind(server.h,(sockaddr*)&addr,sizeof addr)==0&&listen(server.h,1)==0);
-        fprintf(stderr,"Acer Expert 0.9.5 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
+        fprintf(stderr,"Acer Expert 0.9.6 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
         Banks cache;
         for(;;){
             Socket s;sockaddr_in peer{};

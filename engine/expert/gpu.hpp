@@ -32,6 +32,35 @@ class Vulkan {
     Buffer buffers[8]{};
     VkFence fence{};
     bool subgroup=false;
+    // A second private mapping owns the same file pages independently of ggml.
+    // Bind from the page boundary and pass the tensor displacement to GLSL.
+    HostBytes alias(const Byte *p,size_t n,u32 &offset){
+        HostBytes h;
+#ifndef _WIN32
+        if(!hostprops||!alignment||!p||n>maxRange)return h;
+        std::ifstream maps("/proc/self/maps");
+        std::string line;
+        while(std::getline(maps,line)){
+            unsigned long lo,hi,file,inode;unsigned maj,minr;int pos=0;
+            if(sscanf(line.c_str(),"%lx-%lx %*s %lx %x:%x %lu %n",&lo,&hi,&file,&maj,&minr,&inode,&pos)!=6||
+                !inode||uintptr_t(p)<lo||uintptr_t(p)>=hi||n>hi-uintptr_t(p)||line[pos]!='/')continue;
+            size_t page=size_t(sysconf(_SC_PAGESIZE)),start=file+uintptr_t(p)-lo;
+            size_t delta=start%page,bytes=((delta+n+page-1)/page)*page;
+            if(bytes>maxRange||delta%4)return h;
+            int fd=open(line.c_str()+pos,O_RDONLY|O_CLOEXEC|O_NOFOLLOW);
+            if(fd<0)return h;
+            struct stat st{};
+            bool same=!fstat(fd,&st)&&S_ISREG(st.st_mode)&&st.st_ino==inode&&
+                st.st_dev==makedev(maj,minr)&&start+n<=size_t(st.st_size);
+            void *q=same?mmap(nullptr,bytes,PROT_READ|PROT_WRITE,MAP_PRIVATE,fd,start-delta):MAP_FAILED;
+            close(fd);
+            if(q==MAP_FAILED)return h;
+            h.ptr=std::shared_ptr<Byte>((Byte*)q,[bytes](Byte *a){munmap(a,bytes);});
+            h.len=h.allocated=bytes;offset=u32(delta);break;
+        }
+#endif
+        return h;
+    }
     VkPhysicalDevice gpu{};
     PFN_vkGetPhysicalDeviceMemoryProperties2 memory2{};
     PFN_vkGetMemoryHostPointerPropertiesEXT hostprops{};
@@ -44,7 +73,9 @@ class Vulkan {
         size_t capacity=0;
         std::array<int,512> ids{};
         u32 slots=0;
-        bool direct=false;
+        bool direct=false,paired=false;
+        u32 offset[3]{},step[3]{};
+        uint64_t touched[512]{};
     };
     uint64_t tick=0;
     std::map<u32,Bank> banks;
@@ -249,7 +280,7 @@ public:
         VkDescriptorSetLayoutCreateInfo li{};li.sType=VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO;
         li.bindingCount=8;li.pBindings=bindings;
         ok(CreateDescriptorSetLayout(dev,&li,nullptr,&layout));
-        VkPushConstantRange range{VK_SHADER_STAGE_COMPUTE_BIT,0,24};
+        VkPushConstantRange range{VK_SHADER_STAGE_COMPUTE_BIT,0,52};
         VkPipelineLayoutCreateInfo pi{};pi.sType=VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
         pi.setLayoutCount=1;pi.pSetLayouts=&layout;pi.pushConstantRangeCount=1;pi.pPushConstantRanges=&range;
         ok(CreatePipelineLayout(dev,&pi,nullptr,&pl));
@@ -286,7 +317,7 @@ public:
         const u32 n=u32(b.jobs.size());
         const u32 layer=r.layer;
         const size_t cap=available(),row=span(r,0)+span(r,1)+span(r,2);
-        size_t needs[]={0,0,0,b.x.size(),n*16,size_t(n)*(r.ff/256)*260,size_t(n)*r.dim*4,split?size_t(n)*r.ff*8:4};
+        size_t needs[]={0,0,0,b.x.size(),(n+b.n)*16,size_t(n)*(r.ff/256)*260,size_t(n+b.n)*r.dim*4,split?size_t(n)*r.ff*8:4};
         size_t temp=0;
         for(int i=3;i<8;i++){
             if(buffers[i].allocated>2*needs[i]+65536)clear(buffers[i]);
@@ -295,6 +326,7 @@ public:
         if(temp>=cap){while(!banks.empty())evict(banks.begin()->first);for(auto &v:buffers)clear(v);return nullptr;}
         size_t capacity=std::min<size_t>(r.count,(cap-temp)/row);
         for(int m=0;m<3;m++)capacity=std::min(capacity,std::min<size_t>(maxRange,256u<<20)/span(r,m));
+        if(getenv("EX9_VK_TEST")&&getenv("EX9_TEST_SLOTS"))capacity=std::min(capacity,size_t(setting("EX9_TEST_SLOTS",8,512)));
         if(banks.count(layer)){
             auto &old=banks.at(layer);
             if(!l.generation||old.generation!=l.generation||old.capacity>capacity)evict(layer);
@@ -313,14 +345,25 @@ public:
             if(!make_room(extra+capacity*row,cap,layer))return nullptr;
             auto &a=banks[layer];a.generation=l.generation;a.capacity=capacity;a.ids.fill(-1);
             a.direct=capacity==r.count;
-            for(int m=0;m<3&&a.direct;m++)a.direct=attach(a.w[m],l.host[m]);
-            if(!a.direct)for(int m=0;m<3;m++)ensure(a.w[m],capacity*span(r,m));
+            bool paired=l.w[0].stride==2*span(r,0)&&l.w[1].data==l.w[0].data+span(r,0);
+            for(int m=0;m<3&&a.direct;m++){
+                a.step[m]=u32(l.w[m].stride);
+                if(m==1&&paired){a.offset[1]=a.offset[0]+u32(span(r,0));a.paired=true;continue;}
+                auto h=l.host[m];
+                if(!h.ptr)h=alias(l.w[m].data,capacity*l.w[m].stride,a.offset[m]);
+                a.direct=attach(a.w[m],h);
+            }
+            if(!a.direct){
+                a.paired=false;
+                for(int m=0;m<3;m++){
+                    a.offset[m]=0;a.step[m]=u32(span(r,m));ensure(a.w[m],capacity*span(r,m));
+                }
+            }
             else {for(u32 j=0;j<r.count;j++)a.ids.at(j)=int(j);a.slots=r.count;}
         }
         auto &bank=banks.at(layer);bank.tick=++tick;
         auto &ids=bank.ids;auto &slots=bank.slots;
         for(size_t j=0;j<used.size();j++)if(used[j]&&ids[j]<0)missing++;
-        if(slots+missing>bank.capacity){ids.fill(-1);slots=0;}
         if(!attach(buffers[3],b.x)){
             ensure(buffers[3],b.x.size());memcpy(buffers[3].p,b.x.data(),b.x.size());
         }
@@ -328,6 +371,13 @@ public:
         if(!make_room(0,cap,layer)){evict(layer);return nullptr;}
         if(getenv("EX9_VK_TEST"))fprintf(stderr,"EX9 Vulkan banks=%zu resident=%zu budget=%zu direct_w=%d direct_x=%d split=%d\n",
             banks.size(),resident(),cap,int(bank.direct),int(bool(buffers[3].owner)),int(split));
+        std::vector<int> recycled;
+        while(slots+missing>bank.capacity+recycled.size()){
+            int victim=-1;
+            for(u32 j=0;j<r.count;j++)if(ids[j]>=0&&!used[j]&&(victim<0||bank.touched[j]<bank.touched[victim]))victim=int(j);
+            require(victim>=0);
+            recycled.push_back(ids[victim]);ids[victim]=-1;
+        }
         std::vector<std::array<u32,4>> jobs;
         jobs.reserve(n);
         size_t copied=0;
@@ -335,22 +385,34 @@ public:
             const auto &j=b.jobs[k];
             auto &slot=ids.at(j.expert);
             if(slot<0){
-                slot=int(slots++);
+                if(recycled.empty())slot=int(slots++);
+                else{slot=recycled.back();recycled.pop_back();}
+                std::lock_guard<std::mutex> hold(l.lease->lock);
+                require(!l.lease->cancelled);
                 for(int m=0;m<3;m++){
                     auto len=span(r,m);
                     memcpy((Byte*)bank.w[m].p+len*slot,l.w[m].data+j.expert*l.w[m].stride,len);
                     copied+=len;
                 }
             }
-            jobs.push_back({j.token,u32(slot),k,0});
+            bank.touched[j.expert]=tick;
+            u32 score;memcpy(&score,&j.score,4);
+            jobs.push_back({j.token,u32(slot),k,score});
         }
         // Group routes by expert for locality, restore original order in the shader.
         std::sort(jobs.begin(),jobs.end(),[](auto &a,auto &b){return a[1]<b[1];});
-        memcpy(buffers[4].p,jobs.data(),n*16);
+        u32 end=0;
+        for(u32 t=0;t<b.n;t++){
+            u32 first=end;
+            while(end<n&&b.jobs[end].token==t)++end;
+            jobs.push_back({first,end,0,0});
+        }
+        require(end==n);
+        memcpy(buffers[4].p,jobs.data(),jobs.size()*16);
         if(getenv("EX9_VK_TEST"))fprintf(stderr,"EX9 Vulkan layer=%u copied_bytes=%zu slots=%u\n",layer,copied,slots);
         ok(ResetCommandPool(dev,cmds,0));
         for(u32 i=0;i<8;i++){
-            auto &buf=i<3?bank.w[i]:buffers[i];
+            auto &buf=i<3?bank.w[i==1&&bank.paired?0:i]:buffers[i];
             VkDescriptorBufferInfo info{buf.buf,0,buf.len};
             VkWriteDescriptorSet wr{};wr.sType=VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
             wr.dstSet=sets[0];wr.dstBinding=i;wr.descriptorCount=1;
@@ -360,7 +422,7 @@ public:
         VkCommandBufferBeginInfo begin{};begin.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
         ok(BeginCommandBuffer(cmd,&begin));CmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,pipeline);
         CmdBindDescriptorSets(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,pl,0,1,sets,0,nullptr);
-        u32 params[]={r.dim,r.ff,r.bits[0],r.bits[1],r.bits[2],0};
+        u32 params[]={r.dim,r.ff,r.bits[0],r.bits[1],r.bits[2],0,bank.offset[0],bank.offset[1],bank.offset[2],bank.step[0],bank.step[1],bank.step[2],n};
         VkMemoryBarrier barrier{};barrier.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER;
         barrier.srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT;barrier.dstAccessMask=VK_ACCESS_SHADER_READ_BIT;
         if(split){
@@ -377,6 +439,10 @@ public:
         params[5]=1;
         CmdPushConstants(cmd,pl,VK_SHADER_STAGE_COMPUTE_BIT,0,sizeof params,params);
         CmdDispatch(cmd,r.dim/64,n,1);
+        CmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,0,1,&barrier,0,nullptr,0,nullptr);
+        params[5]=5;
+        CmdPushConstants(cmd,pl,VK_SHADER_STAGE_COMPUTE_BIT,0,sizeof params,params);
+        CmdDispatch(cmd,r.dim/64,b.n,1);
         barrier.dstAccessMask=VK_ACCESS_HOST_READ_BIT;
         CmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_HOST_BIT,0,1,&barrier,0,nullptr,0,nullptr);
         ok(EndCommandBuffer(cmd));
@@ -392,10 +458,12 @@ public:
 };
 #undef EXVK
 struct Decision {uint64_t generation=0;int selected=0;
+    int prior=0;
     int count[2]{};
     double ratios[2][3]{};
     bool bad[2]{};
     int next()const{
+        if(prior==2 && !bad[1] && count[0]==count[1])return 2;
         if(bad[0])return 2;
         if(bad[1])return 1;
         return count[0]<=count[1]?1:2;

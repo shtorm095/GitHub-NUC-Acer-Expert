@@ -16,9 +16,26 @@ static std::string option(const char *key){auto p=getenv(key);return p?p:"";}
 static bool active(){auto s=option("EX9_LINK");return s=="lan"||s=="usb4"||s=="loop";}
 // Tune on actual prefill graphs. Ignore each cold bank load / calibration,
 // then compare three warm samples per width, alternating for changing context.
-struct Tuning { int width=64,count[2]{}; double values[2][3]{}; bool done=false; };
+struct Tuning { int width=64,count[2]{}; double values[2][3]{}; bool done=false;int64_t expires=0;int samples=0;bool loaded=false; };
 static thread_local Tuning tuning_state;
-bool tuning(){return active() && option("EX9_CHUNK")=="auto" && !tuning_state.done;}
+static std::string chunk_key(){return "chunk-"+option("EX9_LINK")+"-"+option("EX9_GPU")+".txt";}
+bool tuning(){
+    if(!active()||option("EX9_CHUNK")!="auto")return false;
+    auto &a=tuning_state;
+    if(!a.loaded){
+        a.loaded=true;
+        auto saved=hint(chunk_key());
+        if(saved==64||saved==128){
+            a.width=saved;a.done=true;a.expires=us()+30000000LL;
+            fprintf(stderr,"EX9 restored_chunk=%d\n",saved);
+        }
+    }
+    if(a.done&&(us()>=a.expires||++a.samples>=interval("EX9_RETUNE",64))){
+        int w=a.width;a=Tuning{};a.width=w;a.loaded=true;
+        fprintf(stderr,"EX9 retune_chunk\n");
+    }
+    return !a.done;
+}
 int tile(){
     if(!active() || option("EX9_PIPE")=="off")return 0;
     auto mode=option("EX9_CHUNK");
@@ -34,7 +51,7 @@ void sample(int tokens,double elapsed){
     if(a.count[0]>=4 && a.count[1]>=4){
         for(auto &v:a.values)std::sort(v,v+3);
         a.width=a.values[0][1]<=a.values[1][1]?64:128;
-        a.done=true;
+        a.done=true;a.expires=us()+300000000LL;remember(chunk_key(),a.width);
         fprintf(stderr,"EX9 selected_chunk=%d median64=%.2f median128=%.2f\n",a.width,a.values[0][1],a.values[1][1]);
     }else a.width=i?64:128;
 }
@@ -61,6 +78,7 @@ struct Record {
     unsigned cached=0;
     Plan p[129];
     bool ready[129]{};
+    unsigned skipped[129]{};
 };
 struct Channel {
     Socket s; u32 seq=0; bool resume=false;
@@ -601,6 +619,11 @@ static void compute(ggml_tensor *dst,int ith,int,void *arg){
         bool calibrate=eligible&&!state.ready[bucket];
         if(defer && before>0 && state.ready[bucket])p.attention=.75*p.attention+.25*before*n;
         int k=!eligible?0:calibrate?4:diagnostic?4:p.limit(s.hist,n*8,n,defer);
+        if(eligible && !calibrate && k==0 && ++state.skipped[bucket]>=unsigned(interval("EX9_REPROBE",32))){
+            state.ready[bucket]=false;calibrate=true;k=4;
+            fprintf(stderr,"EX9 peer_reprobe layer=%u tokens=%u\n",il,n);
+        }
+        if(k)state.skipped[bucket]=0;
         auto start_time=us();
         s.split(state.cached,k);
         auto pack=s.pack+us()-start_time;
