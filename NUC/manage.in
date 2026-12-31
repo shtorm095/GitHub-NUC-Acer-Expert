@@ -10,6 +10,7 @@ BIN=DUO/'expert09'
 ORIG='llama-qwen4-mcp-new'
 HERE=Path(__file__).resolve().parent
 VALID={
+ 'c32b29d907a737b0cb4c51b7f4242c5a494e2006d94745e460f13c0a4a2bb2c1':'05b6a5f353700bad9e8a11a9a0eb4da6d451388d6b3418e920ec53b7de6ea099',
  'b3b1d840a60bd5632146aa9738ff03b6a669fcc043e9c15b51a8cb800ea1768a':'9ea59da10a1bb68148d532e7337c07c3c8af15701de0ff58da73b13f1cc2306e',
  '1c291e007b26b454dfc7b7be44ff08000ba3a50add5fc1a89ed2652c19fc200a':'9508035ec97e1a1ac7ba4e80067a2f7e98226bc81373b09dc1abded90713b326'}
 FILES=__FILES__
@@ -424,7 +425,7 @@ def install(args):
     mode=options(args)
     for path in [BASE,DUO,APP,RUN]:secure(path)
     old=APP.read_bytes();run=RUN.read_bytes()
-    need(VALID.get(sha(old))==sha(run),'Нужен исходный NUC Media Direct 2.0.12 или Duo 0.2. Если Expert уже установлен, выберите настройки.')
+    need(VALID.get(sha(old))==sha(run),'Unsupported NUC Media file pair. Expected 2.0.13, Direct 2.0.12 or Duo 0.2. If Expert is installed, choose settings. SHA256: '+sha(old)+' / '+sha(run))
     files={k:(HERE/k).read_bytes() for k in FILES}
     need(all(sha(b)==FILES[k] for k,b in files.items()),'Ошибка контрольных сумм')
     new=patch(old,files['run.sh'])

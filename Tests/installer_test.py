@@ -6,7 +6,7 @@ import manage as m
 def getrun(b):
     node=next(n for n in m.ast.parse(b).body if isinstance(n,m.ast.Assign) and getattr(n.targets[0],'id',None)=='DUO_FILES')
     return m.gzip.decompress(m.base64.b64decode(m.ast.literal_eval(node.value)['run.sh']))
-def test(path,fail):
+def test(path,fail,link):
     src=Path(path).read_bytes()
     orig=getrun(src)
     assert m.sha(orig)==m.VALID[m.sha(src)]
@@ -27,7 +27,8 @@ def test(path,fail):
         def restart(*a):
             if fail=='restart' and m.APP.read_bytes()!=src:raise RuntimeError('restart')
         m.preflight=pre;m.restart=restart
-        try:m.install(['solo','64','off'])
+        m.route=lambda chosen: m.need(chosen==link,"link mismatch")
+        try:m.install([link,'auto','auto'])
         except RuntimeError as err:assert str(err)==fail
         else:
             assert not fail and getrun(m.APP.read_bytes())==m.RUN.read_bytes()==(m.HERE/'run.sh').read_bytes()
@@ -35,7 +36,8 @@ def test(path,fail):
             assert info['stage']=='active'
             m.restore(info)
         assert m.RUN.read_bytes()==orig and m.APP.read_bytes()==src
-        print(Path(path).name,fail or 'success+restore','OK')
+        print(Path(path).name,link,fail or 'success+restore','OK')
 assert sys.argv[1:]
 for path in sys.argv[1:]:
-    for fail in ['pre','restart',None]:test(path,fail)
+    for link in ['solo','usb4']:
+        for fail in ['pre','restart',None]:test(path,fail,link)
