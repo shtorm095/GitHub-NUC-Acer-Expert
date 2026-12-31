@@ -1,10 +1,39 @@
-#include "math.hpp"
+#include "resident.hpp"
 #include <map>
 using namespace ex5;
-struct Stored {Layer l;std::vector<Byte> data[3];};
-static void session(Socket &s){
-    std::map<u32,Stored> models;
+struct Stored {
+    Layer l;
+    Identity key{};
+    size_t received=0;
+    bool complete=false;
+    std::vector<Byte> data[3];
+    void fill(Socket &s,bool check){
+        size_t start=0;
+        for(int i=0;i<3;i++){
+            size_t stride=span(l.r,i),n=stride*l.r.count;
+            if(received<start+n){
+                data[i].resize(n);
+                const auto prefix=received-start;
+                s.readall(data[i].data()+prefix,n-prefix,&received);
+                if(check){
+                    received=start;
+                    require(digest(data[i].data(),n)==key[i]);
+                    received=start+n;
+                }
+            }
+            l.w[i]={data[i].data(),stride,l.r.bits[i]};
+            start+=n;
+        }
+        complete=true;
+    }
+};
+using Banks=std::map<u32,Stored>;
+static void session(Socket &s,Banks &cache){
+    Banks legacy;
+    std::array<const Layer*,128> bound{};
     size_t used=0;
+    for(const auto &item:cache)used+=bank_size(item.second.l.r);
+    bool resume=false;
     u32 last=0;
     for(;;){
         Request r;
@@ -13,20 +42,41 @@ static void session(Socket &s){
         s.limit(60000); s.options(30000);
         Reply ans;ans.seq=r.seq;
         Batch b;
-        if(r.op==LOAD){
-            require(r.dim>=256&&r.dim<=4096&&r.ff>=256&&r.ff<=2048&&!(r.dim%256)&&!(r.ff%256)&&r.count>0&&r.count<=512);
-            require(!models.count(r.layer));
-            auto &m=models[r.layer];m.l.r=r;
-            for(int i=0;i<3;i++){
-                size_t len=span(r,i)*r.count;
-                require(len && (used+=len)<=size_t(12)<<30);
-                m.data[i].resize(len); s.readall(m.data[i].data(),len);
-                m.l.w[i]={m.data[i].data(),span(r,i),r.bits[i]};
+        if(r.op==ECHO){
+            require(last==1);
+            resume=r.tasks==resume_v1 && can_resume();
+            if(resume)ans.work=resume_v1;
+        }else if(r.op==LOAD || r.op==RESUME){
+            const bool keep=r.op==RESUME;
+            require(!bound[r.layer] && (!keep || resume));
+            const size_t n=bank_size(r);
+            Identity key{};
+            if(keep)s.readall(key.data(),sizeof key);
+            auto &models=keep?cache:legacy;
+            auto prev=models.find(r.layer);
+            if(prev!=models.end() && (!same_layout(prev->second.l.r,r)||prev->second.key!=key)){
+                used-=bank_size(prev->second.l.r);
+                models.erase(prev);
             }
+            if(!models.count(r.layer)){
+                require(used+n<=(size_t(12)<<30));
+                auto &fresh=models[r.layer];fresh.l.r=r;fresh.key=key;used+=n;
+            }
+            auto &m=models.at(r.layer);
+            size_t offset=m.received;
+            if(keep){
+                Reply progress;progress.seq=r.seq;progress.work=u32(offset);
+                s.sendall(&progress,sizeof progress);
+            }
+            if(!m.complete)m.fill(s,keep);
+            require(m.complete && m.received==n);
+            bound[r.layer]=&m.l;
             ans.items=r.count;
-            fprintf(stderr,"EX9 layer=%u weights_MiB=%zu\n",r.layer,used>>20);
+            fprintf(stderr,"EX9 layer=%u weights_MiB=%zu reused_bytes=%zu received_bytes=%zu\n",r.layer,used>>20,offset,n-offset);
         }else if(r.op==RUN){
-            auto &m=models.at(r.layer).l;
+            require(bound[r.layer]);
+            const auto &m=*bound[r.layer];
+            require(r.dim==m.r.dim && r.ff==m.r.ff && r.count>=m.r.count && std::equal(r.bits,r.bits+3,m.r.bits));
             require(r.tokens>0&&r.tokens<=max_batch&&r.tasks>0&&r.tasks<=r.tokens*8);
             b.n=r.tokens;b.x.resize(qsize(m.r.dim)*b.n);b.jobs.resize(r.tasks);
             s.readall(b.jobs.data(),r.tasks*sizeof(Route));s.readall(b.tile.data(),b.tile.size());s.readall(b.x.data(),b.x.size());
@@ -35,7 +85,7 @@ static void session(Socket &s){
                 require(j.expert<m.r.count&&j.token>=t&&j.token<b.n&&std::isfinite(j.score));t=j.token;
             }
             auto a=us();eval(m,b);ans.work=u32(us()-a);ans.items=u32(b.out.size());
-        }else require(r.op==ECHO);
+        }else require(false);
         s.sendall(&ans,sizeof ans);if(!b.out.empty())s.sendall(b.out.data(),b.out.size()*4);
     }
 }
@@ -51,7 +101,8 @@ int main(int argc,char **argv){
         int one=1;setsockopt(server.h,SOL_SOCKET,SO_REUSEADDR,&one,sizeof one);
 #endif
         require(bind(server.h,(sockaddr*)&addr,sizeof addr)==0&&listen(server.h,1)==0);
-        fprintf(stderr,"Acer Expert 0.9.1 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
+        fprintf(stderr,"Acer Expert 0.9.2 | %s | TCP 50778 | %d CPU threads\n",mode.c_str(),threads());
+        Banks cache;
         for(;;){
             Socket s;sockaddr_in peer{};
 #ifdef _WIN32
@@ -62,7 +113,7 @@ int main(int argc,char **argv){
             s.h=accept(server.h,(sockaddr*)&peer,&len);
             require(s.h!=bad);
             if(peer.sin_addr.s_addr!=allowed.sin_addr.s_addr)continue;
-            try{s.options(5000);session(s);}catch(const std::exception& e){fprintf(stderr,"session closed: %s\n",e.what());}
+            try{s.options(5000);session(s,cache);}catch(const std::exception& e){fprintf(stderr,"session closed: %s\n",e.what());}
         }
     }catch(...){fprintf(stderr,"Check direct IP, link name and port 50778.\n");return 1;}
 }

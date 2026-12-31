@@ -1,4 +1,4 @@
-"""Install the Expert 0.9.1 build into an existing NUC Media Direct container."""
+"""Install the Expert 0.9.2 build into an existing NUC Media Direct container."""
 import ast,base64,fcntl,gzip,hashlib,json,os,pwd,re,runpy,stat,subprocess as sp,sys,tempfile,time
 from pathlib import Path
 BASE=Path('/opt/nuc-media')
@@ -245,13 +245,19 @@ def route(mode):
 def status():
     secure(STORE)
     info=json.loads((STORE/'state.json').read_text())
-    print('Expert 0.9.1 | '+info['stage'])
+    print('Expert 0.9.2 | '+info['stage'])
     if info['stage']!='active':return
     i=inspect()
     print('Настройки', (BIN/'mode').read_text().strip())
-    need(engine({'id':i['Id']}),'Процесс Expert 0.9.1 не найден')
+    need(engine({'id':i['Id']}),'Процесс Expert 0.9.2 не найден')
     log=docker('exec',i['Id'],'tail','-n','500','/tmp/expert09.log')
     show_overlap(log)
+    banks=docker('exec',i['Id'],'tail','-n','256','/tmp/expert09-weights.log')
+    rows=re.findall(r'reused_bytes=(\d+) sent_bytes=(\d+)',banks)
+    if rows:
+        print('Загрузка весов по последним записям. Слоёв',len(rows),'повторно использовано байт',sum(int(a) for a,b in rows),'передано байт',sum(int(b) for a,b in rows))
+    elif 'weight_resume=0' in banks:
+        print('Повторное использование весов не согласовано. Проверьте версию Acer.')
     print('\n'.join(log.splitlines()[-12:]) or 'Ещё нет записей о работе экспертов.')
 def restore(info):
     old=(STORE/'original.py').read_bytes()
@@ -316,7 +322,7 @@ def install(args):
         put(RUN,files['run.sh'],0o755);put(APP,new,info['app_mode'])
         restart(info,m);need(engine(info),'Не запущен новый движок')
         info['stage']='active';save(info)
-        print('Expert 0.9.1 запущен. Чат и MCP отвечают. Для статистики выполните sudo nuc-media acer')
+        print('Expert 0.9.2 запущен. Чат и MCP отвечают. Для статистики выполните sudo nuc-media acer')
     except BaseException:
         if info['stage'] in ('switching','active'):restore(info)
         else:info['stage']='restored';save(info)

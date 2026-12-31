@@ -1,5 +1,5 @@
 #include "expert.hpp"
-#include "math.hpp"
+#include "resident.hpp"
 #include "plan.hpp"
 #include "ggml-backend.h"
 #include <mutex>
@@ -59,16 +59,16 @@ struct Record {
     bool ready[129]{};
 };
 struct Channel {
-    Socket s; u32 seq=0;
+    Socket s; u32 seq=0; bool resume=false;
     int64_t retry=0;
     uint64_t epoch=0;
     Record records[128]{};
     void drop(int seconds=30){
-        s.reset();seq=0;retry=us()+seconds*1000000LL;
+        s.reset();seq=0;resume=false;retry=us()+seconds*1000000LL;
         for(auto &r:records)r=Record{};
     }
     void begin(Request &r,u32 op){
-        s.limit(op==LOAD?60000:10000);
+        s.limit((op==LOAD||op==RESUME)?60000:10000);
         r.seq=++seq;r.op=op;s.sendall(&r,sizeof r);
     }
     u32 ack(size_t expected){
@@ -86,7 +86,7 @@ struct Channel {
         require(bytes>0);
         return std::min<size_t>(r.count,((size_t(10)<<30)/40)/bytes);
     }
-    void load_bank(Layer &l){
+    void load_bank(Layer &l,bool persistent=false){
         auto &r=l.r;
         if(s.h==bad){
             auto mode=option("EX9_LINK");
@@ -95,11 +95,39 @@ struct Channel {
             s.options(1800);
             if(option("EX9_NAT")!="bridge")require(::bind(s.h,(sockaddr*)&from,sizeof from)==0);
             require(::connect(s.h,(sockaddr*)&to,sizeof to)==0);
-            s.options(10000);Request ping;begin(ping,ECHO);ack(0);
+            s.options(10000);Request ping;
+            if(persistent && can_resume())ping.tasks=resume_v1;
+            begin(ping,ECHO);
+            resume=ack(0)==resume_v1 && ping.tasks==resume_v1;
+            fprintf(stderr,"EX9 weight_resume=%d\n",int(resume));
         }
         Request load=r;load.count=count(r);
         require(load.count>0);
-        auto a=us();begin(load,LOAD);
+        auto a=us();
+        if(resume && persistent){
+            const auto total=bank_size(load);
+            Identity key{};
+            for(int i=0;i<3;i++){
+                require(l.w[i].stride==span(load,i));
+                key[i]=digest(l.w[i].data,span(load,i)*load.count);
+            }
+            begin(load,RESUME);
+            s.sendall(key.data(),sizeof key);
+            const size_t offset=ack(0);
+            require(offset<=total);
+            size_t skip=offset;
+            for(int i=0;i<3;i++){
+                const auto n=span(load,i)*load.count;
+                const auto prefix=std::min(n,skip);
+                if(n>prefix)s.sendall(l.w[i].data+prefix,n-prefix);
+                skip-=prefix;
+            }
+            ack(load.count);
+            fprintf(stderr,"EX9 layer=%u resident=%u preload_us=%lld reused_bytes=%zu sent_bytes=%zu\n",
+                    r.layer,load.count,(long long)(us()-a),offset,total-offset);
+            return;
+        }
+        begin(load,LOAD);
         for(int i=0;i<3;i++){
             auto &w=l.w[i];
             if(w.stride==span(r,i))s.sendall(w.data,span(r,i)*load.count);
@@ -253,7 +281,7 @@ struct Upload {
         active=transport().enqueue(std::packaged_task<void()>([r=l.r,data=std::move(owned)]{
             Layer bank{};bank.r=r;
             for(int i=0;i<3;i++)bank.w[i]={data[i].data(),span(r,i),r.bits[i]};
-            link5.load_bank(bank);
+            link5.load_bank(bank,true);
         }));
         fprintf(stderr,"EX9 load_async layer=%u staging_us=%lld\n",layer,(long long)(us()-a));
     }

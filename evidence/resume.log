@@ -1,0 +1,18 @@
+layer 0 reused 0 sent 1085440
+layer 0 reused 1085440 sent 0
+layer 1 reused 0 sent 12345
+layer 1 reused 12345 sent 1073095
+layer 1 reused 1085440 sent 0
+layer 2 reused 0 sent 294965
+layer 2 reused 294965 sent 790475
+layer 2 reused 1085440 sent 0
+layer 3 reused 0 sent 1085433
+layer 3 reused 1085433 sent 7
+layer 3 reused 1085440 sent 0
+layer 0 reused 0 sent 1085440
+layer 0 reused 1085440 sent 0
+layer 1 reused 1085440 sent 0
+layer 4 reused 0 sent 1085440
+layer 4 reused 655360 sent 430080
+layer 0 reused 0 sent 1085440
+PASS: reconnect, lost ACK, partial in all three matrices, changed weights, corrupt suffix, new worker

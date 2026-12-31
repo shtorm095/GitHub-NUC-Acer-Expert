@@ -1,0 +1,3 @@
+pass 0 sent 3244032 reused 0
+pass 1 sent 0 reused 3244032
+PASS 12 completions, matching tokens and top-6, no weight payload on second connection

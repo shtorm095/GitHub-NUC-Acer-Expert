@@ -70,7 +70,7 @@ struct Socket {
             require(r>0);b+=r;n-=r;
         }
     }
-    void readall(void *p,size_t n){
+    void readall(void *p,size_t n,size_t *received=nullptr){
         char *b=(char*)p;
         while(n){
             require(clock::now()<deadline);int len=int(std::min<size_t>(n,1048576));
@@ -78,13 +78,14 @@ struct Socket {
 #ifndef _WIN32
             if(r<0 && errno==EINTR)continue;
 #endif
-            require(r>0);b+=r;n-=r;
+            require(r>0);b+=r;n-=r;if(received)*received+=size_t(r);
         }
     }
 };
 using Byte=unsigned char;
 inline int64_t us(){return std::chrono::duration_cast<std::chrono::microseconds>(clock::now().time_since_epoch()).count();}
-enum { LOAD=1, RUN=2, ECHO=3 };
+enum { LOAD=1, RUN=2, ECHO=3, RESUME=4 };
+constexpr u32 resume_v1=0x31534d52u;
 struct Request { u32 tag=magic, ver=version, seq=0, op=0, layer=0, dim=0, ff=0, count=0, bits[3]{}, tokens=0, tasks=0; };
 struct Route {u32 token,expert; float score;};
 struct Reply {u32 tag=magic,seq=0,work=0,items=0;};

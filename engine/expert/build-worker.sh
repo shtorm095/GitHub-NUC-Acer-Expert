@@ -20,5 +20,6 @@ sed -i 's/int v = nearest_int(iscale\*x\[j\]);/volatile float scaled = iscale*x[
 flags=(-mavx2 -mfma -mf16c -O3 -DNDEBUG -Iggml/include -Iggml/src -Iggml/src/ggml-cpu -I$q)
 cc "${flags[@]}" -c "$dest/kernels.c" -o "$dest/kernels.o"
 zig cc -target x86_64-windows-gnu "${flags[@]}" -c "$dest/kernels.c" -o "$dest/kernels.obj"
-g++ -std=c++17 "${flags[@]}" expert/worker.cpp ggml/src/ggml-cpu/tiled/tiled-kernel.cpp "$dest/kernels.o" -pthread -ldl -o "$dest/worker"
-zig c++ -std=c++17 -target x86_64-windows-gnu "${flags[@]}" expert/worker.cpp ggml/src/ggml-cpu/tiled/tiled-kernel.cpp "$dest/kernels.obj" -lws2_32 -s -o "$dest/Acer09.exe"
+cc -O2 -Ivendor/hash -c vendor/hash/sha256/sha256.c -o "$dest/sha.o"
+g++ -std=c++17 "${flags[@]}" expert/worker.cpp ggml/src/ggml-cpu/tiled/tiled-kernel.cpp "$dest/kernels.o" "$dest/sha.o" -pthread -ldl -o "$dest/worker"
+zig c++ -std=c++17 -target x86_64-windows-gnu "${flags[@]}" expert/worker.cpp ggml/src/ggml-cpu/tiled/tiled-kernel.cpp "$dest/kernels.obj" -lws2_32 -lbcrypt -s -o "$dest/Acer09.exe"
