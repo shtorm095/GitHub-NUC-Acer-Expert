@@ -9,7 +9,7 @@ def check(src):
     names={'expert_results','expert_key','expert_bound'}
     nodes=[x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name in names]
     run=next(x for x in tree.body if isinstance(x,ast.ClassDef) and x.name=='Run')
-    nodes+=[x for x in run.body if isinstance(x,ast.FunctionDef) and x.name in ('tool_results','work_part','expert_original')]
+    nodes+=[x for x in run.body if isinstance(x,ast.FunctionDef) and x.name in ('tool_results','work_part','expert_original','start_batch','web_limit')]
     ctx=dict(json=json,time=time,SEARCH_NAMES=('web_search',),number_input=lambda *_:None,keep_sent=lambda *_:None,
              contextlib=__import__('contextlib'),api=lambda *a,**k:dict(modalities=dict(vision=False)))
     exec(compile(ast.Module(body=nodes,type_ignores=[]),'test-direct','exec'),ctx)
@@ -17,6 +17,28 @@ def check(src):
         r=types.SimpleNamespace(s=dict(last='answer',e6_file=True,step=0,body=dict(messages=[],tools=[1],tool_choice='auto')),check_text='check',conv='fixture',fixing=False)
         r.start_batch=lambda chunk:None
         return r
+    # Synthetic results can reach work_part before tool_group ever runs.
+    ctx.update(WEB_STEP=10000,WEB_TEXT=5000,WEB_ALL=50000)
+    def budget_case(expired):
+        r=state()
+        r.is_web=lambda name:True
+        r.start_batch=types.MethodType(ctx['start_batch'],r)
+        r.web_limit=types.MethodType(ctx['web_limit'],r)
+        if expired:r.s['e6_started']=time.time()-400
+        else:r.s['e6_done']=['old']
+        def group(calls,start):
+            r.start_batch(calls)
+            for i,c in enumerate(calls):
+                yield i,c,[dict(text='OK')],dict(failed=False)
+        r.tool_group=group
+        seq=[search('old'),search('new')]
+        for i,c,parts,stats in ctx['tool_results'](r,seq):
+            limit=min(r.web_left,r.web_limit())
+            assert limit>0
+            r.web_left-=len(parts[0]['text'])
+            if expired:assert stats['failed'] and r.s['e6_limited']
+            elif i==0:assert stats['duplicate']
+            else:assert parts[0]['text']=='OK'
     r=state()
     batches=[]
     def group(calls,start):
@@ -25,6 +47,8 @@ def check(src):
             yield i,c,[dict(text='OK')],dict(failed=False)
     r.tool_group=group
     def search(q):return dict(function=dict(name='web_search',arguments=json.dumps(dict(query=q))))
+    budget_case(False)
+    budget_case(True)
     calls=[search('ABC DEF'),search('ABC   DEF'),search('XYZ')]
     result=list(ctx['tool_results'](r,calls))
     assert batches==[2] and len(result)==3 and result[1][-1]['duplicate']

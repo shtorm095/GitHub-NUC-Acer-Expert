@@ -90,6 +90,7 @@ def expert_results(run,calls):
     new=0
     for start in range(0,len(calls),8):
         chunk=calls[start:start+8]
+        run.start_batch(chunk)
         if time.time()-run.s.get('e6_started',time.time())>=360:
             run.s['e6_limited']=True
             for i,c in enumerate(chunk):
@@ -101,7 +102,6 @@ def expert_results(run,calls):
             if k and (k in seen or k in group):continue
             if k:group.add(k)
             pos[i]=len(keep);keep.append(c)
-        if not keep:run.start_batch(chunk)
         new+=len(keep)
         results=iter(run.tool_group(keep,start)) if keep else iter(())
         succeeded=set(seen)
